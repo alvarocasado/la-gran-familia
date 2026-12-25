@@ -29,7 +29,8 @@ input{font:800 18px Nunito,system-ui,sans-serif;min-height:52px;padding:10px 16p
 #chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px;min-height:44px;align-items:center}
 #chips #undoN{background:var(--sun);color:var(--ink);margin-left:6px}
 #chips button{font:800 16px Nunito,sans-serif;min-height:44px;padding:6px 16px;border-radius:22px;background:#ffffff24;color:var(--cream);box-shadow:none}
-#live{display:grid;grid-template-columns:52px 1fr auto;gap:16px;align-items:center;background:var(--cream);color:var(--ink);border-radius:20px;padding:10px 14px 10px 16px;margin-bottom:14px;text-decoration:none;box-shadow:0 5px 0 #0006}#live:active{transform:translateY(4px);box-shadow:0 1px 0 #0006}#live b{display:block;font:400 23px/1.1 "Lilita One",system-ui,sans-serif}#live span{font-size:15px;line-height:1.3;display:block}#live i{font:400 20px "Lilita One",system-ui,sans-serif;background:var(--red);color:#fff;border-radius:14px;padding:12px 18px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:14px 0 18px}.bar #chips{flex:1 1 240px;margin:0}
+#live{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:6px 16px 6px 12px;border-radius:14px;background:var(--red);color:#fff;font:400 18px "Lilita One",system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 0 #0006}#live:active{transform:translateY(3px);box-shadow:0 1px 0 #0006}#live svg{width:28px;height:25px}#live path{stroke:#fff}
 #games{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 #games button{display:grid;grid-template-rows:auto auto 1fr auto;justify-items:start;text-align:left;gap:6px;padding:16px 16px 18px;border-radius:24px;min-height:225px;font-size:23px}
 #games b{font-weight:400}
@@ -63,8 +64,7 @@ input{font:800 18px Nunito,system-ui,sans-serif;min-height:52px;padding:10px 16p
 <div class="wrap">
 <div class="top"><div><h1>La Gran Familia</h1></div>
 <form id="addForm"><input id="nameIn" maxlength="14" placeholder="Nombre" aria-label="Nombre del jugador" autocomplete="off"><button>Añadir</button></form></div>
-<div id="chips"></div>
-<a id="live" href="vivo/"><svg viewBox="0 0 64 56" aria-hidden="true"><rect x="18" y="2" width="28" height="52" rx="6" fill="#1a1440"/><rect x="22" y="8" width="20" height="36" rx="2" fill="#ffc436"/><circle cx="32" cy="49" r="2.500" fill="#fff4dc"/><path d="M10 16q-6 12 0 24M54 16q6 12 0 24" fill="none" stroke="#d9263e" stroke-width="5" stroke-linecap="round"/></svg><div><b>Jugar en vivo</b><span>Los cinco juegos desde el teléfono, todos conectados al iPad.</span></div><i>Entrar</i></a>
+<div class="bar"><div id="chips"></div><a id="live" href="vivo/"><svg viewBox="0 0 64 56" aria-hidden="true"><rect x="18" y="2" width="28" height="52" rx="6" fill="#1a1440"/><rect x="22" y="8" width="20" height="36" rx="2" fill="#ffc436"/><circle cx="32" cy="49" r="2.500" fill="#fff4dc"/><path d="M10 16q-6 12 0 24M54 16q6 12 0 24" fill="none" stroke="#d9263e" stroke-width="5" stroke-linecap="round"/></svg>Jugar en vivo</a></div>
 <div id="games"></div>
 </div></main>
 <style>
