@@ -96,7 +96,7 @@ canvas{background:#fffdf6;border-radius:20px;width:min(100%,58vh,620px);aspect-r
 .pads{display:flex}.pads button{flex:1;border-radius:0;box-shadow:none;color:#fff;font-size:clamp(24px,4vw,40px);touch-action:none;overflow:hidden}
 .pads button:active{transform:none;filter:brightness(1.25)}.flip button{rotate:180deg}
 #snow{background:#dff1fa;position:relative;display:flex;flex-direction:column;color:var(--ink);overflow:hidden}
-#snow.ice{background:#ff8c94}
+#snow.ice{background:#ff8c94}#snow.sprint{background:#ffe08a}
 .lane{flex:1;position:relative;border-top:3px dashed #9cc7dc}
 .lane::after{content:"";position:absolute;right:0;inset-block:0;width:20px;background:repeating-conic-gradient(#1a1440 0 25%,#fff 0 50%) 0 0/20px 20px}
 .lane svg{position:absolute;top:50%;height:min(92%,96px);aspect-ratio:1.7;translate:0 -50%;left:0;transition:left .08s linear}
@@ -238,23 +238,27 @@ function hallaca(){
     stage.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const t=P.find(p=>p.thief),ok=P[b.dataset.k]===t;busy=false;win();game.h++;keep();show(`${art}<h2>${ok?`¡Atrapado! Fue ${esc(t.n)}`:`¡Se escapó! Fue ${esc(t.n)}`}</h2><p>${ok?'La familia gana. El culpable lava los platos.':`${esc(P[b.dataset.k].n)} era inocente y merece una disculpa. El ladrón gana.`}</p><p>El ladrón llevaba ${t.w} y olía ${t.s}.</p><button id="again">Otro misterio</button>`);on('#again',hallaca)})}}
 
 /* ---------- Trineos ---------- */
-const cols=['#d9263e','#0d8a83','#7b2f7f','#c25a00'],GOAL=110;let turnN=0;
+const cols=['#d9263e','#0d8a83','#7b2f7f','#c25a00'],GOAL=80;let turnN=0;
+// Difficulty eases with time: ice gets shorter, rarer and cheaper, and after 30 s there is none and taps count double
+const EASE=30e3;
 const sledSvg=c=>`<svg viewBox="-85 -65 180 125" aria-hidden="true"><use href="#hallaca" y="-14" transform="scale(.9)"/><use href="#gorro" y="-38"/><path d="M-70 0H66Q58 34 38 34H-52Q-68 30-70 0z" fill="${c}"/><path d="M-74 54H62Q92 54 90 30M-42 34V54M30 34V54" fill="none" stroke="#1a1440" stroke-width="7" stroke-linecap="round"/></svg>`;
 function trineos(){
   busy=false;const max=Math.min(innerWidth,innerHeight)<600?2:4;
-  show(`<div style="width:min(60vw,300px)">${sledSvg(cols[0])}</div><h2>¡Toca tu lado lo más rápido que puedas!</h2><p>Si la pista se pone roja, hay hielo. <b>Quieto</b>, porque cada toque te hace retroceder.</p><div class="row">${[2,3,4].filter(n=>n<=max).map(n=>`<button data-n="${n}">${n} trineos</button>`).join('')}</div>${max<4?'<p class="note">En un iPad pueden correr hasta 4.</p>':''}`);
+  show(`<div style="width:min(60vw,300px)">${sledSvg(cols[0])}</div><h2>¡Toca tu lado lo más rápido que puedas!</h2><p>Si la pista se pone roja, hay hielo. <b>Quieto</b>, porque tocar te hace retroceder. Con el tiempo se pone más fácil, y al final hay sprint sin hielo.</p><div class="row">${[2,3,4].filter(n=>n<=max).map(n=>`<button data-n="${n}">${n} trineos</button>`).join('')}</div>${max<4?'<p class="note">En un iPad pueden correr hasta 4.</p>':''}`);
   stage.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>race(+b.dataset.n));
   const race=n=>{busy=true;const who=[...Array(n)].map((_,i)=>names.length>=n?names[(turnN+i)%names.length]:'Trineo '+(i+1));
-    const pos=Array(n).fill(0);let go=false,ice=false,over=false;
+    const pos=Array(n).fill(0);let go=false,ice=false,over=false,sprint=false,t0=0,cap=8,loss=[];
     const pad=i=>`<button data-p="${i}" style="background:${cols[i]}">${esc(who[i])}</button>`,t=Math.floor(n/2);
     show(`<div id="track"><div class="pads flip">${who.slice(0,t).map((_,i)=>pad(i)).join('')}</div><div id="snow"><div id="sig" class="big"></div>${who.map((_,i)=>`<div class="lane">${sledSvg(cols[i])}</div>`).join('')}</div><div class="pads">${who.slice(t).map((_,i)=>pad(i+t)).join('')}</div></div>`);
     const tr=$('#track'),sig=$('#sig'),snow=$('#snow'),sl=[...snow.querySelectorAll('.lane svg')];
     const put=i=>{sl[i].style.left=`calc((100% - 20px - ${sl[i].clientWidth}px) * ${pos[i]/GOAL})`};
     tr.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
-    const hit=i=>{if(!go||over)return;pos[i]=Math.max(0,pos[i]+(ice?-4:1));put(i);if(ice)beep(140,.1,'sawtooth',.15);if(pos[i]>=GOAL){over=true;finish(i)}};
+    const hit=i=>{if(!go||over)return;if(ice){if((loss[i]||0)>=cap)return;loss[i]=(loss[i]||0)+2;beep(140,.1,'sawtooth',.15)}pos[i]=Math.max(0,Math.min(GOAL,pos[i]+(ice?-2:sprint?2:1)));put(i);if(pos[i]>=GOAL){over=true;finish(i)}};
     tr.querySelectorAll('[data-p]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();wake();hit(+b.dataset.p)};b.onclick=e=>{if(!e.detail)hit(+b.dataset.p)}});
-    const cycle=()=>{later(()=>{sig.textContent='¡HIELO!';snow.className='ice';beep(220,.4,'square',.2);later(()=>ice=true,450);later(()=>{ice=false;snow.className='';sig.textContent='';beep(880,.2);cycle()},2100+rnd(900))},2800+rnd(3000))};
-    const count=c=>{sig.textContent=c||'¡YA!';beep(c?500:1000,.25,'triangle');if(c)return later(()=>count(c-1),800);go=true;later(()=>{if(!ice)sig.textContent=''},600);cycle()};count(3);
+    const ease=()=>Math.min(1,(Date.now()-t0)/EASE);
+    const cycle=()=>later(()=>{const f=ease();if(f===1){sprint=true;sig.textContent='¡SPRINT! Vale doble';snow.className='sprint';win();return}
+      cap=f<.5?8:4;loss=[];sig.textContent='¡HIELO!';snow.className='ice';beep(220,.4,'square',.2);later(()=>ice=true,700);later(()=>{ice=false;snow.className='';sig.textContent='';beep(880,.2);cycle()},2300-800*f+rnd(400))},3000+1500*ease()+rnd(1500));
+    const count=c=>{sig.textContent=c||'¡YA!';beep(c?500:1000,.25,'triangle');if(c)return later(()=>count(c-1),800);go=true;t0=Date.now();later(()=>{if(!ice&&!sprint)sig.textContent=''},600);cycle()};count(3);
     const finish=i=>{clear();win();turnN+=n;sig.textContent='¡Gana '+who[i]+'!';snow.className='';later(()=>{busy=false;show(`<div style="width:min(60vw,300px)">${sledSvg(cols[i])}</div><h2>¡Gana ${esc(who[i])}!</h2><div class="row"><button id="nx">${names.length>n?'Siguientes corredores':'Revancha'}</button><button class="alt" id="cf">Cambiar cantidad</button></div>`);on('#nx',()=>race(n));on('#cf',trineos)},1800)}}}
 
 /* ---------- Menú ---------- */

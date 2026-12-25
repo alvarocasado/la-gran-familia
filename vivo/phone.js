@@ -49,9 +49,9 @@ const hal=v=>{bg('#7b2f7f');let open=false;const r=()=>{show(open?`<div class="c
 const vote=v=>{bg('#7b2f7f');show(`<h2>¿Quién fue?</h2><div class="names">${v.o.map(([i,n])=>`<button data-i="${+i}">${esc(n)}</button>`).join('')}</div>`);stage.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{stage.querySelectorAll('button').forEach(x=>x.disabled=true);tell({a:'vote',i:+b.dataset.i})})};
 let g=0,b=0;
 const sled=v=>{if(!$('#tap')){show('<button id="tap"></button>');g=b=0;
-    $('#tap').onpointerdown=e=>{e.preventDefault();if(cur.st==='go')g++;else if(cur.st==='ice'&&Date.now()>grace)b++};
+    $('#tap').onpointerdown=e=>{e.preventDefault();if(cur.st==='go'||cur.st==='sprint')g++;else if(cur.st==='ice'&&Date.now()>grace)b++};
     const flush=()=>{if(g||b){tell({a:'t',g,b});g=b=0}later(flush,90)};flush()}
-  if(v.st==='ice')grace=Date.now()+450;$('#tap').style.background=v.st==='ice'?'#d9263e':v.st==='go'?'#0d8a83':'#ffffff24';$('#tap').textContent={ready:'Prepárate…',go:'¡TOCA!',ice:'¡QUIETO!'}[v.st]};
+  if(v.st==='ice')grace=Date.now()+700;$('#tap').style.background=v.st==='ice'?'#d9263e':v.st==='go'?'#0d8a83':v.st==='sprint'?'#c25a00':'#ffffff24';$('#tap').textContent={ready:'Prepárate…',go:'¡TOCA!',ice:'¡QUIETO!',sprint:'¡SPRINT!'}[v.st]};
 
 show(`<svg viewBox="-70 -90 140 130" style="width:190px" aria-hidden="true"><use href="#hallaca"/><use href="#gorro" y="-28"/></svg><h2>¿Cómo te llamas?</h2><form id="nf" class="row"><input id="ni" maxlength="14" placeholder="Tu nombre" aria-label="Tu nombre" autocomplete="given-name"><button>Entrar</button></form><p class="note">Sala ${S}</p>`);bg();
 $('#ni').value=store('lgf-name')||'';

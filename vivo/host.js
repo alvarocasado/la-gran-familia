@@ -117,14 +117,17 @@ function hallaca(ps){
 
 /* Trineos: phones judge their own taps, so lag on the wifi is fair to everyone */
 function trineos(ps){
-  busy=true;const G=110,pos=ps.map(()=>0),col=i=>LANES[i%LANES.length];let go=false,over=false;
+  busy=true;// Eases with time: shorter, rarer, cheaper ice; after 30 s no ice and taps count double
+  const G=80,EASE=30e3,pos=ps.map(()=>0),col=i=>LANES[i%LANES.length];let go=false,over=false,sprint=false,t0=0,cap=8,loss=[];
   show(`<div id="track" style="grid-template-rows:minmax(0,1fr)"><div id="snow"><div id="sig" class="big"></div>${ps.map((p,i)=>`<div class="lane"><span class="lname">${esc(p.name)}</span>${sledSvg(col(i))}</div>`).join('')}</div></div>`);
   const sig=$('#sig'),snow=$('#snow'),sl=[...snow.querySelectorAll('.lane svg')],st=s=>ps.forEach((p,i)=>send(p,{k:'sled',c:col(i),st:s}));st('ready');
-  act=(p,m)=>{const i=ps.indexOf(p);if(i<0||m.a!=='t'||!go||over)return;const g=Math.min(8,Math.max(0,m.g|0)),b=Math.min(8,Math.max(0,m.b|0));pos[i]=Math.max(0,pos[i]+g-4*b);if(b)beep(140,.1,'sawtooth',.15);
+  act=(p,m)=>{const i=ps.indexOf(p);if(i<0||m.a!=='t'||!go||over)return;const g=Math.min(8,Math.max(0,m.g|0)),b=Math.min(8,Math.max(0,m.b|0));const l=Math.min(2*b,Math.max(0,cap-(loss[i]||0)));loss[i]=(loss[i]||0)+l;pos[i]=Math.max(0,pos[i]+g*(sprint?2:1)-l);if(l)beep(140,.1,'sawtooth',.15);
     sl[i].style.left=`calc((100% - 20px - ${sl[i].clientWidth}px) * ${Math.min(1,pos[i]/G)})`;
     if(pos[i]>=G){over=true;clear();win();act=null;snow.className='';sig.textContent=`¡Gana ${p.name}!`;all(ps,q=>LOOK(q===p?'¡Ganaste!':`Ganó ${p.name}`));later(()=>again(`<div style="width:min(60vw,300px)">${sledSvg(col(i))}</div><h2>¡Gana ${esc(p.name)}!</h2>`,()=>start(4)),2200)}};
-  const cycle=()=>later(()=>{sig.textContent='¡HIELO!';snow.className='ice';beep(220,.4,'square',.2);st('ice');later(()=>{snow.className='';sig.textContent='';beep(880,.2);st('go');cycle()},2200+rnd(900))},2800+rnd(3000));
-  const count=c=>{sig.textContent=c||'¡YA!';beep(c?500:1000,.25,'triangle');if(c)return later(()=>count(c-1),900);go=true;st('go');later(()=>{if(sig.textContent==='¡YA!')sig.textContent=''},600);cycle()};count(3)}
+  const ease=()=>Math.min(1,(Date.now()-t0)/EASE);
+  const cycle=()=>later(()=>{const f=ease();if(f===1){sprint=true;sig.textContent='¡SPRINT! Vale doble';snow.className='sprint';win();st('sprint');return}
+    cap=f<.5?8:4;loss=[];sig.textContent='¡HIELO!';snow.className='ice';beep(220,.4,'square',.2);st('ice');later(()=>{snow.className='';sig.textContent='';beep(880,.2);st('go');cycle()},2300-800*f+rnd(400))},3000+1500*ease()+rnd(1500));
+  const count=c=>{sig.textContent=c||'¡YA!';beep(c?500:1000,.25,'triangle');if(c)return later(()=>count(c-1),900);go=true;t0=Date.now();st('go');later(()=>{if(sig.textContent==='¡YA!')sig.textContent=''},600);cycle()};count(3)}
 
 /* Menu */
 const ARTS=["<svg viewBox=\"0 0 200 110\" aria-hidden=\"true\"><circle cx=\"60\" cy=\"66\" r=\"40\" fill=\"#0d8a83\"/><circle cx=\"60\" cy=\"62\" r=\"25\" fill=\"#fff4dc\"/><circle cx=\"138\" cy=\"60\" r=\"46\" fill=\"#d9263e\"/><circle cx=\"138\" cy=\"56\" r=\"29\" fill=\"#fff4dc\"/><g font-family=\"Lilita One,sans-serif\" text-anchor=\"middle\" fill=\"#1a1440\"><text x=\"60\" y=\"71\" font-size=\"26\">22</text><text x=\"138\" y=\"67\" font-size=\"31\">90</text></g></svg>", "<svg viewBox=\"0 0 200 110\" aria-hidden=\"true\"><rect x=\"38\" y=\"6\" width=\"104\" height=\"98\" rx=\"12\" fill=\"#fff4dc\"/><path d=\"M58 82Q62 40 90 46T118 32\" fill=\"none\" stroke=\"#d9263e\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"72\" cy=\"34\" r=\"10\" fill=\"#ffc436\"/><g transform=\"rotate(35 140 60)\"><rect x=\"130\" y=\"10\" width=\"20\" height=\"66\" fill=\"#ffc436\"/><rect x=\"140\" y=\"10\" width=\"10\" height=\"66\" fill=\"#e39b12\"/><path d=\"M130 76h20l-10 22z\" fill=\"#fff4dc\"/><path d=\"M136 89h8l-4 9z\" fill=\"#1a1440\"/><rect x=\"130\" y=\"2\" width=\"20\" height=\"12\" rx=\"4\" fill=\"#ff7452\"/></g></svg>", "<svg viewBox=\"-80 -75 160 115\" aria-hidden=\"true\"><use href=\"#hallaca\"/><use href=\"#gorro\" y=\"-26\"/></svg>"];
