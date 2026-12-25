@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>La Gran Familia en vivo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap">
+<style>
+:root{color-scheme:dark;--night:#141b4d;--deep:#0d1236;--cream:#fff4dc;--ink:#1a1440;--red:#d9263e;--sun:#ffc436;--teal:#0d8a83;--coral:#ff7452;--plum:#7b2f7f}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--night);color:var(--cream);font:600 17px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+h1,h2,h3,.big,button{font-family:"Lilita One","Arial Rounded MT Bold",system-ui,sans-serif;font-weight:400;line-height:1.08;margin:0}
+p{margin:0}
+button{font-size:21px;min-height:52px;padding:12px 24px;border:0;border-radius:16px;background:var(--sun);color:var(--ink);box-shadow:0 5px 0 #0006;cursor:pointer}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #0006}
+button:disabled{opacity:.45}
+button.alt{background:#ffffff24;color:var(--cream)}
+button:focus-visible,input:focus-visible{outline:4px solid #fff;outline-offset:2px}
+input{font:800 18px Nunito,system-ui,sans-serif;min-height:52px;padding:10px 16px;border:0;border-radius:16px;background:var(--cream);color:var(--ink);-webkit-user-select:text;user-select:text}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+[hidden]{display:none!important}
+#home>svg{display:block;width:100%;height:clamp(170px,30vh,330px)}
+.wrap{max-width:1120px;margin:auto;padding:18px max(16px,3vw) 40px}
+#home h1{font-size:clamp(38px,7vw,52px)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 32px;align-items:center;margin-bottom:20px}
+#join{display:flex;gap:18px;align-items:center;background:var(--cream);color:var(--ink);border-radius:24px;padding:14px 20px 14px 14px}
+#qr{width:168px;height:168px;flex:none}#qr svg{width:100%;height:100%;display:block}
+#code{font-size:44px;letter-spacing:4px}
+#chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;min-height:44px;align-items:center}
+#chips button{font:800 16px Nunito,sans-serif;min-height:44px;padding:6px 16px;border-radius:22px;background:#ffffff24;color:var(--cream);box-shadow:none}
+#chips .off{opacity:.45}
+#codeForm{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:26px}#codeForm input{width:120px;text-transform:uppercase}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+#games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#games button{display:grid;grid-template-rows:1fr auto auto;justify-items:start;text-align:left;gap:5px;padding:14px 18px 18px;border-radius:24px;min-height:190px;font-size:25px}
+#games button:first-child{grid-column:span 2}
+#games svg{width:100%;height:96px}
+#games span{font:800 15px/1.35 Nunito,sans-serif}
+@media(max-width:640px){#games{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#games button{font-size:21px;padding:12px 14px 15px}#games svg{height:80px}}
+
+#play{min-height:100%;display:flex;flex-direction:column}
+#play[hidden],#home[hidden]{display:none}
+#play header{display:flex;align-items:center;gap:14px;padding:12px 16px}
+#play header button{min-height:44px;padding:8px 16px;font-size:17px}
+#play header h2{font-size:23px}
+#stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:8px 18px 28px;width:100%;max-width:1000px;margin:auto}
+#stage h2{font-size:clamp(32px,6vw,52px);max-width:20ch;text-wrap:balance}
+#stage p{max-width:44ch;font-size:19px}
+.note{opacity:.85}
+.card{background:var(--cream);color:var(--ink);border-radius:26px;padding:24px;max-width:580px;width:100%;display:grid;gap:14px;text-align:left}
+.card h3{font-size:30px}.card b{font-weight:800}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;width:100%;max-width:760px}
+.names button{overflow-wrap:anywhere}
+.lives{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center}.lives i{font-style:normal;color:var(--sun);letter-spacing:3px}.lives .out{opacity:.45;text-decoration:line-through}
+#bomb{width:min(48vw,34vh,300px)}
+.boom{animation:boom .7s}@keyframes boom{0%{background:#fff}100%{background:var(--red)}}
+#tb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:26px;align-items:center;width:100%}
+#ball{width:min(40vw,250px);aspect-ratio:1;border-radius:50%;margin:auto;display:grid;place-items:center;background:radial-gradient(circle at 50% 48%,var(--cream) 52%,var(--red) 53% 88%,#9c1531 89%);color:var(--ink);font-size:clamp(56px,11vw,96px)}
+#say{font-size:21px;min-height:3em;display:grid;place-items:center;margin:auto}
+#board{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+#board span{aspect-ratio:1;display:grid;place-items:center;border-radius:9px;background:#ffffff14;font-weight:800;font-size:clamp(14px,2vw,19px)}
+#board .on{background:var(--sun);color:var(--ink)}#board .last{background:var(--red);color:#fff}
+@media(max-width:640px){#tb{grid-template-columns:minmax(0,1fr);gap:12px}#ball{width:130px;font-size:56px}#say{min-height:2.4em;font-size:18px}}
+canvas{background:#fffdf6;border-radius:20px;width:min(100%,58vh,620px);aspect-ratio:1;touch-action:none;display:block}
+.inks button{width:44px;min-height:44px;padding:0;border-radius:50%;box-shadow:none;border:4px solid transparent}.inks .sel{border-color:#fff;outline:3px solid var(--sun)}
+#track{position:fixed;inset:0;display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);background:var(--night);touch-action:none;z-index:2}
+.pads{display:flex}.pads button{flex:1;border-radius:0;box-shadow:none;color:#fff;font-size:clamp(24px,4vw,40px);touch-action:none;overflow:hidden}
+.pads button:active{transform:none;filter:brightness(1.25)}.flip button{rotate:180deg}
+#snow{background:#dff1fa;position:relative;display:flex;flex-direction:column;color:var(--ink);overflow:hidden}
+#snow.ice{background:#ff8c94}
+.lane{flex:1;position:relative;border-top:3px dashed #9cc7dc}
+.lane::after{content:"";position:absolute;right:0;inset-block:0;width:20px;background:repeating-conic-gradient(#1a1440 0 25%,#fff 0 50%) 0 0/20px 20px}
+.lane svg{position:absolute;top:50%;height:min(92%,96px);aspect-ratio:1.7;translate:0 -50%;left:0;transition:left .08s linear}
+#sig{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(40px,8vw,84px);z-index:2;pointer-events:none;text-align:center}
+
+.lname{position:absolute;left:10px;top:3px;font-weight:800;font-size:16px;z-index:1;color:var(--ink)}
+.ticks{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.ticks span{background:#ffffff24;border-radius:20px;padding:8px 16px;font-weight:800}.ticks .ok{background:var(--sun);color:var(--ink)}
+/* phones */
+body.phone #play header{display:none}
+#tap{position:fixed;inset:0;width:100%;height:100%;border-radius:0;box-shadow:none;font-size:52px;color:#fff;touch-action:none}#tap:active{transform:none;filter:brightness(1.2)}
+#cardT{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%;max-width:460px}
+#cardT button{padding:0;min-height:0;aspect-ratio:1;font-size:24px;background:var(--cream);box-shadow:none}#cardT .m{background:var(--red);color:#fff}
+#net{position:fixed;inset:auto 0 0;background:var(--ink);color:#fff;padding:12px;text-align:center;z-index:9}
+</style></head><body>
+<main id="home"><svg viewBox="0 0 1000 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Noche de Navidad en Miami: una hallaca en trineo vuela sobre las palmeras y el mar">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#141b4d"/><stop offset=".55" stop-color="#7b2f7f"/><stop offset="1" stop-color="#ff7452"/></linearGradient>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#b8405f"/><stop offset="1" stop-color="#141b4d"/></linearGradient>
+<g id="palm"><path d="M-9 0C-4-70 4-120 26-176l11 4C20-116 14-60 13 0z" fill="#0d1236"/><path d="M13 0C14-60 20-116 37-172l-5-2C14-112 8-60 6 0z" fill="#3b2360"/><g fill="#0b3b4d"><path d="M30-174c-40-34-82-26-100 14 34-16 66-18 100-14z"/><path d="M30-174c-12-44-52-62-84-44 34 4 60 18 84 44z"/><path d="M30-174c10-46 48-62 84-42-34 4-60 16-84 42z"/><path d="M30-174c42-30 84-18 98 24-32-18-64-24-98-24z"/><path d="M30-174c-34 4-54 34-48 72 10-30 24-52 48-72z"/><path d="M30-174c34 6 52 36 44 74-8-32-22-54-44-74z"/></g><g fill="#ffc436"><circle cx="1" cy="-22" r="5"/><circle cx="14" cy="-76" r="5"/><circle cx="16" cy="-128" r="5"/></g><g fill="#ff5a6e"><circle cx="12" cy="-48" r="5"/><circle cx="8" cy="-103" r="5"/><circle cx="29" cy="-152" r="5"/></g></g>
+<g id="hallaca"><path d="M-48-24Q0-36 48-24Q55 0 48 24Q0 36-48 24Q-55 0-48-24z" fill="#2f8f4e"/><path d="M-50 4Q0 14 50 4Q51 16 48 24Q0 36-48 24z" fill="#1f6b3d"/><path d="M-44-20Q0-30 44-20" fill="none" stroke="#7fcf7d" stroke-width="4" stroke-linecap="round"/><path d="M-18-30V30M18-30V30M-52 0H52" stroke="#fff4dc" stroke-width="4" fill="none"/><g fill="#1a1440"><circle cx="-8" cy="-9" r="4.5"/><circle cx="8" cy="-9" r="4.5"/></g><path d="M-9 7Q0 17 9 7" stroke="#1a1440" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+<g id="gorro"><path d="M-26 0Q-18-40 14-42Q38-40 42-12Q28-24 18-20Q24-10 26 0z" fill="#d9263e"/><rect x="-31" y="-6" width="62" height="13" rx="6.500" fill="#fff4dc"/><circle cx="43" cy="-9" r="9" fill="#fff4dc"/></g>
+<g id="sled"><path d="M-70 0H66Q58 34 38 34H-52Q-68 30-70 0z" fill="#d9263e"/><path d="M-66 18Q-60 34-52 34H38Q52 34 60 18z" fill="#9c1531"/><path d="M-74 54H62Q92 54 90 30" fill="none" stroke="#ffc436" stroke-width="7" stroke-linecap="round"/><path d="M-42 34V54M30 34V54" stroke="#ffc436" stroke-width="7"/></g>
+</defs>
+<rect width="1000" height="400" fill="url(#sky)"/>
+<g fill="#fff4dc"><circle cx="90" cy="50" r="2.500"/><circle cx="190" cy="110" r="2"/><circle cx="300" cy="40" r="3"/><circle cx="420" cy="90" r="2"/><circle cx="610" cy="36" r="2.500"/><circle cx="890" cy="130" r="2"/><circle cx="940" cy="40" r="3"/><circle cx="540" cy="140" r="2"/></g>
+<circle cx="700" cy="196" r="54" fill="#ffe3a1"/><circle cx="682" cy="182" r="10" fill="#f3c978"/><circle cx="720" cy="210" r="13" fill="#f3c978"/>
+<g fill="#4b2468"><path d="M0 316V250h46v-34h52v52h34v-78h50v96h40v-48h46v78zM1000 316V240h-44v-40h-54v60h-36v-86h-48v104h-42v-50h-50v88z"/></g>
+<g fill="#ffc436"><path d="M58 230h8v10h-8zM78 230h8v10h-8zM58 254h8v10h-8zM146 206h8v10h-8zM164 206h8v10h-8zM146 232h8v10h-8zM164 258h8v10h-8zM236 252h8v10h-8zM832 190h8v10h-8zM850 214h8v10h-8zM832 240h8v10h-8zM916 216h8v10h-8zM934 242h8v10h-8zM744 246h8v10h-8z"/></g>
+<rect y="314" width="1000" height="90" fill="url(#sea)"/><g fill="#ffe3a1"><rect x="646" y="324" width="108" height="5" rx="2"/><rect x="667" y="340" width="66" height="5" rx="2"/><rect x="681" y="356" width="38" height="5" rx="2"/></g>
+<path d="M0 400V366Q220 336 470 372T1000 364V400z" fill="#141b4d"/>
+<use href="#palm" transform="translate(120 382) scale(1.35)"/><use href="#palm" transform="translate(900 386) scale(-1.250 1.250)"/><use href="#palm" transform="translate(270 384) scale(.8)"/>
+<g transform="translate(500 248) rotate(-9) scale(1.300)"><path d="M-240 60Q-160 20-82 34" stroke="#ffe3a1" stroke-width="5" stroke-dasharray="2 16" stroke-linecap="round" fill="none"/><use href="#hallaca" y="-16"/><use href="#gorro" x="0" y="-44"/><use href="#sled"/></g></svg>
+<div class="wrap"><div class="top"><div><h1>La Gran Familia</h1><p>Escaneen el código con la cámara y jueguen desde su teléfono.</p><div id="chips"></div></div>
+<div id="join"><div id="qr"></div><div><p id="st">Creando la sala…</p><p id="code" class="big"></p></div></div></div>
+<div id="games"></div>
+<form id="codeForm"><label for="codeIn">¿Ya hay una sala? Escribe el código</label><input id="codeIn" maxlength="4" autocomplete="off" autocapitalize="characters"><button class="alt">Entrar</button></form>
+</div></main>
+<main id="play" hidden><header><button class="alt" id="back">Menú</button><h2 id="ttl"></h2></header><section id="stage"></section></main>
+<p id="net" hidden>Reconectando…</p>
+<script src="vendor/peerjs.min.js"></script><script src="vendor/qrcode.js"></script>
+<script src="common.js"></script><script src="host.js"></script><script src="phone.js"></script>
+</body></html>
