@@ -277,6 +277,7 @@ chips();
 
 /* ---------- Teléfono con código ---------- */
 const J=new URLSearchParams(location.search).get('j');
+if(!J)keep(); // same code after a reload, so nobody has to scan again
 if(J){let ok=false;try{const d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(J.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));game={s:String(d.s),t:1,h:1};names=d.n.map(String).slice(0,14);ok=true}catch{}
   document.body.classList.add('phone');$('#home').hidden=true;$('#play').hidden=false;
   const mem=(k,v)=>{k='gfp-'+tag()+'-'+k;try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
