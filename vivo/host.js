@@ -33,7 +33,7 @@ function room(){
       peer.destroy();room.n=(room.n||0)+1;if(room.n>4){room.n=0;try{sessionStorage.removeItem('lgf')}catch{}}setTimeout(room,2000)}
     else if(!$('#code').textContent)$('#st').textContent='No hay conexión con la sala. Revisa el wifi y recarga la página.'});
 }
-const chips=msg=>{const c=online().length;document.querySelectorAll('[data-g] em').forEach((e,i)=>{const k=GAMES[i][5]-c;e.textContent=k>0?(k===1?'Falta 1 teléfono':`Faltan ${k} teléfonos`):''});
+const chips=msg=>{const c=online().length;document.querySelectorAll('[data-g] em').forEach((e,i)=>{const k=GAMES[i][5]-c;e.textContent=k>0?(k===1?'Falta 1':`Faltan ${k}`):''});
   $('#chips').innerHTML=[...P.values()].map(p=>`<button data-x="${esc(p.pid)}" class="${alive(p)?'':'off'}" aria-label="Quitar a ${esc(p.name)}">${esc(p.name)} ×</button>`).join('')+(msg?`<span>${msg}</span>`:'');
   document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const p=P.get(b.dataset.x);if(!p)return chips();
     chips(`¿Quitar a ${esc(p.name)}? <button class="yes" id="outP">Sí, quitar</button> <button id="keepP">No</button>`);on('#keepP',()=>chips());
@@ -102,6 +102,16 @@ function telefono(ps){
       if(k>=0)on('#pv',()=>{k--;step()});on('#go',()=>{if(fin)return start(2);if(end){c++;k=-1}else k++;step()})};step()};
   round()}
 
+/* Secret vote from the phones. Ties vote again. done(index of the most voted, tally html) */
+function ballot(ps,q,done){clear();beep(500,.5);const V=new Map();ps.forEach((p,i)=>send(p,{k:'vote',q,o:ps.map((x,j)=>[j,x.name]).filter(x=>x[0]!==i)}));
+  show(`<h2>¡A votar!</h2><p>Cada quien vota en secreto desde su teléfono.</p><div id="tk"></div><button class="alt" id="go">Cerrar la votación</button>`);
+  const tk=()=>$('#tk').innerHTML=ticks(ps,p=>V.has(p));tk();on('#go',()=>V.size&&count());
+  act=(p,m)=>{if(m.a!=='vote'||!ps.includes(p)||V.has(p)||!ps[m.i]||ps[m.i]===p)return;V.set(p,m.i);send(p,LOOK('Voto guardado','Esperando a los demás.'));tk();if(V.size===ps.length)count()};
+  const count=()=>{act=null;const N=ps.map(()=>0);V.forEach(i=>N[i]++);const mx=Math.max(...N),top=N.flatMap((x,i)=>x===mx?[i]:[]);
+    const tally=`<div class="ticks">${N.map((x,i)=>[x,i]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).map(([x,i])=>`<span>${esc(ps[i].name)}: ${x}</span>`).join('')}</div>`;
+    if(top.length>1){all(ps,LOOK('¡Empate!'));show(`<h2>¡Empate!</h2>${tally}<p>Discutan un poco más y voten otra vez.</p><button id="go">Votar otra vez</button>`);return on('#go',()=>ballot(ps,q,done))}
+    done(top[0],tally)}}
+
 /* La última hallaca */
 function hallaca(ps){
   const D=deal(ps.map(p=>p.name)),art='<svg viewBox="-70 -90 140 130" style="width:min(40vw,210px)" aria-hidden="true"><use href="#hallaca"/><use href="#gorro" y="-28"/></svg>';busy=true;
@@ -109,15 +119,9 @@ function hallaca(ps){
   let left=300;
   show(`${art}<h2>¿Quién se comió la última hallaca?</h2><h2 id="clk" style="font-size:clamp(60px,13vw,110px)">5:00</h2><p>Miren su secreto en el teléfono y pregunten: ¿dónde estabas? ¿Qué llevabas? ¿A qué olías? ¿Qué viste? <b>Solo el culpable puede mentir</b>, y es el único que coincide con las dos pistas de la cocina.</p><button id="go">Votar ya</button>`);
   const t=()=>{left--;$('#clk').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(left<=5)beep(900,.08);left?later(t,1000):vote()};later(t,1000);
-  const vote=()=>{clear();beep(500,.5);const V=new Map();ps.forEach((p,i)=>send(p,{k:'vote',o:ps.map((q,j)=>[j,q.name]).filter(x=>x[0]!==i)}));
-    show(`<h2>¡A votar!</h2><p>Cada quien vota en secreto desde su teléfono.</p><div id="tk"></div><button class="alt" id="go">Cerrar la votación</button>`);
-    const tk=()=>$('#tk').innerHTML=ticks(ps,p=>V.has(p));tk();on('#go',()=>V.size&&count());
-    act=(p,m)=>{if(m.a!=='vote'||!ps.includes(p)||V.has(p)||!ps[m.i]||ps[m.i]===p)return;V.set(p,m.i);send(p,LOOK('Voto guardado','Esperando a los demás.'));tk();if(V.size===ps.length)count()};
-    const count=()=>{act=null;const N=ps.map(()=>0);V.forEach(i=>N[i]++);const mx=Math.max(...N),top=N.flatMap((x,i)=>x===mx?[i]:[]);
-      const tally=`<div class="ticks">${N.map((x,i)=>[x,i]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).map(([x,i])=>`<span>${esc(ps[i].name)}: ${x}</span>`).join('')}</div>`;
-      if(top.length>1){all(ps,LOOK('¡Empate!'));show(`<h2>¡Empate!</h2>${tally}<p>Discutan un poco más y voten otra vez.</p><button id="go">Votar otra vez</button>`);return on('#go',vote)}
-      const z=D.findIndex(d=>d.thief),ok=top[0]===z,T=D[z];win();all(ps,p=>LOOK(ok?`¡Atrapado! Fue ${T.n}`:`¡Se escapó! Fue ${T.n}`));
-      again(`${art}<h2>${ok?'¡Atrapado!':'¡Se escapó!'} Fue ${esc(T.n)}</h2>${tally}<p>${ok?'La familia gana. El culpable lava los platos.':`${esc(ps[top[0]].name)} era inocente y merece una disculpa.`}</p><p>El ladrón llevaba ${T.w} y olía ${T.s}.</p>`,()=>start(3))}};
+  const vote=()=>ballot(ps,'¿Quién fue?',(top,tally)=>{
+      const z=D.findIndex(d=>d.thief),ok=top===z,T=D[z];win();all(ps,p=>LOOK(ok?`¡Atrapado! Fue ${T.n}`:`¡Se escapó! Fue ${T.n}`));
+      again(`${art}<h2>${ok?'¡Atrapado!':'¡Se escapó!'} Fue ${esc(T.n)}</h2>${tally}<p>${ok?'La familia gana. El culpable lava los platos.':`${esc(ps[top].name)} era inocente y merece una disculpa.`}</p><p>El ladrón llevaba ${T.w} y olía ${T.s}.</p>`,()=>start(3))});
   on('#go',vote)}
 
 /* Trineos: phones judge their own taps, so lag on the wifi is fair to everyone */
@@ -134,9 +138,38 @@ function trineos(ps){
     cap=f<.5?8:4;loss=[];sig.textContent='¡HIELO!';snow.className='ice';beep(220,.4,'square',.2);st('ice');later(()=>{snow.className='';sig.textContent='';beep(880,.2);st('go');cycle()},2300-800*f+rnd(400))},3000+1500*ease()+rnd(1500));
   const count=c=>{sig.textContent=c||'¡YA!';beep(c?500:1000,.25,'triangle');if(c)return later(()=>count(c-1),900);go=true;t0=Date.now();st('go');later(()=>{if(sig.textContent==='¡YA!')sig.textContent=''},600);cycle()};count(3)}
 
+/* En la frente: one phone on the forehead, the word on everybody else's */
+function frente(ps){
+  let t=0,next;const pts=ps.map(()=>0);busy=false;all(ps,LOOK('En la frente','Elijan las palabras en la pantalla grande.'));
+  show(`${huSvg.replace('<svg','<svg style="width:min(46vw,210px)"')}<h2>¿Qué palabras quieren?</h2><div class="names">${HUKEYS.map((k,i)=>`<button data-d="${i}">${k}</button>`).join('')}</div>`);
+  stage.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{next=huDeck(+b.dataset.d);turn()});
+  const step=()=>{++t<ps.length?turn():rank()};
+  const turn=()=>{busy=true;const p=ps[t];all(ps,q=>q===p?{k:'hu',st:'ready'}:LOOK(`Le toca a ${p.name}`,'Prepárate para dar pistas.'));
+    show(`<p>Le toca a</p><h2 style="font-size:clamp(46px,10vw,84px)">${esc(p.name)}</h2><p>Ponte el teléfono en la frente. Los demás ven la palabra en el suyo y te dan pistas sin decirla.</p><div class="row"><button id="go">Empezar</button><button class="alt" id="sk">Saltar turno</button></div>`);
+    act=(q,m)=>{if(q===p&&m.a==='huGo')play(p)};on('#go',()=>play(p));on('#sk',step)};
+  const play=p=>{const W=[];let w=null,end=0;act=null;const push=()=>all(ps,q=>q===p?{k:'hu',st:'w',w,n:W.length}:{k:'huw',w,who:p.name});
+    show(`<h2>${esc(p.name)}</h2><h2 id="clk" style="font-size:clamp(90px,22vw,190px)">60</h2><p id="sc">0 aciertos</p>`);
+    const count=c=>{if(c){send(p,{k:'hu',st:'c',w:String(c)});$('#clk').textContent=c;beep(500,.2,'triangle');return later(()=>count(c-1),900)}beep(1000,.3,'triangle');w=next();push();end=Date.now()+60e3;tick();
+      act=(q,m)=>{if(q!==p||m.a!=='hu'||m.n!==W.length)return;W.push({w,ok:!!m.ok});beep(m.ok?880:260,.18,'triangle');const g=W.filter(x=>x.ok).length;$('#sc').textContent=g===1?'1 acierto':g+' aciertos';w=next();push()}};
+    let last=61;const tick=()=>{const l=Math.ceil((end-Date.now())/1000);if(l<=0)return done(p,W);if(l!==last){last=l;$('#clk').textContent=l;if(l<=5)beep(900,.08)}later(tick,150)};count(3)};
+  const done=(p,W)=>{act=null;boomSound();all(ps,LOOK('¡Tiempo!','Miren la pantalla grande.'));const r=()=>{pts[t]=W.filter(x=>x.ok).length;const n=ps[t+1];show(`<h2>${esc(p.name)}: ${pts[t]}</h2>${huList(W)}<button id="go">${n?`Sigue ${esc(n.name)}`:'Ver quién ganó'}</button>`);
+      stage.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{W[b.dataset.w].ok=!W[b.dataset.w].ok;r()});on('#go',step)};r()};
+  const rank=()=>{act=null;win();const R=ps.map((p,i)=>[p.name,pts[i]]).sort((a,b)=>b[1]-a[1]);all(ps,LOOK(`Ganó ${R[0][0]}`));again(huRank(R),()=>start(5))}}
+
+/* El impostor */
+const impNext=deck(IMPW);
+function impostor(ps){
+  busy=true;const[c,w]=impNext(),x=rnd(ps.length),N=ps[x].name;ps.forEach((p,i)=>send(p,i===x?{k:'imp',imp:true,c}:{k:'imp',c,w}));
+  show(`${impSvg.replace('<svg','<svg style="width:min(40vw,190px)"')}<h2>¿Quién es el impostor?</h2><p>Miren su palabra en el teléfono. Todos tienen la misma, menos uno.</p>${impRules(pick(ps).name)}<button id="go">Votar</button>`);
+  on('#go',()=>ballot(ps,'¿Quién es el impostor?',(top,tally)=>{if(top!==x)return end(false,`${esc(ps[top].name)} era inocente. El impostor era ${esc(N)}.`,tally);
+    win();all(ps,p=>LOOK(p===ps[x]?'¡Te atraparon!':`¡Atrapado! Era ${N}`,p===ps[x]?'Si adivinas la palabra en voz alta, ganas tú.':'Que intente adivinar la palabra.'));
+    show(`<h2>¡Atrapado! Era ${esc(N)}</h2>${tally}<p>Última oportunidad: si ${esc(N)} adivina la palabra, se roba la victoria.</p><div class="row"><button id="yes2">La adivinó</button><button id="no2">No la adivinó</button></div>`);
+    on('#yes2',()=>end(false,`${esc(N)} adivinó la palabra y se robó la victoria.`,''));on('#no2',()=>end(true,`Atraparon a ${esc(N)}.`,''))}));
+  const end=(ok,m,tally)=>{win();all(ps,LOOK(ok?'¡Gana la familia!':`¡Gana el impostor, ${N}!`,`La palabra era: ${w}`));again(`<h2>${ok?'¡Gana la familia!':'¡Gana el impostor!'}</h2>${tally}<p>${m}</p><p>La palabra era</p><h2>${w}</h2>`,()=>start(6))}}
+
 /* Menu */
 const ARTS=["<svg viewBox=\"0 0 200 110\" aria-hidden=\"true\"><circle cx=\"60\" cy=\"66\" r=\"40\" fill=\"#0d8a83\"/><circle cx=\"60\" cy=\"62\" r=\"25\" fill=\"#fff4dc\"/><circle cx=\"138\" cy=\"60\" r=\"46\" fill=\"#d9263e\"/><circle cx=\"138\" cy=\"56\" r=\"29\" fill=\"#fff4dc\"/><g font-family=\"Lilita One,sans-serif\" text-anchor=\"middle\" fill=\"#1a1440\"><text x=\"60\" y=\"71\" font-size=\"26\">22</text><text x=\"138\" y=\"67\" font-size=\"31\">90</text></g></svg>", "<svg viewBox=\"0 0 200 110\" aria-hidden=\"true\"><rect x=\"38\" y=\"6\" width=\"104\" height=\"98\" rx=\"12\" fill=\"#fff4dc\"/><path d=\"M58 82Q62 40 90 46T118 32\" fill=\"none\" stroke=\"#d9263e\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"72\" cy=\"34\" r=\"10\" fill=\"#ffc436\"/><g transform=\"rotate(35 140 60)\"><rect x=\"130\" y=\"10\" width=\"20\" height=\"66\" fill=\"#ffc436\"/><rect x=\"140\" y=\"10\" width=\"10\" height=\"66\" fill=\"#e39b12\"/><path d=\"M130 76h20l-10 22z\" fill=\"#fff4dc\"/><path d=\"M136 89h8l-4 9z\" fill=\"#1a1440\"/><rect x=\"130\" y=\"2\" width=\"20\" height=\"12\" rx=\"4\" fill=\"#ff7452\"/></g></svg>", "<svg viewBox=\"-80 -75 160 115\" aria-hidden=\"true\"><use href=\"#hallaca\"/><use href=\"#gorro\" y=\"-26\"/></svg>"];
-const GAMES=[['Papa caliente','La bomba salta de teléfono en teléfono. Desde 2.','#d9263e','#fff',papa,2,bombSvg.replace('id="bomb"','')],['Tómbola','Un cartón en cada teléfono. Desde 2.','#ffc436','#1a1440',tombola,2,ARTS[0]],['Teléfono dibujado','Todos dibujan y adivinan a la vez. Desde 3.','#0d8a83','#fff',telefono,3,ARTS[1]],['La última hallaca','Roles y votos secretos. Desde 4.','#7b2f7f','#fff',hallaca,4,ARTS[2]],['Trineos','Toca tu teléfono y cuidado con el hielo. Desde 2.','#ff7452','#1a1440',trineos,2,sledSvg('#d9263e')]];
+const GAMES=[['Papa caliente','La bomba salta entre teléfonos. Desde 2.','#d9263e','#fff',papa,2,bombSvg.replace('id="bomb"','')],['Tómbola','Un cartón en cada teléfono. Desde 2.','#ffc436','#1a1440',tombola,2,ARTS[0]],['Teléfono dibujado','Todos dibujan y adivinan a la vez. Desde 3.','#0d8a83','#fff',telefono,3,ARTS[1]],['La última hallaca','Roles y votos secretos. Desde 4.','#7b2f7f','#fff',hallaca,4,ARTS[2]],['Trineos','Toca tu teléfono y cuidado con el hielo. Desde 2.','#ff7452','#1a1440',trineos,2,sledSvg('#d9263e')],['En la frente','Los demás ven la palabra y te dan pistas. Desde 2.','#1f5fbf','#fff',frente,2,huSvg],['El impostor','Uno no sabe la palabra. Voto secreto. Desde 3.','#b02a78','#fff',impostor,3,impSvg]];
 $('#games').innerHTML=GAMES.map(([t,d,b,c,,,s],i)=>`<button data-g="${i}" style="background:${b};color:${c}">${s}<b>${t}</b><span>${d}</span><em></em></button>`).join('');
 const home=msg=>{act=null;busy=false;show('');try{speechSynthesis.cancel()}catch{}$('#play').hidden=true;$('#home').hidden=false;$('#exit').hidden=true;P.forEach(p=>send(p,{...WAIT}));chips(msg)};
 function start(i){const g=GAMES[i],ps=online();wake();awake();act=null;

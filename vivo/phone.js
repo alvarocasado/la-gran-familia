@@ -28,7 +28,8 @@ function view(v){
   if(v.k==='sled'&&was?.k==='sled'&&$('#tap'))return sled(v);
   if(v.k==='tomb'&&was?.k==='tomb'&&$('#cardT')&&String(was.card)===String(v.card)){ // same card: update in place so no tap gets lost
     $('#lastN').textContent=v.last||'–';stage.querySelectorAll('[data-n]').forEach(b=>b.className=v.marks.includes(+b.dataset.n)?'m':'');$('#msg').textContent=v.msg||'Toca tus números cuando salgan.';$('#ln').disabled=v.line;return}
-  ({wait,papa,boom,tomb,draw,guess,hal,vote,sled})[v.k]?.(v)}
+  if(v.k==='hu'&&v.st!=='ready'&&$('#hu'))return huWord(v.w);
+  ({wait,papa,boom,tomb,draw,guess,hal,vote,sled,hu,huw,imp})[v.k]?.(v)}
 const wait=v=>{bg();show(`<svg viewBox="-70 -90 140 130" style="width:190px" aria-hidden="true"><use href="#hallaca"/><use href="#gorro" y="-28"/></svg><h2>${esc(v.h)}</h2><p>${esc(v.p||'')}</p><p class="note">Juegas como ${esc(name)}</p>`)};
 const papa=v=>{if(v.who){bg();show(`<p>${esc(v.cat)}</p><h2>La tiene ${esc(v.who)}</h2><p>Prepárate, puede llegarte a ti.</p>`);return}
   bg('#d9263e');beep(900,.2,'square',.3);navigator.vibrate?.(200);show(`<h2>${esc(v.cat)}</h2>${bombSvg}<p>Dilo en voz alta y pásala</p><button id="go" style="font-size:38px;min-height:110px;width:100%" disabled>¡Pásala!</button>`);later(()=>$('#go').disabled=false,750);on('#go',()=>{$('#go').disabled=true;tell({a:'pass'})})};
@@ -48,7 +49,11 @@ const guess=v=>{bg('#0d8a83');show(`<h2 style="font-size:28px">¿Qué es esto?</
   const done=()=>{clear();tell({a:'done',r:v.r,t:$('#gi').value});$('#ok').disabled=true;document.activeElement.blur()};
   $('#gf').onsubmit=e=>{e.preventDefault();if($('#gi').value.trim())done();else $('#gi').focus()};timed(v.sec,done)};
 const hal=v=>{bg('#7b2f7f');let open=false;const r=()=>{show(open?`<div class="card"><h3>${v.thief?'¡Fuiste tú! Te la comiste.':'Eres inocente'}</h3>${v.thief?`<p>Estabas en la cocina, con la hallaca en la mano. Puedes mentir en todo.</p><p><b>Tu coartada falsa:</b> ${esc(v.al)}.</p>`:`<p><b>Dónde estabas:</b> ${esc(v.al)}.</p>`}<p><b>Llevabas:</b> ${esc(v.w)}. <b>Olías</b> ${esc(v.s)}.</p><p><b>Tu pista:</b> ${esc(v.clue)}</p></div><button id="go">Ocultar</button>`:`<h2>Tu secreto</h2><p>Que nadie mire tu pantalla. Puedes verlo las veces que quieras.</p><button id="go">Ver mi secreto</button>`);on('#go',()=>{open=!open;r()})};r()};
-const vote=v=>{bg('#7b2f7f');show(`<h2>¿Quién fue?</h2><div class="names">${v.o.map(([i,n])=>`<button data-i="${+i}">${esc(n)}</button>`).join('')}</div>`);stage.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{stage.querySelectorAll('button').forEach(x=>x.disabled=true);tell({a:'vote',i:+b.dataset.i})})};
+const vote=v=>{bg('#7b2f7f');show(`<h2>${esc(v.q||'¿Quién fue?')}</h2><div class="names">${v.o.map(([i,n])=>`<button data-i="${+i}">${esc(n)}</button>`).join('')}</div>`);stage.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{stage.querySelectorAll('button').forEach(x=>x.disabled=true);tell({a:'vote',i:+b.dataset.i})})};
+const hu=v=>{bg('#1f5fbf');if(v.st==='ready'){show(`<h2>¡Te toca!</h2><p>${huRules}</p><button id="go">¡Listo!</button>`);on('#go',()=>{$('#go').disabled=true;tell({a:'huGo'})});return}
+  show(huHtml());huWord(v.w);let sent=-1;huPads(ok=>{if(cur.st!=='w'||cur.n===sent)return false;sent=cur.n;tell({a:'hu',ok,n:cur.n})})};
+const huw=v=>{bg('#1f5fbf');show(`<p>Dale pistas a ${esc(v.who)} sin decir</p><div class="big" style="font-size:clamp(44px,13vw,90px)">${esc(v.w)}</div>`)};
+const imp=v=>{bg('#b02a78');let open=false;const r=()=>{show(open?`${impHtml(v.imp,esc(v.c),esc(v.w||''))}<button id="go">Ocultar</button>`:`<h2>Tu palabra secreta</h2><p>Que nadie mire tu pantalla.</p><button id="go">Ver mi palabra</button>`);on('#go',()=>{open=!open;r()})};r()};
 let g=0,b=0;
 const sled=v=>{if(!$('#tap')){show('<button id="tap"></button>');g=b=0;
     $('#tap').onpointerdown=e=>{e.preventDefault();if(cur.st==='go'||cur.st==='sprint')g++;else if(cur.st==='ice'&&Date.now()>grace)b++};

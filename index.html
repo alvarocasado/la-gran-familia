@@ -31,15 +31,16 @@ input{font:800 18px Nunito,system-ui,sans-serif;min-height:52px;padding:10px 16p
 #chips button{font:800 16px Nunito,sans-serif;min-height:44px;padding:6px 16px;border-radius:22px;background:#ffffff24;color:var(--cream);box-shadow:none}
 .bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:14px 0 18px}.bar #chips{flex:1 1 240px;margin:0}
 #live{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:6px 16px 6px 12px;border-radius:14px;background:var(--red);color:#fff;font:400 18px "Lilita One",system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 0 #0006}#live:active{transform:translateY(3px);box-shadow:0 1px 0 #0006}#live svg{width:28px;height:25px}#live path{stroke:#fff}
-#games{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-#games button{display:grid;grid-template-rows:auto auto 1fr auto;justify-items:start;text-align:left;gap:6px;padding:16px 16px 18px;border-radius:24px;min-height:225px;font-size:23px}
-#games b{font-weight:400}
-#games svg{width:100%;height:92px}
-#games span{font:800 15px/1.35 Nunito,sans-serif}
-#games em{font:800 14px/1.3 Nunito,sans-serif;background:var(--cream);color:var(--ink);border-radius:12px;padding:4px 10px}#games em:empty{display:none}
-@media(max-width:940px){#games{grid-template-columns:repeat(6,minmax(0,1fr))}#games button{grid-column:span 2}#games button:nth-child(-n+2){grid-column:span 3}}
-@media(max-width:640px){#games{gap:12px}#games button,#games button:nth-child(2){grid-column:span 3;font-size:21px;padding:12px 14px 15px;min-height:190px}#games svg{height:76px}
-#games button:first-child{grid-column:1/-1;grid-template:auto auto auto/104px 1fr;column-gap:14px;align-content:center;min-height:120px}#games button:first-child svg{grid-row:1/4;height:92px;align-self:center}#games button:first-child b{align-self:end}#games button:first-child em{grid-column:2}}
+#games{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+#games button{grid-column:span 3;display:grid;grid-template:auto auto 1fr/84px minmax(0,1fr);column-gap:14px;row-gap:5px;align-content:center;justify-items:start;text-align:left;padding:14px 16px;border-radius:24px;min-height:146px;font-size:22px}
+#games button:nth-child(n+5){grid-column:span 4}
+#games b{font-weight:400;align-self:end}
+#games svg{width:100%;height:92px;grid-row:1/4;align-self:center}
+#games span{font:800 15px/1.32 Nunito,sans-serif;grid-column:2}
+#games em{font:800 14px/1.3 Nunito,sans-serif;background:var(--cream);color:var(--ink);border-radius:12px;padding:4px 10px;grid-column:2;align-self:start}#games em:empty{display:none}
+@media(max-width:940px){#games button,#games button:nth-child(n+5){grid-column:span 6;min-height:128px}#games button:last-child{grid-column:1/-1}}
+@media(max-width:640px){#games{gap:12px}#games button,#games button:nth-child(n+5){font-size:21px;padding:12px 14px 15px;min-height:180px;grid-template:auto auto auto 1fr/minmax(0,1fr)}#games svg{height:76px;grid-row:auto}#games span,#games em{grid-column:1}
+#games button:last-child{grid-template:auto auto 1fr/96px minmax(0,1fr);min-height:120px}#games button:last-child svg{grid-row:1/4}#games button:last-child span,#games button:last-child em{grid-column:2}}
 </style>
 <main id="home">
 <svg viewBox="0 0 1000 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Noche de Navidad en Miami: una hallaca en trineo vuela sobre las palmeras y el mar">
@@ -72,6 +73,10 @@ input{font:800 18px Nunito,system-ui,sans-serif;min-height:52px;padding:10px 16p
 #play header{position:sticky;top:0;z-index:5;background:inherit}
 #back{background:var(--cream);color:var(--ink);white-space:nowrap}
 body:has(#track) #play header{visibility:hidden}body:has(#track) #back{visibility:visible;position:fixed;right:30px;top:calc(28.6% + 8px)}
+#hu{position:fixed;inset:0;z-index:2;background:#1f5fbf;touch-action:none;display:grid;grid-template-columns:1fr 1fr}#hu.yes{background:#1f8a4c}#hu.pass{background:#c25a00}
+#hu button{border-radius:0;box-shadow:none;background:none;color:#ffffffb0;height:100%;font-size:26px;display:grid;align-content:end;justify-items:start;padding:24px;touch-action:none}#hu button:active{transform:none}#hu button+button{justify-items:end}#huL{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}#huL button{font-size:18px;padding:8px 12px}
+#hs{position:absolute;top:64px;left:0;right:0;text-align:center;font:400 34px "Lilita One",system-ui,sans-serif;pointer-events:none}#hw{position:absolute;inset:104px 16px 70px;display:grid;place-items:center;text-align:center;line-height:1;pointer-events:none;color:#fff}
+body:has(#hu) #play header{visibility:hidden}body:has(#hu) #back{visibility:visible;position:fixed;left:50%;right:auto;top:10px;translate:-50%}
 #exit{position:fixed;inset:0;z-index:20;background:#0d1236d9;display:grid;place-content:center;justify-items:center;gap:22px;padding:20px;text-align:center}#exit h2{font-size:36px}#exit[hidden]{display:none}
 #play[hidden],#home[hidden]{display:none}
 #play header{display:flex;align-items:center;gap:14px;padding:12px 16px}
@@ -128,7 +133,7 @@ let names=[];try{names=JSON.parse(localStorage.getItem('gf-names'))||[]}catch{}
 const save=()=>{try{localStorage.setItem('gf-names',JSON.stringify(names))}catch{}};
 
 // Game code: {s: seed, n: names}. Phones get it in ?j= and need no connection to the iPad.
-let game={s:Math.random().toString(36).slice(2,8),t:1,h:1};try{game={...game,...JSON.parse(localStorage.getItem('gf-game'))}}catch{}
+let game={s:Math.random().toString(36).slice(2,8),t:1,h:1,i:1};try{game={...game,...JSON.parse(localStorage.getItem('gf-game'))}}catch{}
 const keep=()=>{try{localStorage.setItem('gf-game',JSON.stringify(game))}catch{}};
 const AB='ABCDEFGHJKLMNPQRSTUVWXYZ',tag=()=>seeded(game.s+'|'+names.join('|'),()=>AB[rnd(24)]+AB[rnd(24)]+AB[rnd(24)]);
 const cardFor=(i,t)=>seeded([game.s,'t',t,i].join('|'),()=>{const n=shuffle([...Array(90)].map((_,k)=>k+1)).slice(0,15).sort((a,b)=>a-b);return[0,1,2].map(r=>[0,1,2,3,4].map(c=>n[c*3+r]))});
@@ -271,13 +276,64 @@ function trineos(){
     const count=c=>{sig.textContent=c||'¡YA!';beep(c?500:1000,.25,'triangle');if(c)return later(()=>count(c-1),800);go=true;t0=Date.now();later(()=>{if(!ice&&!sprint)sig.textContent=''},600);cycle()};count(3);
     const finish=i=>{clear();win();turnN+=n;sig.textContent='¡Gana '+who[i]+'!';snow.className='';later(()=>{busy=false;show(`<div style="width:min(60vw,300px)">${sledSvg(cols[i])}</div><h2>¡Gana ${esc(who[i])}!</h2><div class="row"><button id="nx">${names.length>n?'Siguientes corredores':'Revancha'}</button><button class="alt" id="cf">Cambiar cantidad</button></div>`);on('#nx',()=>race(n));on('#cf',trineos)},1800)}}}
 
+
+/* Words for En la frente and El impostor */
+const HU={
+'Comida':'Hallaca|Pan de jamón|Turrón|Panettone|Polvorones|Ponche crema|Tequeños|Arepa|Paella|Lasaña|Roscón de Reyes|Las doce uvas|Pavo|Ensalada de gallina|Dulce de lechosa|Jamón serrano|Churros con chocolate|Cannoli|Tiramisú|Gelato|Cafecito cubano|Pastelito de guayaba|Lechón asado|Galletas de jengibre|Chocolate caliente|Tortilla española|Pizza|Croquetas|Mazapán|Espaguetis'.split('|'),
+'Personajes':'Papá Noel|Los Reyes Magos|La Befana|El Grinch|Rodolfo el reno|El Niño Jesús|Un duende|Un muñeco de nieve|El Cascanueces|San José|La Virgen María|Un pastor|Un ángel|El burro del pesebre|La señora Claus|Un camello|Scrooge|El tamborilero|Un pingüino|La abuela|El tío que baila|El cuñado|El vecino ruidoso|El niño de Mi pobre angelito|Un oso polar|El cartero|Un cantante de gaitas|Un caimán|Un flamenco|El perro de la familia'.split('|'),
+'Tradiciones':'El árbol de Navidad|El pesebre|Las luces|La estrella|Los villancicos|Las gaitas|La Misa de Gallo|El amigo secreto|El calendario de Adviento|Las medias en la chimenea|El trineo|Un regalo|Los fuegos artificiales|La Lotería de Navidad|La tómbola|El muérdago|La carta a los Reyes|El carbón|El brindis|La foto familiar|Las maletas de Año Nuevo|La ropa interior amarilla|El suéter feo|La campana|La corona en la puerta|El papel de regalo|La Nochevieja|La Nochebuena|La siesta|La sobremesa'.split('|'),
+'Mímica':'Envolver un regalo|Amasar hallacas|Comer doce uvas|Desenredar las luces|Bailar gaita|Patinar|Buscar parking|Fingir que te gusta un regalo|Dormirse en el sofá|Tomarse un selfie|Lavar los platos|Poner la estrella en el árbol|Bajar por la chimenea|Quemarse con la sopa|Espantar una iguana|Manejar en la I-95|Llamar a la abuela|Brindar|Bailar salsa|Comer espaguetis|Nadar en el mar|Pasear un perro muy fuerte|Cargar maletas|Tener frío en Miami|Montar un mueble|Cantar en la ducha|Cocinar una paella|Jugar dominó|Robarse una hallaca|Despedirse durante una hora'.split('|')};
+const HUKEYS=['Todo mezclado',...Object.keys(HU)],huDeck=i=>deck(i?HU[HUKEYS[i]]:Object.values(HU).flat());
+const huRules='Sostén el teléfono en la frente, con la pantalla hacia los demás. Ellos te dan pistas sin decir la palabra.</p><p><b>Mano derecha:</b> ¡acerté! <b>Mano izquierda:</b> paso.';
+// The holder's right hand is on the screen's left side, because the screen faces the others
+const huHtml=()=>'<div id="hu"><button data-ok="1">¡Sí!</button><button data-ok="0">Paso</button><div id="hs"></div><div id="hw" class="big"></div></div>';
+const huWord=w=>{const e=$('#hw'),l=Math.max(...w.split(' ').map(x=>x.length),4);e.textContent=w;e.style.fontSize=`min(25vh,${Math.floor(135/l)}vw)`};
+const huPads=f=>{let lock=0;document.querySelectorAll('#hu button').forEach(b=>{const h=()=>{if(Date.now()<lock)return;const ok=b.dataset.ok==='1';if(f(ok)===false)return;lock=Date.now()+450;beep(ok?880:260,.18,ok?'triangle':'square',.25);$('#hu').className=ok?'yes':'pass';setTimeout(()=>{if($('#hu'))$('#hu').className=''},260)};b.onpointerdown=e=>{e.preventDefault();h()};b.onclick=e=>{if(!e.detail)h()}})};
+const huList=W=>W.length?`<div class="names" id="huL">${W.map((x,i)=>`<button class="${x.ok?'':'alt'}" data-w="${i}">${x.ok?'✓':'✗'} ${x.w}</button>`).join('')}</div><p class="note">¿Hubo un error? Toca la palabra para corregirla.</p>`:'<p>Ninguna palabra esta vez.</p>';
+const huRank=R=>`<h2>¡Gana ${esc(R.filter(x=>x[1]===R[0][1]).map(x=>x[0]).join(' y '))}!</h2><div class="lives">${R.map(([n,p])=>`<span>${esc(n)} <i style="letter-spacing:0">${p}</i></span>`).join('')}</div>`;
+const IMPW=['Comida','Personajes','Tradiciones'].flatMap(c=>HU[c].map(w=>[c,w]));
+const impHtml=(imp,cat,w)=>`<div class="card"><h3>${imp?'¡Eres el impostor!':`La palabra es: ${w}`}</h3>${imp?`<p>Todos los demás saben la palabra. Tú solo sabes que es de <b>${cat}</b>.</p><p>Disimula, da una pista creíble y trata de adivinarla.</p>`:`<p>Categoría: <b>${cat}</b>. Hay un impostor que no la conoce.</p><p>Da una pista de una sola palabra: ni tan fácil que la adivine, ni tan rara que sospechen de ti.</p>`}</div>`;
+const impRules=s=>`<p>Empieza <b>${esc(s)}</b> y siguen por turnos. Cada quien dice <b>una sola palabra</b> como pista. Den dos vueltas y voten.</p>`;
+const MASK='<path d="M-30-20Q0-28 30-20Q34 2 14 2Q4 0 0-6Q-4 0-14 2Q-34 2-30-20z" fill="#1a1440"/><circle cx="-13" cy="-10" r="6" fill="#fff"/><circle cx="13" cy="-10" r="6" fill="#fff"/><circle cx="-10" cy="-10" r="3" fill="#1a1440"/><circle cx="16" cy="-10" r="3" fill="#1a1440"/>';
+const impSvg=`<svg viewBox="-80 -75 160 115" aria-hidden="true"><use href="#hallaca"/><use href="#gorro" y="-26"/>${MASK}</svg>`;
+const huSvg='<svg viewBox="0 0 160 120" aria-hidden="true"><path d="M38 120q0-26 42-26t42 26z" fill="#d9263e"/><circle cx="80" cy="66" r="38" fill="#f0b98d"/><path d="M43 58q2-34 37-34t37 34q-14-12-37-12t-37 12z" fill="#5d3a22"/><circle cx="67" cy="72" r="5" fill="#1a1440"/><circle cx="93" cy="72" r="5" fill="#1a1440"/><path d="M66 84q14 13 28 0" fill="none" stroke="#1a1440" stroke-width="5" stroke-linecap="round"/><g transform="rotate(-5 80 34)"><rect x="32" y="12" width="96" height="42" rx="9" fill="#ffc436"/><path d="M50 26h60M50 40h38" stroke="#1a1440" stroke-width="7" stroke-linecap="round"/></g></svg>';
+
+/* ---------- En la frente ---------- */
+function frente(){
+  let t=0,next;const pts=names.map(()=>0);busy=false;
+  show(`${huSvg.replace('<svg','<svg style="width:min(46vw,210px)"')}<h2>¿Qué palabras quieren?</h2><p>Mejor en un iPhone y de lado.</p><div class="names">${HUKEYS.map((k,i)=>`<button data-d="${i}">${k}</button>`).join('')}</div>`);
+  stage.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{next=huDeck(+b.dataset.d);turn()});
+  const turn=()=>{busy=t>0;show(`<p>Le toca a</p><h2 style="font-size:clamp(46px,10vw,84px)">${esc(names[t])}</h2><p>${huRules}</p><button id="go">¡Listo!</button>`);on('#go',play)};
+  const play=()=>{busy=true;const W=[];let w=null,end=0;show(huHtml());
+    huPads(ok=>{if(!w)return false;W.push({w,ok});w=next();huWord(w)});
+    const count=c=>{if(c){huWord(String(c));beep(500,.2,'triangle');return later(()=>count(c-1),900)}beep(1000,.3,'triangle');w=next();huWord(w);end=Date.now()+60e3;tick()};
+    let last=61;const tick=()=>{const l=Math.ceil((end-Date.now())/1000);if(l<=0)return done(W);if(l!==last){last=l;$('#hs').textContent=l;if(l<=5)beep(900,.08)}later(tick,150)};count(3)};
+  const done=W=>{boomSound();const r=()=>{pts[t]=W.filter(x=>x.ok).length;const fin=t===names.length-1;show(`<h2>${esc(names[t])}: ${pts[t]}</h2>${huList(W)}<button id="go" ${r.n?'':'disabled'}>${fin?'Ver quién ganó':`Sigue ${esc(names[t+1])}`}</button>`);
+      if(!r.n){r.n=1;later(()=>$('#go').disabled=false,900)}stage.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{W[b.dataset.w].ok=!W[b.dataset.w].ok;r()});on('#go',()=>{t++;fin?rank():turn()})};r()};
+  const rank=()=>{busy=false;win();show(`${huRank(names.map((n,i)=>[n,pts[i]]).sort((a,b)=>b[1]-a[1]))}<button id="again">Otra partida</button>`);on('#again',frente)}}
+
+/* ---------- El impostor ---------- */
+const impFor=r=>{const[c,w]=seeded(game.s+'|iw',()=>shuffle(IMPW))[(r-1)%IMPW.length];return seeded([game.s,'i',r].join('|'),()=>({c,w,x:rnd(names.length),st:rnd(names.length)}))};
+function impostor(){
+  const D=impFor(game.i),N=names[D.x];let i=0;busy=false;
+  show(`${impSvg.replace('<svg','<svg style="width:min(30vw,140px)"')}<h2>¿Quién es el impostor?</h2><p>Todos ven la misma palabra, menos uno.</p>${qrBox(game.i)}<div class="row"><button id="go2">Ya vimos la palabra</button><button class="alt" id="go">Pasar el iPad</button></div>`);
+  const turn=()=>{busy=i>0;if(i===names.length)return talk();guard(names[i],'Que nadie más mire.',()=>{busy=true;show(`${impHtml(i===D.x,D.c,D.w)}<button id="go">Memorizado, ocultar</button>`);on('#go',()=>{i++;turn()})})};
+  on('#go',turn);on('#go2',()=>talk());
+  const talk=()=>{busy=true;show(`<h2>Den sus pistas</h2>${impRules(names[D.st])}<button id="go">Votar</button>`);on('#go',vote)};
+  const vote=()=>{beep(500,.5);show(`<h2>A la cuenta de tres, señalen al impostor</h2><p>Toquen a la persona con más votos. Si hay empate, vuelvan a señalar.</p><div class="names">${names.map((n,k)=>`<button data-k="${k}">${esc(n)}</button>`).join('')}</div>`);
+    stage.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>+b.dataset.k===D.x?last():end(false,`${esc(names[b.dataset.k])} era inocente. El impostor era ${esc(N)}.`))};
+  const last=()=>{win();show(`<h2>¡Atrapado! Era ${esc(N)}</h2><p>Última oportunidad: si ${esc(N)} adivina la palabra, se roba la victoria.</p><div class="row"><button id="yes2">La adivinó</button><button id="no2">No la adivinó</button></div>`);on('#yes2',()=>end(false,`${esc(N)} adivinó la palabra y se robó la victoria.`));on('#no2',()=>end(true,`Atraparon a ${esc(N)}.`))};
+  const end=(ok,t)=>{busy=false;win();game.i++;keep();show(`<h2>${ok?'¡Gana la familia!':'¡Gana el impostor!'}</h2><p>${t}</p><p>La palabra era</p><h2>${D.w}</h2><button id="again">Otra ronda</button>`);on('#again',impostor)}}
+
 /* ---------- Menú ---------- */
 const G=[
- ['Papa caliente','Una categoría, una bomba y mucha prisa. Desde 2 jugadores.','#d9263e','#fff',papa,2,bombSvg.replace('id="bomb"','')],
+ ['Papa caliente','Una categoría, una bomba y mucha prisa. Desde 2.','#d9263e','#fff',papa,2,bombSvg.replace('id="bomb"','')],
  ['Tómbola','Un cartón en cada teléfono, o en papel. Para todos.','#ffc436','#1a1440',tombola,0,'<svg viewBox="0 0 200 110" aria-hidden="true"><circle cx="60" cy="66" r="40" fill="#0d8a83"/><circle cx="60" cy="62" r="25" fill="#fff4dc"/><circle cx="138" cy="60" r="46" fill="#d9263e"/><circle cx="138" cy="56" r="29" fill="#fff4dc"/><g font-family="Lilita One,sans-serif" text-anchor="middle" fill="#1a1440"><text x="60" y="71" font-size="26">22</text><text x="138" y="67" font-size="31">90</text></g></svg>'],
  ['Teléfono dibujado','Dibuja, adivina y mira el desastre. De 3 a 8.','#0d8a83','#fff',telefono,3,'<svg viewBox="0 0 200 110" aria-hidden="true"><rect x="38" y="6" width="104" height="98" rx="12" fill="#fff4dc"/><path d="M58 82Q62 40 90 46T118 32" fill="none" stroke="#d9263e" stroke-width="7" stroke-linecap="round"/><circle cx="72" cy="34" r="10" fill="#ffc436"/><g transform="rotate(35 140 60)"><rect x="130" y="10" width="20" height="66" fill="#ffc436"/><rect x="140" y="10" width="10" height="66" fill="#e39b12"/><path d="M130 76h20l-10 22z" fill="#fff4dc"/><path d="M136 89h8l-4 9z" fill="#1a1440"/><rect x="130" y="2" width="20" height="12" rx="4" fill="#ff7452"/></g></svg>'],
  ['La última hallaca','Cada quien ve su secreto en el teléfono. De 4 a 12.','#7b2f7f','#fff',hallaca,4,'<svg viewBox="-80 -75 160 115" aria-hidden="true"><use href="#hallaca"/><use href="#gorro" y="-26"/></svg>'],
- ['Trineos','Dedos rápidos y cuidado con el hielo. De 2 a 4.','#ff7452','#1a1440',trineos,0,sledSvg('#d9263e')]];
+ ['Trineos','Dedos rápidos y cuidado con el hielo. De 2 a 4.','#ff7452','#1a1440',trineos,0,sledSvg('#d9263e')],
+ ['En la frente','Pistas y mímica contra el reloj. Desde 2.','#1f5fbf','#fff',frente,2,huSvg],
+ ['El impostor','Cada quien ve su palabra en el teléfono. De 3 a 12.','#b02a78','#fff',impostor,3,impSvg]];
 $('#games').innerHTML=G.map(([t,d,b,c,,,s],i)=>`<button data-g="${i}" style="background:${b};color:${c}">${s}<b>${t}</b><span>${d}</span><em></em></button>`).join('');
 const chips=msg=>{document.querySelectorAll('[data-g] em').forEach((e,i)=>{const k=G[i][5]-names.length;e.textContent=k>0?(k===1?'Falta 1 nombre':`Faltan ${k} nombres`):''});
   $('#chips').innerHTML=names.map((n,i)=>`<button data-x="${i}" aria-label="Quitar a ${esc(n)}">${esc(n)} ×</button>`).join('')+(msg||!names.length?`<span>${msg||'Añade a todos una sola vez y elige un juego.'}</span>`:'');
@@ -297,13 +353,14 @@ if(J){let ok=false;try{const d=JSON.parse(new TextDecoder().decode(Uint8Array.fr
   const mem=(k,v)=>{k='gfp-'+tag()+'-'+k;try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
   const who=()=>{bg();show(`<h2>¿Quién eres?</h2><p>Código ${tag()}</p><div class="names">${names.map((n,i)=>`<button data-i="${i}">${esc(n)}</button>`).join('')}</div>`);stage.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{mem('me',+b.dataset.i);menu(+b.dataset.i)})};
   const bg=c=>{$('#play').style.background=c||'#141b4d'};
-  const menu=i=>{bg();show(`<p>Código ${tag()}</p><h2>Hola, ${esc(names[i])}</h2><p>¿Qué están jugando?</p><button id="t">Tómbola: mi cartón</button>${names.length>3?'<button id="h">La última hallaca: mi secreto</button>':''}<button class="alt" id="w">No soy ${esc(names[i])}</button>`);on('#t',()=>carton(i));if(names.length>3)on('#h',()=>secreto(i,false));on('#w',who)};
+  const menu=i=>{bg();show(`<p>Código ${tag()}</p><h2>Hola, ${esc(names[i])}</h2><p>¿Qué están jugando?</p><button id="t">Tómbola: mi cartón</button>${names.length>3?'<button id="h">La última hallaca: mi secreto</button>':''}${names.length>2?'<button id="im">El impostor: mi palabra</button>':''}<button class="alt" id="w">No soy ${esc(names[i])}</button>`);on('#t',()=>carton(i));if(names.length>2)on('#im',()=>palabra(i,false));if(names.length>3)on('#h',()=>secreto(i,false));on('#w',who)};
   const foot=(k,n)=>`<div class="row"><button class="alt" id="pv" ${n<2?'disabled':''} aria-label="Partida anterior">‹</button><b>${tag()} · ${n}</b><button class="alt" id="nx" aria-label="Partida siguiente">›</button><button class="alt" id="mn">Menú</button></div><p class="note" style="font-size:16px">Debe coincidir con el iPad. Usa › en cada partida nueva.</p>`;
   const nav=(k,i,go)=>{const set=d=>{mem(k,(mem(k)||1)+d);go()};on('#pv',()=>set(-1));on('#nx',()=>set(1));on('#mn',()=>menu(i))};
   const carton=i=>{bg();const n=mem('t')||1,c=cardFor(i,n),K='m'+i+'-'+n;let m=mem(K)||[];
     show(`<h2 style="font-size:28px">Cartón de ${esc(names[i])}</h2><div id="cardT">${c.flat().map(x=>`<button data-n="${x}" class="${m.includes(x)?'m':''}">${x}</button>`).join('')}</div><p id="hint" style="min-height:1.5em"></p>${foot('t',n)}`);
     const hint=()=>$('#hint').textContent=m.length===15?'¡Grita TÓMBOLA!':c.some(r=>r.every(x=>m.includes(x)))?'¡Tienes línea, cántala!':'Toca tus números cuando salgan.';hint();
     stage.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const x=+b.dataset.n;m=m.includes(x)?m.filter(y=>y!==x):[...m,x];b.className=m.includes(x)?'m':'';mem(K,m);hint()});nav('t',i,()=>carton(i))};
+  const palabra=(i,open)=>{bg('#b02a78');const n=mem('i')||1,D=impFor(n);show(`${open?impHtml(i===D.x,D.c,D.w):`<h2>Palabra de ${esc(names[i])}</h2><p>Que nadie mire tu pantalla.</p>`}<button id="go">${open?'Ocultar':'Ver mi palabra'}</button>${foot('i',n)}`);on('#go',()=>palabra(i,!open));nav('i',i,()=>palabra(i,false))};
   const secreto=(i,open)=>{bg('#7b2f7f');const n=mem('h')||1,p=dealFor(n)[i];
     show(`${open?cardHtml(p):`<h2>Secreto de ${esc(names[i])}</h2><p>Que nadie mire tu pantalla.</p>`}<button id="go">${open?'Ocultar':'Ver mi secreto'}</button>${foot('h',n)}`);on('#go',()=>secreto(i,!open));nav('h',i,()=>secreto(i,false))};
   if(!ok||!names.length)show('<h2>Ese código no sirve</h2><p>Escanea otra vez el código del iPad.</p>');else{const i=mem('me');i!=null&&names[i]!=null?menu(i):who()}}
