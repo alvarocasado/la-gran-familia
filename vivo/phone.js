@@ -56,4 +56,6 @@ const sled=v=>{if(!$('#tap')){show('<button id="tap"></button>');g=b=0;
 show(`<svg viewBox="-70 -90 140 130" style="width:190px" aria-hidden="true"><use href="#hallaca"/><use href="#gorro" y="-28"/></svg><h2>¿Cómo te llamas?</h2><form id="nf" class="row"><input id="ni" maxlength="14" placeholder="Tu nombre" aria-label="Tu nombre" autocomplete="given-name"><button>Entrar</button></form><p class="note">Sala ${S}</p>`);bg();
 $('#ni').value=store('lgf-name')||'';
 $('#nf').onsubmit=e=>{e.preventDefault();const n=$('#ni').value.trim();if(!n)return $('#ni').focus();name=n;store('lgf-name',n);wake();awake();document.activeElement.blur();show('<h2>Entrando…</h2><p>Mantén esta pantalla abierta.</p>');connect()};
+on('#back',()=>$('#exit').hidden=false);on('#no',()=>$('#exit').hidden=true);
+on('#yes',()=>{bye=true;conn?.close();setTimeout(()=>location.href='../',150)});
 }

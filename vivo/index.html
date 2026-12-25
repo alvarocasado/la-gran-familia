@@ -79,7 +79,12 @@ canvas{background:#fffdf6;border-radius:20px;width:min(100%,58vh,620px);aspect-r
 .lname{position:absolute;left:10px;top:3px;font-weight:800;font-size:16px;z-index:1;color:var(--ink)}
 .ticks{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.ticks span{background:#ffffff24;border-radius:20px;padding:8px 16px;font-weight:800}.ticks .ok{background:var(--sun);color:var(--ink)}
 /* phones */
-body.phone #play header{display:none}
+body.phone #ttl{display:none}body.phone:has(#tap) #play header{visibility:hidden}body.phone:has(#tap) #back{visibility:visible;position:fixed;left:16px;top:16px}
+#play header{position:sticky;top:0;z-index:5;background:inherit}
+#back{background:var(--cream);color:var(--ink);white-space:nowrap}
+body:has(#track) #play header{visibility:hidden}body:has(#track) #back{visibility:visible;position:fixed;right:30px;top:10px}
+#exit{position:fixed;inset:0;z-index:20;background:#0d1236d9;display:grid;place-content:center;justify-items:center;gap:22px;padding:20px;text-align:center}#exit h2{font-size:36px}#exit[hidden]{display:none}
+
 #tap{position:fixed;inset:0;width:100%;height:100%;border-radius:0;box-shadow:none;font-size:52px;color:#fff;touch-action:none}#tap:active{transform:none;filter:brightness(1.2)}
 #cardT{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%;max-width:460px}
 #cardT button{padding:0;min-height:0;aspect-ratio:1;font-size:24px;background:var(--cream);box-shadow:none}#cardT .m{background:var(--red);color:#fff}
@@ -109,7 +114,8 @@ body.phone #play header{display:none}
 <form id="codeForm"><label for="codeIn">¿Ya hay una sala? Escribe el código</label><input id="codeIn" maxlength="4" autocomplete="off" autocapitalize="characters"><button class="alt">Entrar</button></form>
 <p style="text-align:center;margin-top:22px"><a href="../" style="color:var(--sun);font-weight:800">Volver al modo con código</a></p>
 </div></main>
-<main id="play" hidden><header><button class="alt" id="back">Menú</button><h2 id="ttl"></h2></header><section id="stage"></section></main>
+<main id="play" hidden><header><button id="back">✕ Salir</button><h2 id="ttl"></h2></header><section id="stage"></section></main>
+<div id="exit" role="dialog" aria-labelledby="exT" hidden><h2 id="exT">¿Salir del juego?</h2><div class="row"><button id="yes">Sí, salir</button><button class="alt" id="no">Seguir jugando</button></div></div>
 <p id="net" hidden>Reconectando…</p>
 <script src="../vendor/peerjs.min.js"></script><script src="../vendor/qrcode.js"></script>
 <script src="common.js"></script><script src="host.js"></script><script src="phone.js"></script>

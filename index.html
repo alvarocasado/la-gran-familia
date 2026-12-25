@@ -65,6 +65,10 @@ input{font:800 18px Nunito,system-ui,sans-serif;min-height:52px;padding:10px 16p
 </div></main>
 <style>
 #play{min-height:100%;display:flex;flex-direction:column}
+#play header{position:sticky;top:0;z-index:5;background:inherit}
+#back{background:var(--cream);color:var(--ink);white-space:nowrap}
+body:has(#track) #play header{visibility:hidden}body:has(#track) #back{visibility:visible;position:fixed;right:30px;top:calc(28.6% + 8px)}
+#exit{position:fixed;inset:0;z-index:20;background:#0d1236d9;display:grid;place-content:center;justify-items:center;gap:22px;padding:20px;text-align:center}#exit h2{font-size:36px}#exit[hidden]{display:none}
 #play[hidden],#home[hidden]{display:none}
 #play header{display:flex;align-items:center;gap:14px;padding:12px 16px}
 #play header button{min-height:44px;padding:8px 16px;font-size:17px}
@@ -103,7 +107,8 @@ canvas{background:#fffdf6;border-radius:20px;width:min(100%,58vh,620px);aspect-r
 #sig{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(40px,8vw,84px);z-index:2;pointer-events:none;text-align:center}
 </style>
 <script src="vendor/qrcode.js"></script>
-<main id="play" hidden><header><button class="alt" id="back">Menú</button><h2 id="ttl"></h2></header><section id="stage" aria-live="polite"></section></main>
+<main id="play" hidden><header><button id="back">✕ Salir</button><h2 id="ttl"></h2></header><section id="stage" aria-live="polite"></section></main>
+<div id="exit" role="dialog" aria-labelledby="exT" hidden><h2 id="exT">¿Salir del juego?</h2><div class="row"><button id="yes">Sí, salir</button><button class="alt" id="no">Seguir jugando</button></div></div>
 <script>
 {
 const $=s=>document.querySelector(s),stage=$('#stage');
@@ -274,9 +279,8 @@ const chips=msg=>{$('#chips').innerHTML=names.map((n,i)=>`<button data-x="${i}" 
 $('#addForm').onsubmit=e=>{e.preventDefault();const v=$('#nameIn').value.trim();if(!v)return;if(names.some(n=>n.toLowerCase()===v.toLowerCase()))return chips('Ese nombre ya está. Prueba con un apodo.');if(names.length>=14)return chips('Máximo 14 jugadores.');names.push(v);$('#nameIn').value='';save();chips();$('#nameIn').focus()};
 document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const g=G[b.dataset.g];wake();if(names.length<g[5]){chips(`${g[0]} necesita al menos ${g[5]} jugadores.`);$('#nameIn').focus();return}
   $('#home').hidden=true;$('#play').hidden=false;$('#ttl').textContent=g[0];$('#play').style.background=g[2]==='#ffc436'||g[2]==='#ff7452'?'#141b4d':g[2];g[4]();navigator.wakeLock?.request('screen').then(l=>lock=l).catch(()=>{})});
-let ask=0;
-on('#back',()=>{if(busy&&Date.now()-ask>3000){ask=Date.now();$('#back').textContent='¿Salir?';setTimeout(()=>$('#back').textContent='Menú',3000);return}
-  ask=0;busy=false;$('#back').textContent='Menú';$('#play').classList.remove('boom');show('');try{speechSynthesis.cancel()}catch{}lock?.release().catch(()=>{});$('#play').hidden=true;$('#home').hidden=false;chips()});
+const leave=()=>{busy=false;$('#exit').hidden=true;$('#play').classList.remove('boom');show('');try{speechSynthesis.cancel()}catch{}lock?.release().catch(()=>{});$('#play').hidden=true;$('#home').hidden=false;chips()};
+on('#back',()=>{if(busy)$('#exit').hidden=false;else leave()});on('#yes',leave);on('#no',()=>$('#exit').hidden=true);
 chips();
 
 /* ---------- Teléfono con código ---------- */
