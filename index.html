@@ -89,7 +89,7 @@ body:has(#track) #play header{visibility:hidden}body:has(#track) #back{visibilit
 #say{font-size:21px;min-height:3em;display:grid;place-items:center;margin:auto}
 #board{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
 #board span{aspect-ratio:1;display:grid;place-items:center;border-radius:9px;background:#ffffff14;font-weight:800;font-size:clamp(14px,2vw,19px)}
-#board .on{background:var(--sun);color:var(--ink)}#board .last{background:var(--red);color:#fff}
+#board .no{opacity:.28}#board .on{background:var(--sun);color:var(--ink)}#board .last{background:var(--red);color:#fff}
 @media(max-width:640px){#tb{grid-template-columns:minmax(0,1fr);gap:12px}#ball{width:130px;font-size:56px}#say{min-height:2.4em;font-size:18px}}
 .qr{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:center;background:var(--cream);color:var(--ink);border-radius:26px;padding:16px 24px;text-align:left}.qr svg{width:min(52vw,34vh,270px);display:block}.qr p{max-width:20ch!important}.qr .big{font-size:46px;letter-spacing:3px}
 #cardT{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%;max-width:460px}#cardT button{padding:0;min-height:0;aspect-ratio:1;font-size:24px;background:var(--cream);box-shadow:none}#cardT .m{background:var(--red);color:#fff}
@@ -132,7 +132,7 @@ const dealFor=h=>seeded([game.s,'h',h].join('|'),()=>deal(names));
 const qrBox=k=>{const u=new URL(location.href);u.hash='';u.search='';u.searchParams.set('j',btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({s:game.s,n:names})))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''));const q=qrcode(0,'L');q.addData(u.href);q.make();
   return`<div class="qr">${q.createSvgTag({cellSize:4,margin:2,scalable:true})}<div><p>Escaneen y toquen su nombre. Si ya lo hicieron, vean que el código sea:</p><div class="big">${tag()} · ${k}</div></div></div>`};
 let ac;
-const wake=()=>{try{ac??=new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch{}};
+const wake=()=>{try{if(navigator.audioSession&&!document.body.classList.contains('phone'))navigator.audioSession.type='playback'; /* the big screen is heard even on silent */ ac??=new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch{}};
 addEventListener('pointerup',wake);
 const beep=(f,d=.12,type='sine',v=.3)=>{if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start();o.stop(t+d)};
 const win=()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.3,'triangle'),i*130));
@@ -169,12 +169,13 @@ function tombola(){
   if(!names.length)return bombo(false);
   busy=false;show(`<h2>Un cartón en cada teléfono</h2>${qrBox(game.t)}<div class="row"><button id="go">Empezar a cantar</button><button class="alt" id="paper">Jugar con papel</button></div>`);on('#go',()=>bombo(true));on('#paper',()=>bombo(false))}
 function bombo(cards){
-  let line=false;
-  let bag=shuffle([...Array(90)].map((_,i)=>i+1)),out=[],auto=false,voice=true;busy=false;
-  show(`<div id="tb"><div><div id="ball" class="big">?</div><p id="say">${cards?'Toquen sus números en el cartón cuando salgan.':'Cada quien escribe 10 números del 1 al 90 en un papel.'}</p></div><div id="board">${[...Array(90)].map((_,i)=>`<span>${i+1}</span>`).join('')}</div></div>
-  <div class="row"><button id="draw">Sacar número</button>${cards?'<button id="sing">¡Cantaron!</button>':''}<button class="alt" id="auto">Automático: no</button><button class="alt" id="voice">Voz: sí</button><button class="alt" id="re">Empezar de nuevo</button></div><div id="info">${cards?`<p>Código ${tag()} · ${game.t}. Una fila completa es línea. Los 15 números, ¡tómbola!</p>`:'<p class="note"><b>5 aciertos:</b> premio pequeño. <b>Los 10:</b> grita ¡Tómbola! y revisen sus números en el tablero.</p>'}</div>`);
+  let line=false;const C=cards?names.map((_,i)=>cardFor(i,game.t).flat()):[],near=new Set();
+  let bag=shuffle(cards?[...new Set(C.flat())]:[...Array(90)].map((_,i)=>i+1)),out=[] /* with cards, only numbers somebody has: about a third fewer draws */,auto=false,voice=true;busy=false;
+  show(`<div id="tb"><div><div id="ball" class="big">?</div><p id="say">${cards?'Toquen sus números en el cartón cuando salgan.':'Cada quien escribe 10 números del 1 al 90 en un papel.'}</p></div><div id="board">${[...Array(90)].map((_,i)=>`<span${cards&&!bag.includes(i+1)?' class="no"':''}>${i+1}</span>`).join('')}</div></div>
+  <div class="row"><button id="draw">Sacar número</button>${cards?'<button id="sing">¡Cantaron!</button>':''}<button class="alt" id="auto">Automático: no</button><button class="alt" id="voice">Voz: sí</button><button class="alt" id="re">Empezar de nuevo</button></div><div id="info">${cards?`<p>Código ${tag()} · ${game.t}. Una fila completa es línea. Los 15 números, ¡tómbola! Los apagados no los tiene nadie.</p>`:'<p class="note"><b>5 aciertos:</b> premio pequeño. <b>Los 10:</b> grita ¡Tómbola! y revisen sus números en el tablero.</p>'}</div>`);
   const cells=$('#board').children;
   const draw=()=>{if(!bag.length)return;busy=true;const n=bag.pop();if(out.length)cells[out.at(-1)-1].className='on';out.push(n);cells[n-1].className='last';$('#ball').textContent=n;$('#say').textContent=sayings[n-1];beep(660,.2,'triangle');
+    const nw=names.filter((x,i)=>cards&&!near.has(i)&&C[i].filter(y=>!out.includes(y)).length===1&&near.add(i));if(nw.length&&!$('#info [data-i]')){$('#info').innerHTML=`<p><b>¡Atención! A ${esc(nw.join(' y a '))} le falta un solo número.</b></p>`;beep(990,.3,'triangle')}
     if(voice)try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(n+'. '+sayings[n-1]);u.lang='es-ES';speechSynthesis.speak(u)}catch{}
     if(!bag.length){$('#draw').disabled=true;auto=false;$('#auto').textContent='Automático: no'}};
   if(cards)on('#sing',()=>{clear();if(auto){auto=false;$('#auto').textContent='Automático: no'}

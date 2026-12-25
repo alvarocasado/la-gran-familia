@@ -7,7 +7,7 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],
 const deck=a=>{let d=[];return()=>(d.length||(d=shuffle(a)),d.pop())};
 
 let ac;
-const wake=()=>{try{ac??=new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch{}};
+const wake=()=>{try{if(navigator.audioSession&&!document.body.classList.contains('phone'))navigator.audioSession.type='playback'; /* the big screen is heard even on silent */ ac??=new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch{}};
 addEventListener('pointerup',wake);
 const beep=(f,d=.12,type='sine',v=.3)=>{if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start();o.stop(t+d)};
 const win=()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.3,'triangle'),i*130));

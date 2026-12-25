@@ -62,13 +62,15 @@ function papa(ps){
 
 /* Tómbola: every phone has a 3 x 5 card */
 function tombola(ps){
-  const bag=shuffle([...Array(90)].map((_,i)=>i+1)),out=[];let auto=false,voice=true,line=null;
+  const out=[],near=new Set();let auto=false,voice=true,line=null;
   ps.forEach(p=>{const n=shuffle([...Array(90)].map((_,i)=>i+1)).slice(0,15).sort((a,b)=>a-b);p.card=[0,1,2].map(r=>[0,1,2,3,4].map(c=>n[c*3+r]));p.marks=[]});
+  const bag=shuffle([...new Set(ps.flatMap(p=>p.card.flat()))]); // only numbers somebody has: about a third fewer draws
   const view=(p,msg)=>({k:'tomb',card:p.card,marks:p.marks,last:out.at(-1)||0,line:!!line,msg});
-  show(`<div id="tb"><div><div id="ball" class="big">?</div><p id="say">Cada teléfono tiene su cartón.</p></div><div id="board">${[...Array(90)].map((_,i)=>`<span>${i+1}</span>`).join('')}</div></div>
-  <div class="row"><button id="draw">Sacar número</button><button class="alt" id="auto">Automático: no</button><button class="alt" id="voice">Voz: sí</button></div><p id="info">Completa una fila para cantar línea, o los 15 números para la tómbola.</p>`);
+  show(`<div id="tb"><div><div id="ball" class="big">?</div><p id="say">Cada teléfono tiene su cartón.</p></div><div id="board">${[...Array(90)].map((_,i)=>`<span${bag.includes(i+1)?'':' class="no"'}>${i+1}</span>`).join('')}</div></div>
+  <div class="row"><button id="draw">Sacar número</button><button class="alt" id="auto">Automático: no</button><button class="alt" id="voice">Voz: sí</button></div><p id="info">Completa una fila para cantar línea, o los 15 números para la tómbola. Los números apagados no los tiene nadie.</p>`);
   const cells=$('#board').children;all(ps,p=>view(p));
   const draw=()=>{if(!bag.length)return;busy=true;const n=bag.pop();if(out.length)cells[out.at(-1)-1].className='on';out.push(n);cells[n-1].className='last';$('#ball').textContent=n;$('#say').textContent=sayings[n-1];beep(660,.2,'triangle');all(ps,p=>view(p));
+    const nw=ps.filter(p=>!near.has(p)&&p.card.flat().filter(y=>!out.includes(y)).length===1&&near.add(p));if(nw.length){$('#info').textContent=`¡Atención! A ${nw.map(p=>p.name).join(' y a ')} le falta un solo número.`;beep(990,.3,'triangle')}
     if(voice)try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(n+'. '+sayings[n-1]);u.lang='es-ES';speechSynthesis.speak(u)}catch{}
     if(!bag.length)$('#draw').disabled=true};
   const loop=()=>{clear();if(auto&&bag.length)later(()=>{draw();loop()},6000)};

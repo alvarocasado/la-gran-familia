@@ -26,12 +26,14 @@ function view(v){
   if(v.id&&v.id===cur?.id)return;             // same screen after a reconnect: keep what the player was doing
   const was=cur;cur=v;if(v.bye)bye=true;
   if(v.k==='sled'&&was?.k==='sled'&&$('#tap'))return sled(v);
+  if(v.k==='tomb'&&was?.k==='tomb'&&$('#cardT')&&String(was.card)===String(v.card)){ // same card: update in place so no tap gets lost
+    $('#lastN').textContent=v.last||'–';stage.querySelectorAll('[data-n]').forEach(b=>b.className=v.marks.includes(+b.dataset.n)?'m':'');$('#msg').textContent=v.msg||'Toca tus números cuando salgan.';$('#ln').disabled=v.line;return}
   ({wait,papa,boom,tomb,draw,guess,hal,vote,sled})[v.k]?.(v)}
 const wait=v=>{bg();show(`<svg viewBox="-70 -90 140 130" style="width:190px" aria-hidden="true"><use href="#hallaca"/><use href="#gorro" y="-28"/></svg><h2>${esc(v.h)}</h2><p>${esc(v.p||'')}</p><p class="note">Juegas como ${esc(name)}</p>`)};
 const papa=v=>{if(v.who){bg();show(`<p>${esc(v.cat)}</p><h2>La tiene ${esc(v.who)}</h2><p>Prepárate, puede llegarte a ti.</p>`);return}
   bg('#d9263e');beep(900,.2,'square',.3);navigator.vibrate?.(200);show(`<h2>${esc(v.cat)}</h2>${bombSvg}<p>Dilo en voz alta y pásala</p><button id="go" style="font-size:38px;min-height:110px;width:100%" disabled>¡Pásala!</button>`);later(()=>$('#go').disabled=false,750);on('#go',()=>{$('#go').disabled=true;tell({a:'pass'})})};
 const boom=v=>{bg('#d9263e');boomSound();navigator.vibrate?.(600);show(`<h2 style="font-size:90px">¡PUM!</h2><p>${v.v?`Te ${v.v===1?'queda 1 vida':`quedan ${v.v} vidas`}.`:'Te quedaste sin vidas. Ahora te toca molestar a los demás.'}</p>`)};
-const tomb=v=>{bg();show(`<p>Último número</p><h2 style="font-size:64px">${v.last||'–'}</h2><div id="cardT">${v.card.flat().map(n=>`<button data-n="${+n}" class="${v.marks.includes(n)?'m':''}">${+n}</button>`).join('')}</div><p style="min-height:1.5em">${esc(v.msg||'Toca tus números cuando salgan.')}</p><div class="row"><button id="ln" ${v.line?'disabled':''}>¡Línea!</button><button id="fl">¡Tómbola!</button></div>`);
+const tomb=v=>{bg();show(`<p>Último número</p><h2 id="lastN" style="font-size:64px">${v.last||'–'}</h2><div id="cardT">${v.card.flat().map(n=>`<button data-n="${+n}" class="${v.marks.includes(n)?'m':''}">${+n}</button>`).join('')}</div><p id="msg" style="min-height:1.5em">${esc(v.msg||'Toca tus números cuando salgan.')}</p><div class="row"><button id="ln" ${v.line?'disabled':''}>¡Línea!</button><button id="fl">¡Tómbola!</button></div>`);
   stage.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>tell({a:'mark',n:+b.dataset.n}));on('#ln',()=>tell({a:'line'}));on('#fl',()=>tell({a:'full'}))};
 const timed=(sec,done)=>{let l=sec;const t=()=>{l--;$('#s').textContent=l;l<=0?done():later(t,1000)};later(t,1000)};
 const draw=v=>{bg('#0d8a83');const st=[];let c=0,s=null,id=null;
