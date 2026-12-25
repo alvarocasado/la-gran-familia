@@ -171,15 +171,16 @@ function impostor(ps){
 function arbol(ps){
   const sel=new Map(),free=ps.length>Object.keys(ARB.CH).length;busy=true;
   const taken=()=>free?{}:Object.fromEntries([...sel.values()].map(k=>[k,1])),views=()=>all(ps,p=>({k:'cast',taken:taken(),mine:sel.get(p)}));
-  const lobby=()=>{views();show(`${treeSvg.replace('<svg','<svg style="width:min(34vw,170px)"')}<h2>Salva el árbol</h2><p>Elijan su personaje en el teléfono. Hay que espantar a los animales a chancletazos y aguantar ${ARB.LAST} oleadas.</p><div id="tk"></div><button id="go">¡A jugar!</button><p class="note">Quien no elija, recibe uno al azar.</p>`);tk();on('#go',go);
+  const lobby=()=>{views();show(`${treeSvg.replace('<svg','<svg style="width:min(34vw,170px)"')}<h2>Salva el árbol</h2><p>Elijan su personaje en el teléfono. Hay que espantar a los animales a chancletazos y aguantar ${ARB.LAST} oleadas, unos 4 minutos.</p>${ARB.levels()}<div id="tk"></div><button id="go">¡A jugar!</button><p class="note">Quien no elija, recibe uno al azar.</p>`);tk();ARB.bindLevels();on('#go',go);
     act=(p,m)=>{if(m.a!=='ch'||!ps.includes(p)||!Object.hasOwn(ARB.CH,m.c)||(taken()[m.c]&&sel.get(p)!==m.c))return;sel.set(p,m.c);views();tk()}};
   const tk=()=>$('#tk').innerHTML=`<div class="ticks">${ps.map(p=>`<span class="${sel.has(p)?'ok':''}">${esc(p.name)}${sel.has(p)?': '+ARB.CH[sel.get(p)].n:''}</span>`).join('')}</div>`;
   const go=()=>{const rest=shuffle(Object.keys(ARB.CH));ps.forEach(p=>{if(!sel.has(p))sel.set(p,rest.find(k=>!taken()[k])||pick(rest))});busy=true;
     show('<div id="arb"><canvas id="ac"></canvas></div>');const g=ARB.run($('#ac'),ps.map(p=>({name:p.name,ch:sel.get(p)})),beep,end,yell);
-    all(ps,p=>({k:'ctl',ch:sel.get(p)}));act=(p,m)=>{const i=ps.indexOf(p);if(i<0)return;if(m.a==='j')g.input(i,+m.x||0,+m.y||0);else if(m.a==='b')g.act(i)};
-    const idle=()=>{ps.forEach((p,i)=>{if(!alive(p))g.input(i,0,0)});later(idle,1000)};idle()};
+    all(ps,p=>({k:'ctl',ch:sel.get(p)}));act=(p,m)=>{const i=ps.indexOf(p);if(i<0)return;if(m.a==='j')g.input(i,+m.x||0,+m.y||0);else if(m.a==='b'){g.act(i);g.P[i].hold=true}else if(m.a==='u')g.P[i].hold=false};
+    const old=[];let n=0;const tell=()=>{n++;ps.forEach((p,i)=>{const s={...ARB.stat(g.P[i]),h:g.P[i].hits},j=JSON.stringify(s);if((j!==old[i]||n%20===0)&&p.conn?.open){old[i]=j;p.conn.send({k:'am',...s})}});later(tell,100)};tell();
+    const idle=()=>{ps.forEach((p,i)=>{if(!alive(p)){g.input(i,0,0);g.P[i].hold=false}});later(idle,1000)};idle()};
   const end=r=>{act=null;all(ps,LOOK(r.win?'¡Navidad salvada!':'¡Se cayó el árbol!','Miren la pantalla grande.'));const L=[...r.P].sort((a,b)=>b.hits-a.hits);
-    again(`<h2>${r.win?'¡Navidad salvada!':`Llegaron a la oleada ${r.wave}`}</h2><p>Entre todos espantaron a ${r.score}. La chancleta de oro es para <b>${esc(L[0].name)}</b>.</p><div class="ticks">${L.map(p=>`<span>${esc(p.name)} (${ARB.CH[p.ch].n}): ${p.hits}</span>`).join('')}</div>`,go,'<button class="alt" id="ch">Cambiar personajes</button>');on('#ch',()=>start(7))};
+    again(`<h2>${r.win?'¡Navidad salvada!':`Llegaron a la oleada ${r.wave}`}</h2><p>Entre todos sumaron ${r.score} puntos.</p><div class="names">${ARB.awards(r.P).map(([a,p])=>`<div class="aw"><small>${a}</small><b>${esc(p.name)}</b></div>`).join('')}</div><div class="ticks">${L.map(p=>`<span>${esc(p.name)} (${ARB.CH[p.ch].n}): ${p.hits}</span>`).join('')}</div>`,go,'<button class="alt" id="ch">Cambiar personajes</button>');on('#ch',()=>start(7))};
   lobby()}
 
 /* Menu */

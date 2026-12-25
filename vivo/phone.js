@@ -4,14 +4,14 @@ document.body.classList.add('phone');$('#home').hidden=true;$('#play').hidden=fa
 const S=Q.get('s').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
 const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{}};
 let pid=store('lgf-pid');if(!pid){pid=Math.random().toString(36).slice(2)+Date.now().toString(36);store('lgf-pid',pid)}
-let name,peer,conn,heard=0,cur=null,q=[],bye=false,tries=0,fails=0;
+let name,peer,conn,heard=0,cur=null,q=[],bye=false,tries=0,fails=0,hits=0;
 const net=t=>{$('#net').hidden=!t;$('#net').textContent=t||''};
-const tell=m=>{if(conn?.open)conn.send(m);else if(!'tjb'.includes(m.a))q.push(m)};
+const tell=m=>{if(conn?.open)conn.send(m);else if(!'tjbu'.includes(m.a))q.push(m)};
 function connect(){
   if(bye)return;peer?.destroy();heard=Date.now();const p=peer=new Peer(peerOpts);
   p.on('open',()=>{if(p!==peer)return;const c=conn=p.connect(ROOM+S,{reliable:true});
     c.on('open',()=>{c.send({a:'join',pid,name});q.splice(0).forEach(m=>c.send(m))});
-    c.on('data',m=>{if(p!==peer)return;heard=Date.now();tries=0;net('');if(m.k==='you')name=m.name;else if(m.k!=='pong')view(m)})});
+    c.on('data',m=>{if(p!==peer)return;heard=Date.now();tries=0;net('');if(m.k==='you')name=m.name;else if(m.k==='am'){if(cur?.k==='ctl'){ARB.status(cur.ch,m);if(m.h>hits){beep(880,.08,'triangle',.25);navigator.vibrate?.(25)}hits=m.h}}else if(m.k!=='pong')view(m)})});
   p.on('error',e=>{if(p===peer&&e.type==='peer-unavailable'&&++tries>1)net(`No encuentro la sala ${S}. ¿Está abierta en la pantalla grande?`)});
 }
 const beat=()=>{if(!name||bye)return;if(conn?.open)conn.send({a:'ping'});if(Date.now()-heard>(cur?9000:15000)){ // a first connection can be slow, so give it longer
@@ -59,7 +59,7 @@ const castSet=v=>stage.querySelectorAll('[data-c]').forEach(e=>{const k=e.datase
 const cast=v=>{bg('#1f6b3d');show(`<h2>¿Quién eres?</h2>${ARB.cards(v.taken,v.mine)}`);ARB.faces(stage);stage.querySelectorAll('[data-c]').forEach(e=>e.onclick=()=>tell({a:'ch',c:e.dataset.c}))};
 const ctl=v=>{bg('#1f6b3d');show(`<div id="pad">${ARB.PAD(v.ch)}<p><b>${ARB.CH[v.ch].n}</b><br>${ARB.CH[v.ch].p}</p></div>`);let x=0,y=0,sx=0,sy=0;ARB.joy($('#joy'),(a,b)=>{x=Math.round(a*100)/100;y=Math.round(b*100)/100});
   const f=()=>{if(x!==sx||y!==sy){sx=x;sy=y;tell({a:'j',x,y})}later(f,45)};f();
-  $('#fire').onpointerdown=e=>{e.preventDefault();tell({a:'b'});navigator.vibrate?.(30);$('#fire').animate?.([{scale:.88},{scale:1}],120)}};
+  hits=0;ARB.hold($('#fire'),()=>{tell({a:'b'});$('#fire').animate?.([{scale:.88},{scale:1}],120)},()=>tell({a:'u'}))};
 let g=0,b=0;
 const sled=v=>{if(!$('#tap')){show('<button id="tap"></button>');g=b=0;
     $('#tap').onpointerdown=e=>{e.preventDefault();if(cur.st==='go'||cur.st==='sprint')g++;else if(cur.st==='ice'&&Date.now()>grace)b++};
