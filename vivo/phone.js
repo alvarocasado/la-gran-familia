@@ -4,7 +4,7 @@ document.body.classList.add('phone');$('#home').hidden=true;$('#play').hidden=fa
 const S=Q.get('s').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
 const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{}};
 let pid=store('lgf-pid');if(!pid){pid=Math.random().toString(36).slice(2)+Date.now().toString(36);store('lgf-pid',pid)}
-let name,peer,conn,heard=0,cur=null,q=[],bye=false,tries=0;
+let name,peer,conn,heard=0,cur=null,q=[],bye=false,tries=0,fails=0;
 const net=t=>{$('#net').hidden=!t;$('#net').textContent=t||''};
 const tell=m=>{if(conn?.open)conn.send(m);else if(m.a!=='t')q.push(m)};
 function connect(){
@@ -14,7 +14,9 @@ function connect(){
     c.on('data',m=>{if(p!==peer)return;heard=Date.now();tries=0;net('');if(m.k==='you')name=m.name;else if(m.k!=='pong')view(m)})});
   p.on('error',e=>{if(p===peer&&e.type==='peer-unavailable'&&++tries>1)net(`No encuentro la sala ${S}. ¿Está abierta en la pantalla grande?`)});
 }
-const beat=()=>{if(!name||bye)return;if(conn?.open)conn.send({a:'ping'});if(Date.now()-heard>9000){if($('#net').hidden)net('Reconectando…');connect()}};
+const beat=()=>{if(!name||bye)return;if(conn?.open)conn.send({a:'ping'});if(Date.now()-heard>(cur?9000:15000)){ // a first connection can be slow, so give it longer
+    if(!cur&&++fails===2)show('<h2>No logro conectar con el iPad</h2><p>Revisa que los dos estén en el mismo wifi y sin VPN. Sigo intentando.</p><p>Si no entra, usen el modo con código en la página principal.</p>');
+    if($('#net').hidden)net('Reconectando…');connect()}};
 setInterval(beat,2500);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&name&&Date.now()-heard>4000)connect()});
 
