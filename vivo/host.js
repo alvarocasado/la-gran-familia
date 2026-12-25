@@ -157,10 +157,10 @@ function frente(ps){
   const rank=()=>{act=null;win();const R=ps.map((p,i)=>[p.name,pts[i]]).sort((a,b)=>b[1]-a[1]);all(ps,LOOK(`Ganó ${R[0][0]}`));again(huRank(R),()=>start(5))}}
 
 /* El impostor */
-const impNext=deck(IMPW);
+const impNext=fresh('im',IMPW,x=>x[1]);let impWas=false; // anyone can start, but never the impostor two rounds in a row
 function impostor(ps){
-  busy=true;const[c,w]=impNext(),x=rnd(ps.length),N=ps[x].name;ps.forEach((p,i)=>send(p,i===x?{k:'imp',imp:true,c}:{k:'imp',c,w}));
-  show(`${impSvg.replace('<svg','<svg style="width:min(40vw,190px)"')}<h2>¿Quién es el impostor?</h2><p>Miren su palabra en el teléfono. Todos tienen la misma, menos uno.</p>${impRules(pick(ps).name)}<button id="go">Votar</button>`);
+  busy=true;const[c,w]=impNext(),x=rnd(ps.length),r0=rnd(ps.length),st=impWas&&r0===x?(x+1+rnd(ps.length-1))%ps.length:r0,N=ps[x].name;ps.forEach((p,i)=>send(p,i===x?{k:'imp',imp:true,c,h:HINT[w]}:{k:'imp',c,w}));
+  impWas=st===x;show(`${impSvg.replace('<svg','<svg style="width:min(40vw,190px)"')}<h2>¿Quién es el impostor?</h2><p>Miren su palabra en el teléfono. Todos tienen la misma, menos uno.</p>${impRules(ps[st].name)}<button id="go">Votar</button>`);
   on('#go',()=>ballot(ps,'¿Quién es el impostor?',(top,tally)=>{if(top!==x)return end(false,`${esc(ps[top].name)} era inocente. El impostor era ${esc(N)}.`,tally);
     win();all(ps,p=>LOOK(p===ps[x]?'¡Te atraparon!':`¡Atrapado! Era ${N}`,p===ps[x]?'Si adivinas la palabra en voz alta, ganas tú.':'Que intente adivinar la palabra.'));
     show(`<h2>¡Atrapado! Era ${esc(N)}</h2>${tally}<p>Última oportunidad: si ${esc(N)} adivina la palabra, se roba la victoria.</p><div class="row"><button id="yes2">La adivinó</button><button id="no2">No la adivinó</button></div>`);

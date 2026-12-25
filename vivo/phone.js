@@ -53,7 +53,7 @@ const vote=v=>{bg('#7b2f7f');show(`<h2>${esc(v.q||'¿Quién fue?')}</h2><div cla
 const hu=v=>{bg('#1f5fbf');if(v.st==='ready'){show(`<h2>¡Te toca!</h2><p>${huRules}</p><button id="go">¡Listo!</button>`);on('#go',()=>{$('#go').disabled=true;tell({a:'huGo'})});return}
   show(huHtml());huWord(v.w);let sent=-1;huPads(ok=>{if(cur.st!=='w'||cur.n===sent)return false;sent=cur.n;tell({a:'hu',ok,n:cur.n})})};
 const huw=v=>{bg('#1f5fbf');show(`<p>Dale pistas a ${esc(v.who)} sin decir</p><div class="big" style="font-size:clamp(44px,13vw,90px)">${esc(v.w)}</div>`)};
-const imp=v=>{bg('#b02a78');let open=false;const r=()=>{show(open?`${impHtml(v.imp,esc(v.c),esc(v.w||''))}<button id="go">Ocultar</button>`:`<h2>Tu palabra secreta</h2><p>Que nadie mire tu pantalla.</p><button id="go">Ver mi palabra</button>`);on('#go',()=>{open=!open;r()})};r()};
+const imp=v=>{bg('#b02a78');let open=false;const r=()=>{show(open?`${impHtml(v.imp,esc(v.c),esc(v.w||''),esc(v.h||''))}<button id="go">Ocultar</button>`:`<h2>Tu palabra secreta</h2><p>Que nadie mire tu pantalla.</p><button id="go">Ver mi palabra</button>`);on('#go',()=>{open=!open;r()})};r()};
 let g=0,b=0;
 const sled=v=>{if(!$('#tap')){show('<button id="tap"></button>');g=b=0;
     $('#tap').onpointerdown=e=>{e.preventDefault();if(cur.st==='go'||cur.st==='sprint')g++;else if(cur.st==='ice'&&Date.now()>grace)b++};
