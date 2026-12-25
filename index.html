@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
-<title>La Gran Familia en vivo</title>
+<title>La Gran Familia</title>
+<meta name="claude:search" content="Five Christmas party games in Spanish for one shared iPad or iPhone: a hot potato bomb with categories, a 1 to 90 tómbola (bingo) caller, a draw-and-guess telephone, a who-ate-the-last-hallaca mystery with secret roles, and a multi-touch sled race. Players type their names once and pick a game from an illustrated Miami night menu.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap">
 <style>
 :root{color-scheme:dark;--night:#141b4d;--deep:#0d1236;--cream:#fff4dc;--ink:#1a1440;--red:#d9263e;--sun:#ffc436;--teal:#0d8a83;--coral:#ff7452;--plum:#7b2f7f}
@@ -19,28 +19,51 @@ button:focus-visible,input:focus-visible{outline:4px solid #fff;outline-offset:2
 input{font:800 18px Nunito,system-ui,sans-serif;min-height:52px;padding:10px 16px;border:0;border-radius:16px;background:var(--cream);color:var(--ink);-webkit-user-select:text;user-select:text}
 .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+</style></head><body>
 <style>
-[hidden]{display:none!important}
-#home>svg{display:block;width:100%;height:clamp(170px,30vh,330px)}
+#home>svg{display:block;width:100%;height:clamp(230px,40vh,430px)}
 .wrap{max-width:1120px;margin:auto;padding:18px max(16px,3vw) 40px}
 #home h1{font-size:clamp(38px,7vw,52px)}
-.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 32px;align-items:center;margin-bottom:20px}
-#join{display:flex;gap:18px;align-items:center;background:var(--cream);color:var(--ink);border-radius:24px;padding:14px 20px 14px 14px}
-#qr{width:168px;height:168px;flex:none}#qr svg{width:100%;height:100%;display:block}
-#code{font-size:44px;letter-spacing:4px}
-#chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;min-height:44px;align-items:center}
+.top{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between}
+.top form{display:flex;gap:10px;flex:1 1 300px;max-width:460px}.top input{flex:1}
+#chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px;min-height:44px;align-items:center}
 #chips button{font:800 16px Nunito,sans-serif;min-height:44px;padding:6px 16px;border-radius:22px;background:#ffffff24;color:var(--cream);box-shadow:none}
-#chips .off{opacity:.45}
-#codeForm{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:26px}#codeForm input{width:120px;text-transform:uppercase}
-@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+#live{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;background:var(--cream);color:var(--ink);border-radius:20px;padding:14px 20px;margin-bottom:14px;text-decoration:none}#live b{font:400 23px "Lilita One",system-ui,sans-serif}
 #games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 #games button{display:grid;grid-template-rows:1fr auto auto;justify-items:start;text-align:left;gap:5px;padding:14px 18px 18px;border-radius:24px;min-height:190px;font-size:25px}
 #games button:first-child{grid-column:span 2}
 #games svg{width:100%;height:96px}
 #games span{font:800 15px/1.35 Nunito,sans-serif}
 @media(max-width:640px){#games{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#games button{font-size:21px;padding:12px 14px 15px}#games svg{height:80px}}
-
+</style>
+<main id="home">
+<svg viewBox="0 0 1000 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Noche de Navidad en Miami: una hallaca en trineo vuela sobre las palmeras y el mar">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#141b4d"/><stop offset=".55" stop-color="#7b2f7f"/><stop offset="1" stop-color="#ff7452"/></linearGradient>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#b8405f"/><stop offset="1" stop-color="#141b4d"/></linearGradient>
+<g id="palm"><path d="M-9 0C-4-70 4-120 26-176l11 4C20-116 14-60 13 0z" fill="#0d1236"/><path d="M13 0C14-60 20-116 37-172l-5-2C14-112 8-60 6 0z" fill="#3b2360"/><g fill="#0b3b4d"><path d="M30-174c-40-34-82-26-100 14 34-16 66-18 100-14z"/><path d="M30-174c-12-44-52-62-84-44 34 4 60 18 84 44z"/><path d="M30-174c10-46 48-62 84-42-34 4-60 16-84 42z"/><path d="M30-174c42-30 84-18 98 24-32-18-64-24-98-24z"/><path d="M30-174c-34 4-54 34-48 72 10-30 24-52 48-72z"/><path d="M30-174c34 6 52 36 44 74-8-32-22-54-44-74z"/></g><g fill="#ffc436"><circle cx="1" cy="-22" r="5"/><circle cx="14" cy="-76" r="5"/><circle cx="16" cy="-128" r="5"/></g><g fill="#ff5a6e"><circle cx="12" cy="-48" r="5"/><circle cx="8" cy="-103" r="5"/><circle cx="29" cy="-152" r="5"/></g></g>
+<g id="hallaca"><path d="M-48-24Q0-36 48-24Q55 0 48 24Q0 36-48 24Q-55 0-48-24z" fill="#2f8f4e"/><path d="M-50 4Q0 14 50 4Q51 16 48 24Q0 36-48 24z" fill="#1f6b3d"/><path d="M-44-20Q0-30 44-20" fill="none" stroke="#7fcf7d" stroke-width="4" stroke-linecap="round"/><path d="M-18-30V30M18-30V30M-52 0H52" stroke="#fff4dc" stroke-width="4" fill="none"/><g fill="#1a1440"><circle cx="-8" cy="-9" r="4.5"/><circle cx="8" cy="-9" r="4.5"/></g><path d="M-9 7Q0 17 9 7" stroke="#1a1440" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+<g id="gorro"><path d="M-26 0Q-18-40 14-42Q38-40 42-12Q28-24 18-20Q24-10 26 0z" fill="#d9263e"/><rect x="-31" y="-6" width="62" height="13" rx="6.500" fill="#fff4dc"/><circle cx="43" cy="-9" r="9" fill="#fff4dc"/></g>
+<g id="sled"><path d="M-70 0H66Q58 34 38 34H-52Q-68 30-70 0z" fill="#d9263e"/><path d="M-66 18Q-60 34-52 34H38Q52 34 60 18z" fill="#9c1531"/><path d="M-74 54H62Q92 54 90 30" fill="none" stroke="#ffc436" stroke-width="7" stroke-linecap="round"/><path d="M-42 34V54M30 34V54" stroke="#ffc436" stroke-width="7"/></g>
+</defs>
+<rect width="1000" height="400" fill="url(#sky)"/>
+<g fill="#fff4dc"><circle cx="90" cy="50" r="2.500"/><circle cx="190" cy="110" r="2"/><circle cx="300" cy="40" r="3"/><circle cx="420" cy="90" r="2"/><circle cx="610" cy="36" r="2.500"/><circle cx="890" cy="130" r="2"/><circle cx="940" cy="40" r="3"/><circle cx="540" cy="140" r="2"/></g>
+<circle cx="700" cy="196" r="54" fill="#ffe3a1"/><circle cx="682" cy="182" r="10" fill="#f3c978"/><circle cx="720" cy="210" r="13" fill="#f3c978"/>
+<g fill="#4b2468"><path d="M0 316V250h46v-34h52v52h34v-78h50v96h40v-48h46v78zM1000 316V240h-44v-40h-54v60h-36v-86h-48v104h-42v-50h-50v88z"/></g>
+<g fill="#ffc436"><path d="M58 230h8v10h-8zM78 230h8v10h-8zM58 254h8v10h-8zM146 206h8v10h-8zM164 206h8v10h-8zM146 232h8v10h-8zM164 258h8v10h-8zM236 252h8v10h-8zM832 190h8v10h-8zM850 214h8v10h-8zM832 240h8v10h-8zM916 216h8v10h-8zM934 242h8v10h-8zM744 246h8v10h-8z"/></g>
+<rect y="314" width="1000" height="90" fill="url(#sea)"/><g fill="#ffe3a1"><rect x="646" y="324" width="108" height="5" rx="2"/><rect x="667" y="340" width="66" height="5" rx="2"/><rect x="681" y="356" width="38" height="5" rx="2"/></g>
+<path d="M0 400V366Q220 336 470 372T1000 364V400z" fill="#141b4d"/>
+<use href="#palm" transform="translate(120 382) scale(1.35)"/><use href="#palm" transform="translate(900 386) scale(-1.250 1.250)"/><use href="#palm" transform="translate(270 384) scale(.8)"/>
+<g transform="translate(500 268) rotate(-9) scale(1.050)"><path d="M-240 60Q-160 20-82 34" stroke="#ffe3a1" stroke-width="5" stroke-dasharray="2 16" stroke-linecap="round" fill="none"/><use href="#hallaca" y="-16"/><use href="#gorro" x="0" y="-44"/><use href="#sled"/></g>
+</svg>
+<div class="wrap">
+<div class="top"><div><h1>La Gran Familia</h1><p>Venezuela, España, Italia y Miami en una sola mesa.</p></div>
+<form id="addForm"><input id="nameIn" maxlength="14" placeholder="Nombre" aria-label="Nombre del jugador" autocomplete="off"><button>Añadir</button></form></div>
+<div id="chips"></div>
+<a id="live" href="vivo/"><b>Jugar en vivo</b><span>Los cinco juegos desde el teléfono, todos conectados al iPad.</span></a>
+<div id="games"></div>
+</div></main>
+<style>
 #play{min-height:100%;display:flex;flex-direction:column}
 #play[hidden],#home[hidden]{display:none}
 #play header{display:flex;align-items:center;gap:14px;padding:12px 16px}
@@ -64,6 +87,9 @@ input{font:800 18px Nunito,system-ui,sans-serif;min-height:52px;padding:10px 16p
 #board span{aspect-ratio:1;display:grid;place-items:center;border-radius:9px;background:#ffffff14;font-weight:800;font-size:clamp(14px,2vw,19px)}
 #board .on{background:var(--sun);color:var(--ink)}#board .last{background:var(--red);color:#fff}
 @media(max-width:640px){#tb{grid-template-columns:minmax(0,1fr);gap:12px}#ball{width:130px;font-size:56px}#say{min-height:2.4em;font-size:18px}}
+.qr{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:center;background:var(--cream);color:var(--ink);border-radius:26px;padding:16px 24px;text-align:left}.qr svg{width:min(52vw,34vh,270px);display:block}.qr p{max-width:20ch!important}.qr .big{font-size:46px;letter-spacing:3px}
+#cardT{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%;max-width:460px}#cardT button{padding:0;min-height:0;aspect-ratio:1;font-size:24px;background:var(--cream);box-shadow:none}#cardT .m{background:var(--red);color:#fff}
+body.phone header{display:none!important}
 canvas{background:#fffdf6;border-radius:20px;width:min(100%,58vh,620px);aspect-ratio:1;touch-action:none;display:block}
 .inks button{width:44px;min-height:44px;padding:0;border-radius:50%;box-shadow:none;border:4px solid transparent}.inks .sel{border-color:#fff;outline:3px solid var(--sun)}
 #track{position:fixed;inset:0;display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);background:var(--night);touch-action:none;z-index:2}
@@ -75,41 +101,196 @@ canvas{background:#fffdf6;border-radius:20px;width:min(100%,58vh,620px);aspect-r
 .lane::after{content:"";position:absolute;right:0;inset-block:0;width:20px;background:repeating-conic-gradient(#1a1440 0 25%,#fff 0 50%) 0 0/20px 20px}
 .lane svg{position:absolute;top:50%;height:min(92%,96px);aspect-ratio:1.7;translate:0 -50%;left:0;transition:left .08s linear}
 #sig{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(40px,8vw,84px);z-index:2;pointer-events:none;text-align:center}
+</style>
+<script src="vendor/qrcode.js"></script>
+<main id="play" hidden><header><button class="alt" id="back">Menú</button><h2 id="ttl"></h2></header><section id="stage" aria-live="polite"></section></main>
+<script>
+{
+const $=s=>document.querySelector(s),stage=$('#stage');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let R=Math.random;
+const seeded=(str,f)=>{let h=2166136261;for(const c of str)h=Math.imul(h^c.codePointAt(0),16777619);const old=R;R=()=>{h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};try{for(let i=0;i<9;i++)R();return f()}finally{R=old}};
+const rnd=n=>Math.floor(R()*n),pick=a=>a[rnd(a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+// Deck: no repeats until everything has come out
+const deck=a=>{let d=[];return()=>(d.length||(d=shuffle(a)),d.pop())};
 
-.lname{position:absolute;left:10px;top:3px;font-weight:800;font-size:16px;z-index:1;color:var(--ink)}
-.ticks{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.ticks span{background:#ffffff24;border-radius:20px;padding:8px 16px;font-weight:800}.ticks .ok{background:var(--sun);color:var(--ink)}
-/* phones */
-body.phone #play header{display:none}
-#tap{position:fixed;inset:0;width:100%;height:100%;border-radius:0;box-shadow:none;font-size:52px;color:#fff;touch-action:none}#tap:active{transform:none;filter:brightness(1.2)}
-#cardT{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%;max-width:460px}
-#cardT button{padding:0;min-height:0;aspect-ratio:1;font-size:24px;background:var(--cream);box-shadow:none}#cardT .m{background:var(--red);color:#fff}
-#net{position:fixed;inset:auto 0 0;background:var(--ink);color:#fff;padding:12px;text-align:center;z-index:9}
-</style></head><body>
-<main id="home"><svg viewBox="0 0 1000 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Noche de Navidad en Miami: una hallaca en trineo vuela sobre las palmeras y el mar">
-<defs>
-<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#141b4d"/><stop offset=".55" stop-color="#7b2f7f"/><stop offset="1" stop-color="#ff7452"/></linearGradient>
-<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#b8405f"/><stop offset="1" stop-color="#141b4d"/></linearGradient>
-<g id="palm"><path d="M-9 0C-4-70 4-120 26-176l11 4C20-116 14-60 13 0z" fill="#0d1236"/><path d="M13 0C14-60 20-116 37-172l-5-2C14-112 8-60 6 0z" fill="#3b2360"/><g fill="#0b3b4d"><path d="M30-174c-40-34-82-26-100 14 34-16 66-18 100-14z"/><path d="M30-174c-12-44-52-62-84-44 34 4 60 18 84 44z"/><path d="M30-174c10-46 48-62 84-42-34 4-60 16-84 42z"/><path d="M30-174c42-30 84-18 98 24-32-18-64-24-98-24z"/><path d="M30-174c-34 4-54 34-48 72 10-30 24-52 48-72z"/><path d="M30-174c34 6 52 36 44 74-8-32-22-54-44-74z"/></g><g fill="#ffc436"><circle cx="1" cy="-22" r="5"/><circle cx="14" cy="-76" r="5"/><circle cx="16" cy="-128" r="5"/></g><g fill="#ff5a6e"><circle cx="12" cy="-48" r="5"/><circle cx="8" cy="-103" r="5"/><circle cx="29" cy="-152" r="5"/></g></g>
-<g id="hallaca"><path d="M-48-24Q0-36 48-24Q55 0 48 24Q0 36-48 24Q-55 0-48-24z" fill="#2f8f4e"/><path d="M-50 4Q0 14 50 4Q51 16 48 24Q0 36-48 24z" fill="#1f6b3d"/><path d="M-44-20Q0-30 44-20" fill="none" stroke="#7fcf7d" stroke-width="4" stroke-linecap="round"/><path d="M-18-30V30M18-30V30M-52 0H52" stroke="#fff4dc" stroke-width="4" fill="none"/><g fill="#1a1440"><circle cx="-8" cy="-9" r="4.5"/><circle cx="8" cy="-9" r="4.5"/></g><path d="M-9 7Q0 17 9 7" stroke="#1a1440" stroke-width="4" fill="none" stroke-linecap="round"/></g>
-<g id="gorro"><path d="M-26 0Q-18-40 14-42Q38-40 42-12Q28-24 18-20Q24-10 26 0z" fill="#d9263e"/><rect x="-31" y="-6" width="62" height="13" rx="6.500" fill="#fff4dc"/><circle cx="43" cy="-9" r="9" fill="#fff4dc"/></g>
-<g id="sled"><path d="M-70 0H66Q58 34 38 34H-52Q-68 30-70 0z" fill="#d9263e"/><path d="M-66 18Q-60 34-52 34H38Q52 34 60 18z" fill="#9c1531"/><path d="M-74 54H62Q92 54 90 30" fill="none" stroke="#ffc436" stroke-width="7" stroke-linecap="round"/><path d="M-42 34V54M30 34V54" stroke="#ffc436" stroke-width="7"/></g>
-</defs>
-<rect width="1000" height="400" fill="url(#sky)"/>
-<g fill="#fff4dc"><circle cx="90" cy="50" r="2.500"/><circle cx="190" cy="110" r="2"/><circle cx="300" cy="40" r="3"/><circle cx="420" cy="90" r="2"/><circle cx="610" cy="36" r="2.500"/><circle cx="890" cy="130" r="2"/><circle cx="940" cy="40" r="3"/><circle cx="540" cy="140" r="2"/></g>
-<circle cx="700" cy="196" r="54" fill="#ffe3a1"/><circle cx="682" cy="182" r="10" fill="#f3c978"/><circle cx="720" cy="210" r="13" fill="#f3c978"/>
-<g fill="#4b2468"><path d="M0 316V250h46v-34h52v52h34v-78h50v96h40v-48h46v78zM1000 316V240h-44v-40h-54v60h-36v-86h-48v104h-42v-50h-50v88z"/></g>
-<g fill="#ffc436"><path d="M58 230h8v10h-8zM78 230h8v10h-8zM58 254h8v10h-8zM146 206h8v10h-8zM164 206h8v10h-8zM146 232h8v10h-8zM164 258h8v10h-8zM236 252h8v10h-8zM832 190h8v10h-8zM850 214h8v10h-8zM832 240h8v10h-8zM916 216h8v10h-8zM934 242h8v10h-8zM744 246h8v10h-8z"/></g>
-<rect y="314" width="1000" height="90" fill="url(#sea)"/><g fill="#ffe3a1"><rect x="646" y="324" width="108" height="5" rx="2"/><rect x="667" y="340" width="66" height="5" rx="2"/><rect x="681" y="356" width="38" height="5" rx="2"/></g>
-<path d="M0 400V366Q220 336 470 372T1000 364V400z" fill="#141b4d"/>
-<use href="#palm" transform="translate(120 382) scale(1.35)"/><use href="#palm" transform="translate(900 386) scale(-1.250 1.250)"/><use href="#palm" transform="translate(270 384) scale(.8)"/>
-<g transform="translate(500 278) rotate(-9) scale(.95)"><path d="M-240 60Q-160 20-82 34" stroke="#ffe3a1" stroke-width="5" stroke-dasharray="2 16" stroke-linecap="round" fill="none"/><use href="#hallaca" y="-16"/><use href="#gorro" x="0" y="-44"/><use href="#sled"/></g></svg>
-<div class="wrap"><div class="top"><div><h1>La Gran Familia</h1><p>Escaneen el código con la cámara y jueguen desde su teléfono.</p><div id="chips"></div></div>
-<div id="join"><div id="qr"></div><div><p id="st">Creando la sala…</p><p id="code" class="big"></p></div></div></div>
-<div id="games"></div>
-<form id="codeForm"><label for="codeIn">¿Ya hay una sala? Escribe el código</label><input id="codeIn" maxlength="4" autocomplete="off" autocapitalize="characters"><button class="alt">Entrar</button></form>
-</div></main>
-<main id="play" hidden><header><button class="alt" id="back">Menú</button><h2 id="ttl"></h2></header><section id="stage"></section></main>
-<p id="net" hidden>Reconectando…</p>
-<script src="vendor/peerjs.min.js"></script><script src="vendor/qrcode.js"></script>
-<script src="common.js"></script><script src="host.js"></script><script src="phone.js"></script>
-</body></html>
+let names=[];try{names=JSON.parse(localStorage.getItem('gf-names'))||[]}catch{}
+const save=()=>{try{localStorage.setItem('gf-names',JSON.stringify(names))}catch{}};
+
+// Game code: {s: seed, n: names}. Phones get it in ?j= and need no connection to the iPad.
+let game={s:Math.random().toString(36).slice(2,8),t:1,h:1};try{game={...game,...JSON.parse(localStorage.getItem('gf-game'))}}catch{}
+const keep=()=>{try{localStorage.setItem('gf-game',JSON.stringify(game))}catch{}};
+const AB='ABCDEFGHJKLMNPQRSTUVWXYZ',tag=()=>seeded(game.s+'|'+names.join('|'),()=>AB[rnd(24)]+AB[rnd(24)]+AB[rnd(24)]);
+const cardFor=(i,t)=>seeded([game.s,'t',t,i].join('|'),()=>{const n=shuffle([...Array(90)].map((_,k)=>k+1)).slice(0,15).sort((a,b)=>a-b);return[0,1,2].map(r=>[0,1,2,3,4].map(c=>n[c*3+r]))});
+const dealFor=h=>seeded([game.s,'h',h].join('|'),()=>deal(names));
+const qrBox=k=>{const u=new URL(location.href);u.hash='';u.search='';u.searchParams.set('j',btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({s:game.s,n:names})))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''));const q=qrcode(0,'L');q.addData(u.href);q.make();
+  return`<div class="qr">${q.createSvgTag({cellSize:4,margin:2,scalable:true})}<div><p>Escaneen y toquen su nombre. Si ya lo hicieron, vean que el código sea:</p><div class="big">${tag()} · ${k}</div></div></div>`};
+let ac;
+const wake=()=>{try{ac??=new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch{}};
+addEventListener('pointerup',wake);
+const beep=(f,d=.12,type='sine',v=.3)=>{if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start();o.stop(t+d)};
+const win=()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.3,'triangle'),i*130));
+const boomSound=()=>{if(!ac)return;const n=ac.sampleRate*1.2,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**3;const s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);s.start();beep(60,1,'sine',.9)};
+
+let timers=[],lock;
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+const clear=()=>{timers.forEach(clearTimeout);timers=[]};
+const show=html=>{clear();stage.innerHTML=html;scrollTo(0,0)};
+const on=(s,f)=>{$(s).onclick=f};
+let busy=false;
+
+/* ---------- Papa caliente ---------- */
+const cats=deck(['Cosas que lleva una hallaca','Excusas para llegar tarde','Cosas que hay en la cartera de una mamá','Palabras italianas que todos conocemos','Dulces de Navidad de cualquier país','Playas de Venezuela, España o Italia','Cosas que se dicen manejando por la I-95','Tipos de pasta','Tapas españolas','Rellenos de arepa','Cosas que siempre se pierden en casa','Frases típicas de abuela','Canciones que suenan en toda fiesta familiar','Ciudades de Italia','Ciudades de España','Ciudades de Venezuela','Lugares de Miami y sus alrededores','Regalos que nadie quiere recibir','Cosas que haces después de comer demasiado','Quesos','Cosas rojas','Palabras venezolanas que un español no entiende','Palabras españolas que un venezolano no entiende','Cosas que se compran en Publix','Cosas que llevas a la playa','Animales que verías en Florida','Sabores de helado','Equipos de fútbol o de béisbol','Cosas que dice quien no quiere lavar los platos','Propósitos de Año Nuevo que nadie cumple','Bebidas para brindar','Cosas que hay en un pesebre','Apodos cariñosos','Películas de Navidad','Cosas que se fríen','Frutas tropicales','Cosas que se te olvidan al viajar','Cosas que hace tu tío en las fiestas','Bailes','Ingredientes de una paella']);
+const bombSvg=`<svg id="bomb" viewBox="0 0 200 200" aria-hidden="true"><path d="M128 52Q138 14 172 26" fill="none" stroke="#fff4dc" stroke-width="8" stroke-linecap="round"/><path d="M174 4l5 14 15-3-9 12 11 11-15-1-5 14-6-13-15 3 9-12-10-11 15 1z" fill="#ffc436"/><rect x="106" y="42" width="38" height="26" rx="7" transform="rotate(20 125 55)" fill="#5d3a22"/><path d="M42 72Q88 34 140 62Q186 96 160 150Q120 202 62 176Q6 140 42 72z" fill="#c98544"/><path d="M160 150Q120 202 62 176Q28 156 24 122Q60 168 112 152Q152 138 164 92Q176 118 160 150z" fill="#a0632d"/><g fill="#7a4720"><ellipse cx="60" cy="86" rx="7" ry="4"/><ellipse cx="132" cy="146" rx="7" ry="4"/><ellipse cx="140" cy="84" rx="5" ry="3"/></g><circle cx="78" cy="112" r="13" fill="#fff"/><circle cx="118" cy="110" r="13" fill="#fff"/><circle cx="81" cy="114" r="6" fill="#1a1440"/><circle cx="115" cy="112" r="6" fill="#1a1440"/><path d="M64 92l20 7M132 90l-20 7" stroke="#5d3a22" stroke-width="6" stroke-linecap="round"/><ellipse cx="99" cy="142" rx="12" ry="9" fill="#5d3a22"/></svg>`;
+function papa(){
+  let L=names.map(n=>({n,v:3})),prev=null;
+  const lives=()=>`<div class="lives">${L.map(p=>`<span class="${p.v?'':'out'}">${esc(p.n)} <i>${'♥'.repeat(p.v)}</i></span>`).join('')}</div>`;
+  const ready=()=>{busy=L.some(p=>p.v<3);let c=cats();show(`<p>Di algo de la categoría y pasa el teléfono. Si te explota, pierdes una vida.</p><h2 id="cat">${c}</h2>${bombSvg}<div class="row"><button id="go">Encender la mecha</button><button class="alt" id="other">Otra categoría</button>${prev?'<button class="alt" id="undo">Deshacer</button>':''}</div>${lives()}`);
+    on('#other',()=>{c=cats();$('#cat').textContent=c});on('#go',()=>run(c));if(prev)on('#undo',()=>{L=prev;prev=null;ready()})};
+  const run=c=>{busy=true;show(`<h2>${c}</h2>${bombSvg}<p class="big" style="font-size:30px">¡Pásala, pásala!</p>`);
+    const total=15e3+rnd(30e3),t0=Date.now();
+    const tick=()=>{const f=(Date.now()-t0)/total;if(f>=1)return boom();beep(f>.75?1100:800,.05,'square',.18);$('#bomb').animate?.([{scale:1},{scale:1.07},{scale:1}],140);later(tick,Math.min(900-680*f,total-(Date.now()-t0)+5))};tick()};
+  const boom=()=>{boomSound();navigator.vibrate?.(500);const a=L.filter(p=>p.v);show(`<h2 style="font-size:clamp(60px,14vw,120px)">¡PUM!</h2><p>¿Quién tenía la papa?</p><div class="names">${a.map(p=>`<button data-i="${L.indexOf(p)}">${esc(p.n)}</button>`).join('')}</div>`);
+    $('#play').classList.add('boom');later(()=>$('#play').classList.remove('boom'),700);
+    // brief pause so nobody taps a name by accident while passing
+    const bs=stage.querySelectorAll('[data-i]');bs.forEach(b=>{b.disabled=true;b.onclick=()=>{prev=L.map(p=>({...p}));L[b.dataset.i].v--;const r=L.filter(p=>p.v);r.length>1?ready():end(r[0])}});later(()=>bs.forEach(b=>b.disabled=false),900)};
+  const end=w=>{busy=false;win();show(`<h2>¡Gana ${esc(w.n)}!</h2><p>Queda oficialmente libre de lavar los platos.</p><div class="row"><button id="again">Otra partida</button><button class="alt" id="undo">Deshacer</button></div>`);on('#again',papa);on('#undo',()=>{L=prev;prev=null;ready()})};
+  ready()}
+
+/* ---------- Tómbola ---------- */
+const sayings=`Solo, como el último trozo de pan de jamón|Los dos que siempre llegan tarde|Los tres Reyes Magos|Las patas de la mesa de los niños|Los minutos que faltan, dice el que ni ha salido|Día de Reyes: en España, roscón|La semana entera comiendo sobras|Acostado es infinito, como la sobremesa|La gata tiene más vidas que tú|Diez hallacas, y “solo probé una”|Las once y nadie ha puesto la mesa|Las doce uvas, sin atragantarse|En Italia trae suerte, en España ni lo nombres|San Valentín, prepara la cartera|La niña bonita|Dulces dieciséis, y ya quiere carro|En Italia, el número de la mala suerte|La mayoría de edad, pero cocina mamá|Diecinueve primos y un solo baño|Las regiones de Italia, y cada una con su salsa|Veintiuna, y la abuela ganando al dominó|Los dos patitos|Los estados de Venezuela|¡Nochebuena!|¡Navidad! Natale! Hoy no se trabaja|Boxing Day: a devolver regalos|Florida fue el estado número 27|Día de los Inocentes, cuidado|Los grados que hace en Miami en diciembre|Treinta, y otra vez treinta|Nochevieja, busca las uvas|Los dientes, si no abusaste del turrón|La edad de Cristo|El prefijo de España: ¡coge el teléfono!|Treinta y cinco minutos buscando parking|Tres docenas de hallacas|Con fiebre no se come panettone… bueno, sí|Treinta y ocho mensajes en el grupo familiar|El prefijo de Italia: pronto!|Los cuarenta, los nuevos veinte|Cuarenta y uno, y sigue en la mesa de los niños|Los kilómetros del maratón, después del postre|Cuarenta y tres fotos y en todas sale alguien con los ojos cerrados|Cuarenta y cuatro gatos, en fila de seis con resto de dos|Medio partido de fútbol|Cuarenta y seis veces “ya vamos saliendo”|El muerto que habla|Cuarenta y ocho horas de digestión|A uno de los cincuenta|Medio siglo, y baila mejor que tú|Cincuenta y uno, el que pide otro cafecito|Las semanas del año a dieta… desde el lunes|Cincuenta y tres pasas, y todas en tu plato|Cincuenta y cuatro cuentos del tío|El límite de velocidad que nadie respeta|Cincuenta y seis cables y ninguno es el cargador|Cincuenta y siete tuppers sin tapa|El prefijo de Venezuela: ¡aló!|Cincuenta y nueve segundos y se acaba|Un minuto de silencio por la dieta|Sesenta y uno, ninguno|Sesenta y dos, arroz con mango|Sesenta y tres, siéntate otra vez|Las casillas del ajedrez|Sesenta y cinco, y con más energía que tú|La ruta 66, sin peajes|Sesenta y siete, y nadie recoge|Sesenta y ocho, bizcocho|Sesenta y nueve, en Miami siempre llueve|Setenta, y no los aparenta|Setenta y uno, ¿queda algún desayuno?|Setenta y dos, adiós a los dos… que tardan una hora|Setenta y tres, ¿lo quieres del revés?|Setenta y cuatro, límpiame el plato|Setenta y cinco, pega un brinco|Setenta y seis, ¿y ustedes qué comeréis?|En Italia, las piernas de las damas|Setenta y ocho, regálame un bizcocho|Setenta y nueve, ¿quién se mueve?|La vuelta al mundo, en días|Ochenta y uno, pavo ninguno|Ochenta y dos, turrón para dos|Ochenta y tres, un café exprés|Ochenta y cuatro, se escapó el gato|Ochenta y cinco, un beso y un brinco|Ochenta y seis, ya vienen los Reyes|Ochenta y siete, guarda el juguete|Las dos señoras gorditas: las gaiteras del 88|Ochenta y nueve, casi, casi|En Italia, la paura: ¡el miedo!`.split('|');
+function tombola(){
+  if(!names.length)return bombo(false);
+  busy=false;show(`<h2>Un cartón en cada teléfono</h2>${qrBox(game.t)}<div class="row"><button id="go">Empezar a cantar</button><button class="alt" id="paper">Jugar con papel</button></div>`);on('#go',()=>bombo(true));on('#paper',()=>bombo(false))}
+function bombo(cards){
+  let line=false;
+  let bag=shuffle([...Array(90)].map((_,i)=>i+1)),out=[],auto=false,voice=true;busy=false;
+  show(`<div id="tb"><div><div id="ball" class="big">?</div><p id="say">${cards?'Toquen sus números en el cartón cuando salgan.':'Cada quien escribe 10 números del 1 al 90 en un papel.'}</p></div><div id="board">${[...Array(90)].map((_,i)=>`<span>${i+1}</span>`).join('')}</div></div>
+  <div class="row"><button id="draw">Sacar número</button>${cards?'<button id="sing">¡Cantaron!</button>':''}<button class="alt" id="auto">Automático: no</button><button class="alt" id="voice">Voz: sí</button><button class="alt" id="re">Empezar de nuevo</button></div><div id="info">${cards?`<p>Código ${tag()} · ${game.t}. Una fila completa es línea. Los 15 números, ¡tómbola!</p>`:'<p class="note"><b>5 aciertos:</b> premio pequeño. <b>Los 10:</b> grita ¡Tómbola! y revisen sus números en el tablero.</p>'}</div>`);
+  const cells=$('#board').children;
+  const draw=()=>{if(!bag.length)return;busy=true;const n=bag.pop();if(out.length)cells[out.at(-1)-1].className='on';out.push(n);cells[n-1].className='last';$('#ball').textContent=n;$('#say').textContent=sayings[n-1];beep(660,.2,'triangle');
+    if(voice)try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(n+'. '+sayings[n-1]);u.lang='es-ES';speechSynthesis.speak(u)}catch{}
+    if(!bag.length){$('#draw').disabled=true;auto=false;$('#auto').textContent='Automático: no'}};
+  if(cards)on('#sing',()=>{clear();if(auto){auto=false;$('#auto').textContent='Automático: no'}
+    $('#info').innerHTML=`<p>¿Quién cantó?</p><div class="names" style="margin-top:12px">${names.map((n,i)=>`<button data-i="${i}">${esc(n)}</button>`).join('')}</div>`;$('#info').scrollIntoView({block:'nearest'});
+    stage.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,c=cardFor(i,game.t),has=x=>out.includes(x),miss=c.flat().filter(x=>!has(x));
+      if(!miss.length){win();busy=false;const l=out.length;game.t++;keep();show(`<h2>¡Tómbola de ${esc(names[i])}!</h2><p>Con ${l} números cantados.</p><button id="again">Otra partida</button>`);on('#again',tombola)}
+      else if(!line&&c.some(r=>r.every(has))){line=true;win();$('#info').innerHTML=`<p><b>¡Línea de ${esc(names[i])}!</b> Ahora, por la tómbola.</p>`}
+      else{beep(140,.4,'sawtooth');$('#info').innerHTML=`<p><b>Todavía no, ${esc(names[i])}.</b> Para la tómbola te faltan ${miss.length}.</p>`}})});
+  const loop=()=>{clear();if(auto)later(()=>{draw();loop()},7000)};
+  on('#draw',()=>{draw();loop()});
+  on('#auto',()=>{auto=!auto&&bag.length>0;$('#auto').textContent='Automático: '+(auto?'sí':'no');if(auto)draw();loop()});
+  on('#voice',()=>{voice=!voice;$('#voice').textContent='Voz: '+(voice?'sí':'no');if(!voice)try{speechSynthesis.cancel()}catch{}});
+  on('#re',e=>{const b=e.currentTarget;if(b.dataset.ok||!out.length){if(cards&&out.length){game.t++;keep()}tombola()}else{b.dataset.ok=1;b.textContent='¿Seguro? Toca otra vez'}})}
+
+/* ---------- Teléfono dibujado ---------- */
+const phrases=deck(['Una abuela bailando salsa','Un caimán con gorro de Navidad','Papá Noel atascado en la I-95','Un gato robándose el pavo','Una hallaca en la playa','Un tío dormido después de comer','El perro se comió el panettone','Una arepa haciendo ejercicio','Los Reyes Magos en Uber','Una pizza con piernas','Un flamenco rosado patinando','Comer doce uvas a la vez','Un toro tomando café','La torre de Pisa borracha','Santa Claus en bikini','Un pulpo tocando el cuatro','Un turrón que rompió un diente','Un huracán llevándose el árbol','Un bebé manejando un camión','Una góndola llena de regalos','Un reno en el dentista','Un pesebre en la luna','Un jamón volador','Una iguana tomando el sol','Mamá buscando sus lentes puestos','Un muñeco de nieve en Miami','Un fantasma comiendo espaguetis','Una gallina con tacones','Un Papá Noel surfista','Un abuelo karateca']);
+const guard=(n,txt,go)=>{show(`<p>Pásale el teléfono a</p><h2 style="font-size:clamp(46px,10vw,84px)">${esc(n)}</h2><p>${txt}</p><button id="go">Soy ${esc(n)}</button>`);on('#go',go)};
+const paint=(cv,st)=>{const w=cv.width=cv.height=Math.round(cv.clientWidth*Math.min(devicePixelRatio||1,2))||600,x=cv.getContext('2d');x.lineCap=x.lineJoin='round';for(const s of st){x.strokeStyle=s.c;x.lineWidth=s.w*w;x.beginPath();s.p.forEach(([a,b],i)=>i?x.lineTo(a*w,b*w):x.moveTo(a*w,b*w));if(s.p.length<2)x.lineTo(s.p[0][0]*w+.1,s.p[0][1]*w);x.stroke()}};
+function telefono(){
+  const order=shuffle(names),chain=[];let secret=phrases();busy=false;
+  const next=()=>{const i=chain.length;if(i===order.length)return replay();busy=i>0;
+    const last=chain[i-1];i%2?guard(order[i],'Vas a ver un dibujo y escribir qué crees que es.',()=>guess(last)):guard(order[i],i?'Vas a dibujar lo que escribió la persona anterior.':'Vas a ver una frase secreta y dibujarla.',()=>draw(i?last.t:secret,i===0))};
+  const draw=(t,first)=>{busy=true;const st=[];let c='#1a1440',cur=null,pid=null,left=75;
+    show(`<h2 id="ph" style="font-size:clamp(23px,4vw,34px);max-width:30ch">Dibuja: ${esc(t)}</h2><canvas id="cv"></canvas><div class="row inks">${['#1a1440','#d9263e','#43b649','#e8a200','#7b2f7f','#8a4f22'].map((k,i)=>`<button data-c="${k}" class="${i?'':'sel'}" style="background:${k}" aria-label="Color ${i+1}"></button>`).join('')}</div><div class="row"><button class="alt" id="un">Borrar trazo</button>${first?'<button class="alt" id="ot">Otra frase</button>':''}<button id="ok">Listo <span id="s">75</span></button></div>`);
+    const cv=$('#cv'),r=()=>paint(cv,st);r();
+    const pt=e=>{const b=cv.getBoundingClientRect();return[(e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height]};
+    cv.onpointerdown=e=>{if(pid!==null)return;pid=e.pointerId;try{cv.setPointerCapture(pid)}catch{}cur={c,w:.014,p:[pt(e)]};st.push(cur);r()};
+    cv.onpointermove=e=>{if(e.pointerId===pid){cur.p.push(pt(e));r()}};
+    cv.onpointerup=cv.onpointercancel=e=>{if(e.pointerId===pid)pid=null};
+    stage.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{c=b.dataset.c;$('.inks .sel').className='';b.className='sel'});
+    on('#un',()=>{st.pop();r()});if(first)on('#ot',()=>{t=secret=phrases();$('#ph').textContent='Dibuja: '+t});
+    const done=()=>{chain.push({d:st});next()};on('#ok',done);
+    const tick=()=>{left--;$('#s').textContent=left;if(left<=5)beep(900,.06);left<=0?done():later(tick,1000)};later(tick,1000)};
+  const guess=l=>{busy=true;show(`<h2 style="font-size:clamp(24px,4vw,34px)">¿Qué es esto?</h2><canvas id="cv" style="width:min(100%,46vh,560px)"></canvas><form id="gf" class="row"><input id="gi" maxlength="60" placeholder="Escribe lo que ves" aria-label="Qué ves en el dibujo" autocomplete="off"><button>Listo</button></form>`);paint($('#cv'),l.d);
+    $('#gf').onsubmit=e=>{e.preventDefault();const v=$('#gi').value.trim();if(!v)return $('#gi').focus();document.activeElement.blur();chain.push({t:v});next()}};
+  const replay=()=>{let k=-1;const step=()=>{const l=chain[k],end=k===chain.length-1;busy=!end;
+      show(k<0?`<p>¡Todos a mirar! La frase original era</p><h2>${esc(secret)}</h2><button id="go">Ver qué pasó</button>`:`<p>${esc(order[k])} ${l.d?'dibujó':'vio'}</p>${l.d?'<canvas id="cv"></canvas>':`<h2>${esc(l.t)}</h2>`}${end?`<p>Todo empezó con: <b>${esc(secret)}</b></p>`:''}<div class="row"><button class="alt" id="pv">Atrás</button><button id="go">${end?'Jugar otra vez':'Siguiente'}</button></div>`);
+      if(l?.d)paint($('#cv'),l.d);if(end)win();if(k>=0)on('#pv',()=>{k--;step()});on('#go',end?telefono:()=>{k++;step()})};
+    show('<h2>¡Terminó la cadena!</h2><p>Pongan la pantalla donde todos la vean.</p><button id="go">Empezar</button>');on('#go',step)};
+  next()}
+
+/* ---------- La última hallaca ---------- */
+const alibis=['En el balcón, discutiendo si el pan de jamón lleva pasas','En la sala, dormido con la boca abierta','En el garaje, buscando las sillas plegables','En el baño, escondido para no lavar los platos','En el patio, espantando una iguana','En el carro, buscando un regalo olvidado','En el cuarto, probándose ropa que ya no cierra','En la terraza, en videollamada con toda la familia de España','Junto al árbol, agitando los regalos','En el comedor, defendiendo la salsa de la nonna','En el pasillo, enredado con las luces','En la puerta, despidiéndose desde hace una hora','En la mesa de los niños, haciendo trampa en las cartas','Afuera, diciendo “ya voy” por teléfono'];
+const wears=['un gorro rojo','una bufanda verde','unos lentes de sol'],smells=['a colonia','a café','a ajo'];
+function deal(ns){ // exported for tests: thief is the only one with both traits; at least one innocent shares each
+  const o=shuffle(ns.map((_,i)=>i)),th=o[0],w=shuffle(wears),s=shuffle(smells),al=shuffle(alibis);
+  const P=ns.map((n,i)=>({n,al:al[i%al.length],w:0,s:0}));
+  o.slice(1).forEach((i,k)=>{const c=k===0?[w[0],s[1]]:k===1?[w[1],s[0]]:pick([[w[0],s[2]],[w[2],s[0]],[w[1],s[1]],[w[2],s[2]]]);[P[i].w,P[i].s]=c});
+  P[th].w=w[0];P[th].s=s[0];P[th].thief=true;
+  const about=(i)=>{const q=P[pick(o.slice(1).filter(j=>j!==i))];return pick([`Viste a ${q.n} con ${q.w}.`,`${q.n} olía ${q.s}.`])};
+  const inn=shuffle(o.slice(1));
+  const key=[`Viste salir de la cocina a alguien con ${w[0]}. No viste quién era.`,`La cocina quedó oliendo ${s[0]}. El ladrón olía igual.`,pick([`Viste a ${P[th].n} con ${w[0]}.`,`${P[th].n} olía ${s[0]}.`])];
+  inn.forEach((i,k)=>P[i].clue=key[k]||about(i));P[th].clue=about(th);
+  return P}
+const cardHtml=p=>`<div class="card"><h3>${p.thief?'¡Fuiste tú! Te la comiste.':'Eres inocente'}</h3>${p.thief?`<p>Estabas en la cocina, con la hallaca en la mano. Puedes mentir en todo.</p><p><b>Tu coartada falsa:</b> ${p.al}.</p>`:`<p><b>Dónde estabas:</b> ${p.al}.</p>`}<p><b>Llevabas:</b> ${p.w}. <b>Olías</b> ${p.s}.</p><p><b>Tu pista:</b> ${esc(p.clue)}</p></div>`;
+function hallaca(){
+  const P=dealFor(game.h);let i=0;busy=false;
+  const art='<svg viewBox="-70 -90 140 130" style="width:min(30vw,130px)" aria-hidden="true"><use href="#hallaca"/><use href="#gorro" y="-28"/></svg>';
+  show(`${art}<h2>¿Quién se comió la última hallaca?</h2><p>Cada quien ve en secreto dónde estaba, qué llevaba y una pista. <b>Solo el culpable puede mentir.</b></p>${qrBox(game.h)}<div class="row"><button id="go2">Ya vimos el secreto</button><button class="alt" id="go">Pasar el iPad</button></div>`);
+  const turn=()=>{busy=i>0;if(i===P.length)return talk();const p=P[i];guard(p.n,'Que nadie más mire.',()=>{busy=true;show(`${cardHtml(p)}<button id="go">Memorizado, ocultar</button>`);on('#go',()=>{i++;turn()})})};
+  on('#go',turn);
+  const talk=()=>{let left=300;show(`<h2 id="clk" style="font-size:clamp(70px,16vw,140px)">5:00</h2><p>Pregunten: ¿dónde estabas? ¿Qué llevabas? ¿A qué olías? ¿Qué viste? El ladrón es el único que coincide con las dos pistas de la cocina.</p><button id="go">Ya sabemos quién fue</button>`);on('#go',vote);
+    const t=()=>{left--;$('#clk').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(left<=5)beep(900,.08);left?later(t,1000):vote()};later(t,1000)};
+  on('#go2',()=>{busy=true;talk()});
+  const vote=()=>{beep(500,.5);show(`<h2>A la cuenta de tres, señalen al culpable</h2><p>Toquen a la persona con más votos. Si hay empate, vuelvan a señalar.</p><div class="names">${P.map((p,k)=>`<button data-k="${k}">${esc(p.n)}</button>`).join('')}</div>`);
+    stage.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const t=P.find(p=>p.thief),ok=P[b.dataset.k]===t;busy=false;win();game.h++;keep();show(`${art}<h2>${ok?`¡Atrapado! Fue ${esc(t.n)}`:`¡Se escapó! Fue ${esc(t.n)}`}</h2><p>${ok?'La familia gana. El culpable lava los platos.':`${esc(P[b.dataset.k].n)} era inocente y merece una disculpa. El ladrón gana.`}</p><p>El ladrón llevaba ${t.w} y olía ${t.s}.</p><button id="again">Otro misterio</button>`);on('#again',hallaca)})}}
+
+/* ---------- Trineos ---------- */
+const cols=['#d9263e','#0d8a83','#7b2f7f','#c25a00'],GOAL=110;let turnN=0;
+const sledSvg=c=>`<svg viewBox="-85 -65 180 125" aria-hidden="true"><use href="#hallaca" y="-14" transform="scale(.9)"/><use href="#gorro" y="-38"/><path d="M-70 0H66Q58 34 38 34H-52Q-68 30-70 0z" fill="${c}"/><path d="M-74 54H62Q92 54 90 30M-42 34V54M30 34V54" fill="none" stroke="#1a1440" stroke-width="7" stroke-linecap="round"/></svg>`;
+function trineos(){
+  busy=false;const max=Math.min(innerWidth,innerHeight)<600?2:4;
+  show(`<div style="width:min(60vw,300px)">${sledSvg(cols[0])}</div><h2>¡Toca tu lado lo más rápido que puedas!</h2><p>Si la pista se pone roja, hay hielo. <b>Quieto</b>, porque cada toque te hace retroceder.</p><div class="row">${[2,3,4].filter(n=>n<=max).map(n=>`<button data-n="${n}">${n} trineos</button>`).join('')}</div>${max<4?'<p class="note">En un iPad pueden correr hasta 4.</p>':''}`);
+  stage.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>race(+b.dataset.n));
+  const race=n=>{busy=true;const who=[...Array(n)].map((_,i)=>names.length>=n?names[(turnN+i)%names.length]:'Trineo '+(i+1));
+    const pos=Array(n).fill(0);let go=false,ice=false,over=false;
+    const pad=i=>`<button data-p="${i}" style="background:${cols[i]}">${esc(who[i])}</button>`,t=Math.floor(n/2);
+    show(`<div id="track"><div class="pads flip">${who.slice(0,t).map((_,i)=>pad(i)).join('')}</div><div id="snow"><div id="sig" class="big"></div>${who.map((_,i)=>`<div class="lane">${sledSvg(cols[i])}</div>`).join('')}</div><div class="pads">${who.slice(t).map((_,i)=>pad(i+t)).join('')}</div></div>`);
+    const tr=$('#track'),sig=$('#sig'),snow=$('#snow'),sl=[...snow.querySelectorAll('.lane svg')];
+    const put=i=>{sl[i].style.left=`calc((100% - 20px - ${sl[i].clientWidth}px) * ${pos[i]/GOAL})`};
+    tr.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+    const hit=i=>{if(!go||over)return;pos[i]=Math.max(0,pos[i]+(ice?-4:1));put(i);if(ice)beep(140,.1,'sawtooth',.15);if(pos[i]>=GOAL){over=true;finish(i)}};
+    tr.querySelectorAll('[data-p]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();wake();hit(+b.dataset.p)};b.onclick=e=>{if(!e.detail)hit(+b.dataset.p)}});
+    const cycle=()=>{later(()=>{sig.textContent='¡HIELO!';snow.className='ice';beep(220,.4,'square',.2);later(()=>ice=true,450);later(()=>{ice=false;snow.className='';sig.textContent='';beep(880,.2);cycle()},2100+rnd(900))},2800+rnd(3000))};
+    const count=c=>{sig.textContent=c||'¡YA!';beep(c?500:1000,.25,'triangle');if(c)return later(()=>count(c-1),800);go=true;later(()=>{if(!ice)sig.textContent=''},600);cycle()};count(3);
+    const finish=i=>{clear();win();turnN+=n;sig.textContent='¡Gana '+who[i]+'!';snow.className='';later(()=>{busy=false;show(`<div style="width:min(60vw,300px)">${sledSvg(cols[i])}</div><h2>¡Gana ${esc(who[i])}!</h2><div class="row"><button id="nx">${names.length>n?'Siguientes corredores':'Revancha'}</button><button class="alt" id="cf">Cambiar cantidad</button></div>`);on('#nx',()=>race(n));on('#cf',trineos)},1800)}}}
+
+/* ---------- Menú ---------- */
+const G=[
+ ['Papa caliente','Una categoría, una bomba y mucha prisa. Desde 2 jugadores.','#d9263e','#fff',papa,2,bombSvg.replace('id="bomb"','')],
+ ['Tómbola','Del 1 al 90, cantado con humor. Para todos.','#ffc436','#1a1440',tombola,0,'<svg viewBox="0 0 200 110" aria-hidden="true"><circle cx="60" cy="66" r="40" fill="#0d8a83"/><circle cx="60" cy="62" r="25" fill="#fff4dc"/><circle cx="138" cy="60" r="46" fill="#d9263e"/><circle cx="138" cy="56" r="29" fill="#fff4dc"/><g font-family="Lilita One,sans-serif" text-anchor="middle" fill="#1a1440"><text x="60" y="71" font-size="26">22</text><text x="138" y="67" font-size="31">90</text></g></svg>'],
+ ['Teléfono dibujado','Dibuja, adivina y mira el desastre. De 3 a 8.','#0d8a83','#fff',telefono,3,'<svg viewBox="0 0 200 110" aria-hidden="true"><rect x="38" y="6" width="104" height="98" rx="12" fill="#fff4dc"/><path d="M58 82Q62 40 90 46T118 32" fill="none" stroke="#d9263e" stroke-width="7" stroke-linecap="round"/><circle cx="72" cy="34" r="10" fill="#ffc436"/><g transform="rotate(35 140 60)"><rect x="130" y="10" width="20" height="66" fill="#ffc436"/><rect x="140" y="10" width="10" height="66" fill="#e39b12"/><path d="M130 76h20l-10 22z" fill="#fff4dc"/><path d="M136 89h8l-4 9z" fill="#1a1440"/><rect x="130" y="2" width="20" height="12" rx="4" fill="#ff7452"/></g></svg>'],
+ ['La última hallaca','Un culpable, muchas mentiras. De 4 a 12.','#7b2f7f','#fff',hallaca,4,'<svg viewBox="-80 -75 160 115" aria-hidden="true"><use href="#hallaca"/><use href="#gorro" y="-26"/></svg>'],
+ ['Trineos','Dedos rápidos y cuidado con el hielo. De 2 a 4.','#ff7452','#1a1440',trineos,0,sledSvg('#d9263e')]];
+$('#games').innerHTML=G.map(([t,d,b,c,,,s],i)=>`<button data-g="${i}" style="background:${b};color:${c}">${s}${t}<span>${d}</span></button>`).join('');
+const chips=msg=>{$('#chips').innerHTML=names.map((n,i)=>`<button data-x="${i}" aria-label="Quitar a ${esc(n)}">${esc(n)} ×</button>`).join('')+(msg||!names.length?`<span>${msg||'Añade a todos una sola vez y elige un juego.'}</span>`:'');
+  document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{names.splice(b.dataset.x,1);save();chips()})};
+$('#addForm').onsubmit=e=>{e.preventDefault();const v=$('#nameIn').value.trim();if(!v)return;if(names.some(n=>n.toLowerCase()===v.toLowerCase()))return chips('Ese nombre ya está. Prueba con un apodo.');if(names.length>=14)return chips('Máximo 14 jugadores.');names.push(v);$('#nameIn').value='';save();chips();$('#nameIn').focus()};
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const g=G[b.dataset.g];wake();if(names.length<g[5]){chips(`${g[0]} necesita al menos ${g[5]} jugadores.`);$('#nameIn').focus();return}
+  $('#home').hidden=true;$('#play').hidden=false;$('#ttl').textContent=g[0];$('#play').style.background=g[2]==='#ffc436'||g[2]==='#ff7452'?'#141b4d':g[2];g[4]();navigator.wakeLock?.request('screen').then(l=>lock=l).catch(()=>{})});
+let ask=0;
+on('#back',()=>{if(busy&&Date.now()-ask>3000){ask=Date.now();$('#back').textContent='¿Salir?';setTimeout(()=>$('#back').textContent='Menú',3000);return}
+  ask=0;busy=false;$('#back').textContent='Menú';$('#play').classList.remove('boom');show('');try{speechSynthesis.cancel()}catch{}lock?.release().catch(()=>{});$('#play').hidden=true;$('#home').hidden=false;chips()});
+chips();
+
+/* ---------- Teléfono con código ---------- */
+const J=new URLSearchParams(location.search).get('j');
+if(J){let ok=false;try{const d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(J.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));game={s:String(d.s),t:1,h:1};names=d.n.map(String).slice(0,14);ok=true}catch{}
+  document.body.classList.add('phone');$('#home').hidden=true;$('#play').hidden=false;
+  const mem=(k,v)=>{k='gfp-'+tag()+'-'+k;try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
+  const who=()=>{bg();show(`<h2>¿Quién eres?</h2><p>Código ${tag()}</p><div class="names">${names.map((n,i)=>`<button data-i="${i}">${esc(n)}</button>`).join('')}</div>`);stage.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{mem('me',+b.dataset.i);menu(+b.dataset.i)})};
+  const bg=c=>{$('#play').style.background=c||'#141b4d'};
+  const menu=i=>{bg();show(`<p>Código ${tag()}</p><h2>Hola, ${esc(names[i])}</h2><p>¿Qué están jugando?</p><button id="t">Tómbola: mi cartón</button>${names.length>3?'<button id="h">La última hallaca: mi secreto</button>':''}<button class="alt" id="w">No soy ${esc(names[i])}</button>`);on('#t',()=>carton(i));if(names.length>3)on('#h',()=>secreto(i,false));on('#w',who)};
+  const foot=(k,n)=>`<div class="row"><button class="alt" id="pv" ${n<2?'disabled':''} aria-label="Partida anterior">‹</button><b>${tag()} · ${n}</b><button class="alt" id="nx" aria-label="Partida siguiente">›</button><button class="alt" id="mn">Menú</button></div><p class="note" style="font-size:16px">Debe coincidir con el iPad. Usa › en cada partida nueva.</p>`;
+  const nav=(k,i,go)=>{const set=d=>{mem(k,(mem(k)||1)+d);go()};on('#pv',()=>set(-1));on('#nx',()=>set(1));on('#mn',()=>menu(i))};
+  const carton=i=>{bg();const n=mem('t')||1,c=cardFor(i,n),K='m'+i+'-'+n;let m=mem(K)||[];
+    show(`<h2 style="font-size:28px">Cartón de ${esc(names[i])}</h2><div id="cardT">${c.flat().map(x=>`<button data-n="${x}" class="${m.includes(x)?'m':''}">${x}</button>`).join('')}</div><p id="hint" style="min-height:1.5em"></p>${foot('t',n)}`);
+    const hint=()=>$('#hint').textContent=m.length===15?'¡Grita TÓMBOLA!':c.some(r=>r.every(x=>m.includes(x)))?'¡Tienes línea, cántala!':'Toca tus números cuando salgan.';hint();
+    stage.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const x=+b.dataset.n;m=m.includes(x)?m.filter(y=>y!==x):[...m,x];b.className=m.includes(x)?'m':'';mem(K,m);hint()});nav('t',i,()=>carton(i))};
+  const secreto=(i,open)=>{bg('#7b2f7f');const n=mem('h')||1,p=dealFor(n)[i];
+    show(`${open?cardHtml(p):`<h2>Secreto de ${esc(names[i])}</h2><p>Que nadie mire tu pantalla.</p>`}<button id="go">${open?'Ocultar':'Ver mi secreto'}</button>${foot('h',n)}`);on('#go',()=>secreto(i,!open));nav('h',i,()=>secreto(i,false))};
+  if(!ok||!names.length)show('<h2>Ese código no sirve</h2><p>Escanea otra vez el código del iPad.</p>');else{const i=mem('me');i!=null&&names[i]!=null?menu(i):who()}}
+}
+</script></body></html>

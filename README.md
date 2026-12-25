@@ -4,12 +4,12 @@ Cinco juegos de Navidad en vivo: el iPad es la pantalla grande y cada quien jueg
 
 **Jugar:** https://alvarocasado.github.io/la-gran-familia/
 
-1. Abre el enlace en el iPad.
-2. Cada persona escanea el código QR y escribe su nombre.
-3. Elige un juego en el iPad.
+Hay dos modos:
 
-Los teléfonos se conectan directamente al iPad por WebRTC. [PeerJS](https://peerjs.com) solo los presenta, y nada se guarda en un servidor.
+- **Con código (página principal):** el iPad es el tablero. Cada teléfono escanea un QR una vez y calcula por su cuenta su cartón de tómbola o su secreto de la hallaca. No hay conexión entre teléfonos.
+- **En vivo (`/vivo/`):** los cinco juegos desde el teléfono, conectados al iPad por WebRTC. [PeerJS](https://peerjs.com) solo los presenta, y nada se guarda en un servidor.
 
-- `common.js`: textos, dibujos y utilidades
-- `host.js`: la pantalla grande, con todo el estado de los juegos
-- `phone.js`: el mando de cada teléfono
+## Archivos
+
+- `index.html`: el modo con código completo
+- `vivo/common.js`, `vivo/host.js`, `vivo/phone.js`: textos y utilidades, pantalla grande y mando del modo en vivo
