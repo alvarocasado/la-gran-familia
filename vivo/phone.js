@@ -6,7 +6,7 @@ const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localSto
 let pid=store('lgf-pid');if(!pid){pid=Math.random().toString(36).slice(2)+Date.now().toString(36);store('lgf-pid',pid)}
 let name,peer,conn,heard=0,cur=null,q=[],bye=false,tries=0,fails=0;
 const net=t=>{$('#net').hidden=!t;$('#net').textContent=t||''};
-const tell=m=>{if(conn?.open)conn.send(m);else if(m.a!=='t')q.push(m)};
+const tell=m=>{if(conn?.open)conn.send(m);else if(!'tjb'.includes(m.a))q.push(m)};
 function connect(){
   if(bye)return;peer?.destroy();heard=Date.now();const p=peer=new Peer(peerOpts);
   p.on('open',()=>{if(p!==peer)return;const c=conn=p.connect(ROOM+S,{reliable:true});
@@ -28,8 +28,9 @@ function view(v){
   if(v.k==='sled'&&was?.k==='sled'&&$('#tap'))return sled(v);
   if(v.k==='tomb'&&was?.k==='tomb'&&$('#cardT')&&String(was.card)===String(v.card)){ // same card: update in place so no tap gets lost
     $('#lastN').textContent=v.last||'–';stage.querySelectorAll('[data-n]').forEach(b=>b.className=v.marks.includes(+b.dataset.n)?'m':'');$('#msg').textContent=v.msg||'Toca tus números cuando salgan.';$('#ln').disabled=v.line;return}
+  if(v.k==='cast'&&$('#cast'))return castSet(v);
   if(v.k==='hu'&&v.st!=='ready'&&$('#hu'))return huWord(v.w);
-  ({wait,papa,boom,tomb,draw,guess,hal,vote,sled,hu,huw,imp})[v.k]?.(v)}
+  ({wait,papa,boom,tomb,draw,guess,hal,vote,sled,hu,huw,imp,cast,ctl})[v.k]?.(v)}
 const wait=v=>{bg();show(`<svg viewBox="-70 -90 140 130" style="width:190px" aria-hidden="true"><use href="#hallaca"/><use href="#gorro" y="-28"/></svg><h2>${esc(v.h)}</h2><p>${esc(v.p||'')}</p><p class="note">Juegas como ${esc(name)}</p>`)};
 const papa=v=>{if(v.who){bg();show(`<p>${esc(v.cat)}</p><h2>La tiene ${esc(v.who)}</h2><p>Prepárate, puede llegarte a ti.</p>`);return}
   bg('#d9263e');beep(900,.2,'square',.3);navigator.vibrate?.(200);show(`<h2>${esc(v.cat)}</h2>${bombSvg}<p>Dilo en voz alta y pásala</p><button id="go" style="font-size:38px;min-height:110px;width:100%" disabled>¡Pásala!</button>`);later(()=>$('#go').disabled=false,750);on('#go',()=>{$('#go').disabled=true;tell({a:'pass'})})};
@@ -54,6 +55,11 @@ const hu=v=>{bg('#1f5fbf');if(v.st==='ready'){show(`<h2>¡Te toca!</h2><p>${huRu
   show(huHtml());huWord(v.w);let sent=-1;huPads(ok=>{if(cur.st!=='w'||cur.n===sent)return false;sent=cur.n;tell({a:'hu',ok,n:cur.n})})};
 const huw=v=>{bg('#1f5fbf');show(`<p>Dale pistas a ${esc(v.who)} sin decir</p><div class="big" style="font-size:clamp(44px,13vw,90px)">${esc(v.w)}</div>`)};
 const imp=v=>{bg('#b02a78');let open=false;const r=()=>{show(open?`${impHtml(v.imp,esc(v.c),esc(v.w||''),esc(v.h||''))}<button id="go">Ocultar</button>`:`<h2>Tu palabra secreta</h2><p>Que nadie mire tu pantalla.</p><button id="go">Ver mi palabra</button>`);on('#go',()=>{open=!open;r()})};r()};
+const castSet=v=>stage.querySelectorAll('[data-c]').forEach(e=>{const k=e.dataset.c,t=v.taken[k]&&k!==v.mine;e.disabled=!!t;e.className=k===v.mine?'me':'';e.querySelector('span').textContent=t?'Ya elegido':ARB.CH[k].p});
+const cast=v=>{bg('#1f6b3d');show(`<h2>¿Quién eres?</h2>${ARB.cards(v.taken,v.mine)}`);ARB.faces(stage);stage.querySelectorAll('[data-c]').forEach(e=>e.onclick=()=>tell({a:'ch',c:e.dataset.c}))};
+const ctl=v=>{bg('#1f6b3d');show(`<div id="pad">${ARB.PAD(v.ch)}<p><b>${ARB.CH[v.ch].n}</b><br>${ARB.CH[v.ch].p}</p></div>`);let x=0,y=0,sx=0,sy=0;ARB.joy($('#joy'),(a,b)=>{x=Math.round(a*100)/100;y=Math.round(b*100)/100});
+  const f=()=>{if(x!==sx||y!==sy){sx=x;sy=y;tell({a:'j',x,y})}later(f,45)};f();
+  $('#fire').onpointerdown=e=>{e.preventDefault();tell({a:'b'});navigator.vibrate?.(30);$('#fire').animate?.([{scale:.88},{scale:1}],120)}};
 let g=0,b=0;
 const sled=v=>{if(!$('#tap')){show('<button id="tap"></button>');g=b=0;
     $('#tap').onpointerdown=e=>{e.preventDefault();if(cur.st==='go'||cur.st==='sprint')g++;else if(cur.st==='ice'&&Date.now()>grace)b++};
