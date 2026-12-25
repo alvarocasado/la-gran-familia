@@ -22,25 +22,28 @@ input{font:800 18px Nunito,system-ui,sans-serif;min-height:52px;padding:10px 16p
 </style>
 <style>
 [hidden]{display:none!important}
-#home>svg{display:block;width:100%;height:clamp(170px,30vh,330px)}
+#home>svg{display:block;width:100%;height:clamp(170px,26vh,310px)}
 .wrap{max-width:1120px;margin:auto;padding:18px max(16px,3vw) 40px}
 #home h1{font-size:clamp(38px,7vw,52px)}
 .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 32px;align-items:center;margin-bottom:20px}
 #join{display:flex;gap:18px;align-items:center;background:var(--cream);color:var(--ink);border-radius:24px;padding:14px 20px 14px 14px}
-#qr{width:168px;height:168px;flex:none}#qr svg{width:100%;height:100%;display:block}
+#qr{width:min(168px,40vw);aspect-ratio:1;flex:none}#qr svg{width:100%;height:100%;display:block}
 #code{font-size:44px;letter-spacing:4px}
 #chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;min-height:44px;align-items:center}
 #chips button{font:800 16px Nunito,sans-serif;min-height:44px;padding:6px 16px;border-radius:22px;background:#ffffff24;color:var(--cream);box-shadow:none}
-#chips .off{opacity:.45}
+#chips .yes{background:var(--red);margin-left:6px}#chips .off{opacity:.45}
 #codeForm{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:26px}#codeForm input{width:120px;text-transform:uppercase}
+@media(max-width:400px){#code{font-size:34px}}
 @media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
-#games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-#games button{display:grid;grid-template-rows:1fr auto auto;justify-items:start;text-align:left;gap:5px;padding:14px 18px 18px;border-radius:24px;min-height:190px;font-size:25px}
-#games button:first-child{grid-column:span 2}
-#games svg{width:100%;height:96px}
+#games{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+#games button{display:grid;grid-template-rows:auto auto 1fr auto;justify-items:start;text-align:left;gap:6px;padding:16px 16px 18px;border-radius:24px;min-height:225px;font-size:23px}
+#games b{font-weight:400}
+#games svg{width:100%;height:92px}
 #games span{font:800 15px/1.35 Nunito,sans-serif}
-@media(max-width:640px){#games{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#games button{font-size:21px;padding:12px 14px 15px}#games svg{height:80px}}
-
+#games em{font:800 14px/1.3 Nunito,sans-serif;background:var(--cream);color:var(--ink);border-radius:12px;padding:4px 10px}#games em:empty{display:none}
+@media(max-width:940px){#games{grid-template-columns:repeat(6,minmax(0,1fr))}#games button{grid-column:span 2}#games button:nth-child(-n+2){grid-column:span 3}}
+@media(max-width:640px){#games{gap:12px}#games button,#games button:nth-child(2){grid-column:span 3;font-size:21px;padding:12px 14px 15px;min-height:190px}#games svg{height:76px}
+#games button:first-child{grid-column:1/-1;grid-template:auto auto auto/104px 1fr;column-gap:14px;align-content:center;min-height:120px}#games button:first-child svg{grid-row:1/4;height:92px;align-self:center}#games button:first-child b{align-self:end}#games button:first-child em{grid-column:2}}
 #play{min-height:100%;display:flex;flex-direction:column}
 #play[hidden],#home[hidden]{display:none}
 #play header{display:flex;align-items:center;gap:14px;padding:12px 16px}
@@ -107,7 +110,7 @@ body:has(#track) #play header{visibility:hidden}body:has(#track) #back{visibilit
 <rect y="314" width="1000" height="90" fill="url(#sea)"/><g fill="#ffe3a1"><rect x="646" y="324" width="108" height="5" rx="2"/><rect x="667" y="340" width="66" height="5" rx="2"/><rect x="681" y="356" width="38" height="5" rx="2"/></g>
 <path d="M0 400V366Q220 336 470 372T1000 364V400z" fill="#141b4d"/>
 <use href="#palm" transform="translate(120 382) scale(1.35)"/><use href="#palm" transform="translate(900 386) scale(-1.250 1.250)"/><use href="#palm" transform="translate(270 384) scale(.8)"/>
-<g transform="translate(500 278) rotate(-9) scale(.95)"><path d="M-240 60Q-160 20-82 34" stroke="#ffe3a1" stroke-width="5" stroke-dasharray="2 16" stroke-linecap="round" fill="none"/><use href="#hallaca" y="-16"/><use href="#gorro" x="0" y="-44"/><use href="#sled"/></g></svg>
+<g transform="translate(500 310) rotate(-9) scale(.85)"><path d="M-240 60Q-160 20-82 34" stroke="#ffe3a1" stroke-width="5" stroke-dasharray="2 16" stroke-linecap="round" fill="none"/><use href="#hallaca" y="-16"/><use href="#gorro" x="0" y="-44"/><use href="#sled"/></g></svg>
 <div class="wrap"><div class="top"><div><h1>La Gran Familia</h1><p>Escaneen el código con la cámara y jueguen desde su teléfono.</p><div id="chips"></div></div>
 <div id="join"><div id="qr"></div><div><p id="st">Creando la sala…</p><p id="code" class="big"></p></div></div></div>
 <div id="games"></div>

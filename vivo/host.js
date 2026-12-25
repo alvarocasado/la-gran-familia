@@ -33,8 +33,11 @@ function room(){
       peer.destroy();room.n=(room.n||0)+1;if(room.n>4){room.n=0;try{sessionStorage.removeItem('lgf')}catch{}}setTimeout(room,2000)}
     else if(!$('#code').textContent)$('#st').textContent='No hay conexión con la sala. Revisa el wifi y recarga la página.'});
 }
-const chips=msg=>{$('#chips').innerHTML=[...P.values()].map(p=>`<button data-x="${esc(p.pid)}" class="${alive(p)?'':'off'}" aria-label="Quitar a ${esc(p.name)}">${esc(p.name)} ×</button>`).join('')+(msg?`<span>${msg}</span>`:'');
-  document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const p=P.get(b.dataset.x);if(p){P.delete(p.pid);p.conn?.send({k:'wait',h:'Saliste de la sala',p:'Recarga la página para volver a entrar.',id:'out',bye:1});}chips()})};
+const chips=msg=>{const c=online().length;document.querySelectorAll('[data-g] em').forEach((e,i)=>{const k=GAMES[i][5]-c;e.textContent=k>0?(k===1?'Falta 1 teléfono':`Faltan ${k} teléfonos`):''});
+  $('#chips').innerHTML=[...P.values()].map(p=>`<button data-x="${esc(p.pid)}" class="${alive(p)?'':'off'}" aria-label="Quitar a ${esc(p.name)}">${esc(p.name)} ×</button>`).join('')+(msg?`<span>${msg}</span>`:'');
+  document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const p=P.get(b.dataset.x);if(!p)return chips();
+    chips(`¿Quitar a ${esc(p.name)}? <button class="yes" id="outP">Sí, quitar</button> <button id="keepP">No</button>`);on('#keepP',()=>chips());
+    on('#outP',()=>{P.delete(p.pid);p.conn?.send({k:'wait',h:'Saliste de la sala',p:'Recarga la página para volver a entrar.',id:'out',bye:1});chips()})})};
 setInterval(()=>{if(!$('#home').hidden&&!$('#chips span'))chips()},4000);
 
 const ticks=(ps,done)=>`<div class="ticks">${ps.map(p=>`<span class="${done(p)?'ok':''}">${esc(p.name)}</span>`).join('')}</div>`;
@@ -134,7 +137,7 @@ function trineos(ps){
 /* Menu */
 const ARTS=["<svg viewBox=\"0 0 200 110\" aria-hidden=\"true\"><circle cx=\"60\" cy=\"66\" r=\"40\" fill=\"#0d8a83\"/><circle cx=\"60\" cy=\"62\" r=\"25\" fill=\"#fff4dc\"/><circle cx=\"138\" cy=\"60\" r=\"46\" fill=\"#d9263e\"/><circle cx=\"138\" cy=\"56\" r=\"29\" fill=\"#fff4dc\"/><g font-family=\"Lilita One,sans-serif\" text-anchor=\"middle\" fill=\"#1a1440\"><text x=\"60\" y=\"71\" font-size=\"26\">22</text><text x=\"138\" y=\"67\" font-size=\"31\">90</text></g></svg>", "<svg viewBox=\"0 0 200 110\" aria-hidden=\"true\"><rect x=\"38\" y=\"6\" width=\"104\" height=\"98\" rx=\"12\" fill=\"#fff4dc\"/><path d=\"M58 82Q62 40 90 46T118 32\" fill=\"none\" stroke=\"#d9263e\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"72\" cy=\"34\" r=\"10\" fill=\"#ffc436\"/><g transform=\"rotate(35 140 60)\"><rect x=\"130\" y=\"10\" width=\"20\" height=\"66\" fill=\"#ffc436\"/><rect x=\"140\" y=\"10\" width=\"10\" height=\"66\" fill=\"#e39b12\"/><path d=\"M130 76h20l-10 22z\" fill=\"#fff4dc\"/><path d=\"M136 89h8l-4 9z\" fill=\"#1a1440\"/><rect x=\"130\" y=\"2\" width=\"20\" height=\"12\" rx=\"4\" fill=\"#ff7452\"/></g></svg>", "<svg viewBox=\"-80 -75 160 115\" aria-hidden=\"true\"><use href=\"#hallaca\"/><use href=\"#gorro\" y=\"-26\"/></svg>"];
 const GAMES=[['Papa caliente','La bomba salta de teléfono en teléfono. Desde 2.','#d9263e','#fff',papa,2,bombSvg.replace('id="bomb"','')],['Tómbola','Un cartón en cada teléfono. Desde 2.','#ffc436','#1a1440',tombola,2,ARTS[0]],['Teléfono dibujado','Todos dibujan y adivinan a la vez. Desde 3.','#0d8a83','#fff',telefono,3,ARTS[1]],['La última hallaca','Roles y votos secretos. Desde 4.','#7b2f7f','#fff',hallaca,4,ARTS[2]],['Trineos','Toca tu teléfono y cuidado con el hielo. Desde 2.','#ff7452','#1a1440',trineos,2,sledSvg('#d9263e')]];
-$('#games').innerHTML=GAMES.map(([t,d,b,c,,,s],i)=>`<button data-g="${i}" style="background:${b};color:${c}">${s}${t}<span>${d}</span></button>`).join('');
+$('#games').innerHTML=GAMES.map(([t,d,b,c,,,s],i)=>`<button data-g="${i}" style="background:${b};color:${c}">${s}<b>${t}</b><span>${d}</span><em></em></button>`).join('');
 const home=msg=>{act=null;busy=false;show('');try{speechSynthesis.cancel()}catch{}$('#play').hidden=true;$('#home').hidden=false;$('#exit').hidden=true;P.forEach(p=>send(p,{...WAIT}));chips(msg)};
 function start(i){const g=GAMES[i],ps=online();wake();awake();act=null;
   if(ps.length<g[5])return home(`${g[0]} necesita al menos ${g[5]} teléfonos conectados.`);
@@ -143,5 +146,5 @@ function start(i){const g=GAMES[i],ps=online();wake();awake();act=null;
 document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>start(+b.dataset.g));
 on('#back',()=>{if(busy)$('#exit').hidden=false;else home()});on('#yes',()=>home());on('#no',()=>$('#exit').hidden=true);
 $('#codeForm').onsubmit=e=>{e.preventDefault();const c=$('#codeIn').value.trim().toUpperCase();if(/^[A-Z]{4}$/.test(c)){const u=new URL(location.href);u.searchParams.set('s',c);location.href=u.href}};
-room();
+chips();room();
 }
