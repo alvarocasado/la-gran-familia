@@ -133,7 +133,7 @@ canvas{background:#fffdf6;border-radius:20px;width:min(100%,58vh,620px);aspect-r
 <script src="vendor/qrcode.js"></script><script src="arbol.js?v=3"></script>
 <main id="play" hidden><header><button id="back">✕ Salir</button><h2 id="ttl"></h2></header><section id="stage" aria-live="polite"></section></main>
 <div id="exit" role="dialog" aria-labelledby="exT" hidden><h2 id="exT">¿Salir del juego?</h2><div class="row"><button id="yes">Sí, salir</button><button class="alt" id="no">Seguir jugando</button></div></div>
-<script src="shared.js?v=4"></script>
+<script src="shared.js?v=5"></script>
 <script>
 {
 
@@ -195,19 +195,13 @@ function bombo(cards){
 
 /* ---------- Teléfono dibujado ---------- */
 const guard=(n,txt,go)=>{show(`<p>Pásale el teléfono a</p><h2 style="font-size:clamp(46px,10vw,84px)">${esc(n)}</h2><p>${txt}</p><button id="go">Soy ${esc(n)}</button>`);on('#go',go)};
-const paint=(cv,st)=>{const w=cv.width=cv.height=Math.round(cv.clientWidth*Math.min(devicePixelRatio||1,2))||600,x=cv.getContext('2d');x.lineCap=x.lineJoin='round';for(const s of st){x.strokeStyle=s.c;x.lineWidth=s.w*w;x.beginPath();s.p.forEach(([a,b],i)=>i?x.lineTo(a*w,b*w):x.moveTo(a*w,b*w));if(s.p.length<2)x.lineTo(s.p[0][0]*w+.1,s.p[0][1]*w);x.stroke()}};
 function telefono(){
   const order=shuffle(names),chain=[];let secret=phrases();busy=false;
   const next=()=>{const i=chain.length;if(i===order.length)return replay();busy=i>0;
     const last=chain[i-1];i%2?guard(order[i],'Vas a ver un dibujo y escribir qué crees que es.',()=>guess(last)):guard(order[i],i?'Vas a dibujar lo que escribió la persona anterior.':'Vas a ver una frase secreta y dibujarla.',()=>draw(i?last.t:secret,i===0))};
-  const draw=(t,first)=>{busy=true;const st=[];let c='#1a1440',cur=null,pid=null,left=75;
-    show(`<h2 id="ph" style="font-size:clamp(23px,4vw,34px);max-width:30ch">Dibuja: ${esc(t)}</h2><canvas id="cv"></canvas><div class="row inks">${['#1a1440','#d9263e','#43b649','#e8a200','#7b2f7f','#8a4f22'].map((k,i)=>`<button data-c="${k}" class="${i?'':'sel'}" style="background:${k}" aria-label="Color ${i+1}"></button>`).join('')}</div><div class="row"><button class="alt" id="un">Borrar trazo</button>${first?'<button class="alt" id="ot">Otra frase</button>':''}<button id="ok">Listo <span id="s">75</span></button></div>`);
-    const cv=$('#cv'),r=()=>paint(cv,st);r();
-    const pt=e=>{const b=cv.getBoundingClientRect();return[(e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height]};
-    cv.onpointerdown=e=>{if(pid!==null)return;pid=e.pointerId;try{cv.setPointerCapture(pid)}catch{}cur={c,w:.014,p:[pt(e)]};st.push(cur);r()};
-    cv.onpointermove=e=>{if(e.pointerId===pid){cur.p.push(pt(e));r()}};
-    cv.onpointerup=cv.onpointercancel=e=>{if(e.pointerId===pid)pid=null};
-    stage.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{c=b.dataset.c;$('.inks .sel').className='';b.className='sel'});
+  const draw=(t,first)=>{busy=true;const st=[];let left=75;
+    show(`<h2 id="ph" style="font-size:clamp(23px,4vw,34px);max-width:30ch">Dibuja: ${esc(t)}</h2><canvas id="cv"></canvas>${inksHtml}<div class="row"><button class="alt" id="un">Borrar trazo</button>${first?'<button class="alt" id="ot">Otra frase</button>':''}<button id="ok">Listo <span id="s">75</span></button></div>`);
+    const r=pad($('#cv'),st);
     on('#un',()=>{st.pop();r()});if(first)on('#ot',()=>{t=secret=phrases();$('#ph').textContent='Dibuja: '+t});
     const done=()=>{chain.push({d:st});next()};on('#ok',done);
     const tick=()=>{left--;$('#s').textContent=left;if(left<=5)beep(900,.06);left<=0?done():later(tick,1000)};later(tick,1000)};

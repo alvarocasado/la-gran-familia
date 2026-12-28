@@ -38,13 +38,9 @@ const boom=v=>{bg('#d9263e');boomSound();navigator.vibrate?.(600);show(`<h2 styl
 const tomb=v=>{bg();show(`<p>Último número</p><h2 id="lastN" style="font-size:64px">${v.last||'–'}</h2><div id="cardT">${v.card.flat().map(n=>`<button data-n="${+n}" class="${v.marks.includes(n)?'m':''}">${+n}</button>`).join('')}</div><p id="msg" style="min-height:1.5em">${esc(v.msg||'Toca tus números cuando salgan.')}</p><div class="row"><button id="ln" ${v.line?'disabled':''}>¡Línea!</button><button id="fl">¡Tómbola!</button></div>`);
   stage.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>tell({a:'mark',n:+b.dataset.n}));on('#ln',()=>tell({a:'line'}));on('#fl',()=>tell({a:'full'}))};
 const timed=(sec,done)=>{let l=sec;const t=()=>{l--;$('#s').textContent=l;l<=0?done():later(t,1000)};later(t,1000)};
-const draw=v=>{bg('#0d8a83');const st=[];let c=0,s=null,id=null;
-  show(`<h2 style="font-size:25px;max-width:30ch">Dibuja: ${esc(v.t)}</h2><canvas id="cv"></canvas><div class="row inks">${INKS.map((k,i)=>`<button data-c="${i}" class="${i?'':'sel'}" style="background:${k}" aria-label="Color ${i+1}"></button>`).join('')}</div><div class="row"><button class="alt" id="un">Borrar trazo</button><button id="ok">Listo <span id="s">${+v.sec}</span></button></div>`);
-  const cv=$('#cv'),r=()=>paint(cv,st);r();
-  const add=e=>{const b=cv.getBoundingClientRect(),x=Math.round((e.clientX-b.left)/b.width*1000),y=Math.round((e.clientY-b.top)/b.height*1000),n=s.p.length;if(!n||Math.hypot(x-s.p[n-2],y-s.p[n-1])>5)s.p.push(x,y)};
-  cv.onpointerdown=e=>{if(id!==null)return;id=e.pointerId;try{cv.setPointerCapture(id)}catch{}s={c,p:[]};add(e);st.push(s);r()};
-  cv.onpointermove=e=>{if(e.pointerId===id){add(e);r()}};cv.onpointerup=cv.onpointercancel=e=>{if(e.pointerId===id)id=null};
-  stage.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{c=+b.dataset.c;$('.inks .sel').className='';b.className='sel'});on('#un',()=>{st.pop();r()});
+const draw=v=>{bg('#0d8a83');const st=[];
+  show(`<h2 style="font-size:25px;max-width:30ch">Dibuja: ${esc(v.t)}</h2><canvas id="cv"></canvas>${inksHtml}<div class="row"><button class="alt" id="un">Borrar trazo</button><button id="ok">Listo <span id="s">${+v.sec}</span></button></div>`);
+  const r=pad($('#cv'),st);on('#un',()=>{st.pop();r()});
   const done=()=>{clear();tell({a:'done',r:v.r,d:st});$('#ok').disabled=true};on('#ok',done);timed(v.sec,done)};
 const guess=v=>{bg('#0d8a83');show(`<h2 style="font-size:28px">¿Qué es esto?</h2><canvas id="cv" style="width:min(100%,42vh)"></canvas><form id="gf" class="row"><input id="gi" maxlength="60" placeholder="Escribe lo que ves" aria-label="Qué ves en el dibujo" autocomplete="off"><button id="ok">Listo <span id="s">${+v.sec}</span></button></form>`);paint($('#cv'),v.d);
   const done=()=>{clear();tell({a:'done',r:v.r,t:$('#gi').value});$('#ok').disabled=true;document.activeElement.blur()};
