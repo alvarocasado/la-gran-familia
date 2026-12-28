@@ -41,6 +41,8 @@ input{font:800 18px Nunito,system-ui,sans-serif;min-height:52px;padding:10px 16p
 @media(max-width:940px){#games button{grid-column:span 6;min-height:128px}}
 @media(max-width:640px){#games{gap:12px}#games button{font-size:21px;padding:12px 14px 15px;min-height:180px;grid-template:auto auto auto 1fr/minmax(0,1fr)}#games svg{height:76px;grid-row:auto}#games span,#games em{grid-column:1}
 }
+/* a sideways iPad: a shorter sky and slimmer cards so all 8 games fit on one screen */
+@media(orientation:landscape) and (max-height:820px){#home>svg{height:165px}.wrap{padding-top:12px}#games button{grid-template-columns:48px minmax(0,1fr);column-gap:10px;row-gap:4px;min-height:0;padding:12px 14px}#games svg{height:64px}}
 </style>
 <main id="home">
 <svg viewBox="0 0 1000 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Noche de Navidad en Miami: una hallaca en trineo vuela sobre las palmeras y el mar">
