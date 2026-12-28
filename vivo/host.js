@@ -86,8 +86,9 @@ function tombola(ps){
 
 /* Teléfono dibujado: everybody works at once, each on a different chain */
 const okDraw=d=>Array.isArray(d)?d.slice(0,400).filter(s=>s&&Array.isArray(s.p)&&s.p.length>1).map(s=>({c:s.c|0,...s.w===1&&{w:1},p:s.p.slice(0,4000).map(n=>Math.max(0,Math.min(1000,+n||0)))})):[];
-function telefono(ps){
-  const n=ps.length,R=Math.min(n,6),ch=ps.map(()=>({t:phrases(),s:[]}));let r=0;
+function telefono(ps,easy){
+  if(easy===undefined){busy=false;all(ps,LOOK());show(`<h2>Teléfono dibujado</h2><p>Cada quien empieza una cadena. Todos dibujan y adivinan a la vez, y al final vemos en qué se convirtió cada frase.</p><div class="row"><button id="no">Frases normales</button><button class="alt" id="ez">Frases fáciles, para niños</button></div>`);on('#no',()=>telefono(ps,false));on('#ez',()=>telefono(ps,true));return}
+  const n=ps.length,R=Math.min(n,6),ch=ps.map(()=>({t:(easy?easyPhrases:phrases)(),s:[]}));let r=0;
   const round=()=>{busy=true;const dr=r%2===0,sec=dr?75:60,of=i=>ch[(i-r+n*r)%n],done=new Set();
     ps.forEach((p,i)=>{const c=of(i),l=c.s.at(-1);send(p,dr?{k:'draw',t:l?l.t:c.t,r,sec}:{k:'guess',d:l.d,r,sec})});
     show(`<h2>${dr?'Todos dibujan':'Todos adivinan'}</h2><p>Ronda ${r+1} de ${R}</p><h2 id="clk" style="font-size:clamp(70px,16vw,140px)">${sec}</h2><div id="tk"></div>`);

@@ -133,7 +133,7 @@ canvas{background:#fffdf6;border-radius:20px;width:min(100%,58vh,620px);aspect-r
 <script src="vendor/qrcode.js"></script><script src="arbol.js?v=3"></script>
 <main id="play" hidden><header><button id="back">✕ Salir</button><h2 id="ttl"></h2></header><section id="stage" aria-live="polite"></section></main>
 <div id="exit" role="dialog" aria-labelledby="exT" hidden><h2 id="exT">¿Salir del juego?</h2><div class="row"><button id="yes">Sí, salir</button><button class="alt" id="no">Seguir jugando</button></div></div>
-<script src="shared.js?v=7"></script>
+<script src="shared.js?v=8"></script>
 <script>
 {
 
@@ -195,21 +195,22 @@ function bombo(cards){
 
 /* ---------- Teléfono dibujado ---------- */
 const guard=(n,txt,go)=>{show(`<p>Pásale el teléfono a</p><h2 style="font-size:clamp(46px,10vw,84px)">${esc(n)}</h2><p>${txt}</p><button id="go">Soy ${esc(n)}</button>`);on('#go',go)};
-function telefono(){
-  const order=shuffle(names),chain=[];let secret=phrases();busy=false;
+function telefono(easy){
+  if(easy===undefined){busy=false;show(`<h2>Teléfono dibujado</h2><p>Una frase secreta pasa de dibujo en dibujo y de adivinanza en adivinanza. Al final, todos ven en qué se convirtió.</p><div class="row"><button id="no">Frases normales</button><button class="alt" id="ez">Frases fáciles, para niños</button></div>`);on('#no',()=>telefono(false));on('#ez',()=>telefono(true));return}
+  const say=easy?easyPhrases:phrases,order=shuffle(names),chain=[];let secret=say();busy=false;
   const next=()=>{const i=chain.length;if(i===order.length)return replay();busy=i>0;
     const last=chain[i-1];i%2?guard(order[i],'Vas a ver un dibujo y escribir qué crees que es.',()=>guess(last)):guard(order[i],i?'Vas a dibujar lo que escribió la persona anterior.':'Vas a ver una frase secreta y dibujarla.',()=>draw(i?last.t:secret,i===0))};
   const draw=(t,first)=>{busy=true;const st=[];let left=75;
     show(`<h2 id="ph" style="font-size:clamp(23px,4vw,34px);max-width:30ch">Dibuja: ${esc(t)}</h2><canvas id="cv"></canvas>${inksHtml}<div class="row"><button class="alt" id="un">Borrar trazo</button><button class="alt" id="ba">Borrar todo</button>${first?'<button class="alt" id="ot">Otra frase</button>':''}<button id="ok">Listo <span id="s">75</span></button></div>`);
     pad($('#cv'),st);
-    if(first)on('#ot',()=>{t=secret=phrases();$('#ph').textContent='Dibuja: '+t});
+    if(first)on('#ot',()=>{t=secret=say();$('#ph').textContent='Dibuja: '+t});
     const done=()=>{chain.push({d:st});next()};on('#ok',done);
     const tick=()=>{left--;$('#s').textContent=left;if(left<=5)beep(900,.06);left<=0?done():later(tick,1000)};later(tick,1000)};
   const guess=l=>{busy=true;show(`<h2 style="font-size:clamp(24px,4vw,34px)">¿Qué es esto?</h2><canvas id="cv" style="width:min(100%,46vh,560px)"></canvas><form id="gf" class="row"><input id="gi" maxlength="60" placeholder="Escribe lo que ves" aria-label="Qué ves en el dibujo" autocomplete="off"><button>Listo</button></form>`);paint($('#cv'),l.d);
     $('#gf').onsubmit=e=>{e.preventDefault();const v=$('#gi').value.trim();if(!v)return $('#gi').focus();document.activeElement.blur();chain.push({t:v});next()}};
   const replay=()=>{let k=-1;const step=()=>{const l=chain[k],end=k===chain.length-1;busy=!end;
       show(k<0?`<p>¡Todos a mirar! La frase original era</p><h2>${esc(secret)}</h2><button id="go">Ver qué pasó</button>`:`<p>${esc(order[k])} ${l.d?'dibujó':'vio'}</p>${l.d?'<canvas id="cv"></canvas>':`<h2>${esc(l.t)}</h2>`}${end?`<p>Todo empezó con: <b>${esc(secret)}</b></p>`:''}<div class="row"><button class="alt" id="pv">Atrás</button><button id="go">${end?'Jugar otra vez':'Siguiente'}</button></div>`);
-      if(l?.d)paint($('#cv'),l.d);if(end)win();if(k>=0)on('#pv',()=>{k--;step()});on('#go',end?telefono:()=>{k++;step()})};
+      if(l?.d)paint($('#cv'),l.d);if(end)win();if(k>=0)on('#pv',()=>{k--;step()});on('#go',end?()=>telefono(easy):()=>{k++;step()})};
     show('<h2>¡Terminó la cadena!</h2><p>Pongan la pantalla donde todos la vean.</p><button id="go">Empezar</button>');on('#go',step)};
   next()}
 
