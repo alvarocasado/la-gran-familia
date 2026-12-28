@@ -17,8 +17,11 @@ const win=()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.3,'triang
 const boomSound=()=>{if(!ac)return;const n=ac.sampleRate*1.2,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**3;const s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);s.start();beep(60,1,'sine',.9)};
 
 let timers=[],lock;
-const later=(f,ms)=>timers.push(setTimeout(f,ms));
-const clear=()=>{timers.forEach(clearTimeout);timers=[]};
+const later=(f,ms)=>{const t={f,due:Date.now()+ms};const go=w=>t.id=setTimeout(()=>{timers=timers.filter(x=>x!==t);f()},w);go(ms);t.go=go;timers.push(t)};
+const clear=()=>{timers.forEach(t=>clearTimeout(t.id));timers=[]};
+// hold(true) while the "¿Salir del juego?" box is open: timers stop and now(), the game clock, stands still until hold(false)
+let heldFor=0,heldAt=0;const now=()=>(heldAt||Date.now())-heldFor;
+const hold=on=>{if(on&&!heldAt){heldAt=Date.now();timers.forEach(t=>clearTimeout(t.id))}else if(!on&&heldAt){const d=Date.now()-heldAt;heldFor+=d;heldAt=0;timers.forEach(t=>{t.due+=d;t.go(Math.max(0,t.due-Date.now()))})}};
 const show=html=>{clear();stage.innerHTML=html;scrollTo(0,0)};
 const on=(s,f)=>{$(s).onclick=f};
 const cats=deck(['Cosas que lleva una hallaca','Excusas para llegar tarde','Cosas que hay en la cartera de una mamá','Palabras italianas que todos conocemos','Dulces de Navidad de cualquier país','Playas de Venezuela, España o Italia','Cosas que se dicen manejando por la I-95','Tipos de pasta','Tapas españolas','Rellenos de arepa','Cosas que siempre se pierden en casa','Frases típicas de abuela','Canciones que suenan en toda fiesta familiar','Ciudades de Italia','Ciudades de España','Ciudades de Venezuela','Lugares de Miami y sus alrededores','Regalos que nadie quiere recibir','Cosas que haces después de comer demasiado','Quesos','Cosas rojas','Palabras venezolanas que un español no entiende','Palabras españolas que un venezolano no entiende','Cosas que se compran en Publix','Cosas que llevas a la playa','Animales que verías en Florida','Sabores de helado','Equipos de fútbol o de béisbol','Cosas que dice quien no quiere lavar los platos','Propósitos de Año Nuevo que nadie cumple','Bebidas para brindar','Cosas que hay en un pesebre','Apodos cariñosos','Películas de Navidad','Cosas que se fríen','Frutas tropicales','Cosas que se te olvidan al viajar','Cosas que hace tu tío en las fiestas','Bailes','Ingredientes de una paella','Cosas que pides con las uvas','Lugares para recibir el Año Nuevo','Supersticiones de Año Nuevo','Cosas que pasaron este año en la familia','Canciones para bailar a medianoche','Excusas para irse temprano de la fiesta','Cosas que se lanzan en una fiesta','Cosas que dices el primero de enero']);

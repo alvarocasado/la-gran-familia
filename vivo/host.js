@@ -55,8 +55,8 @@ function papa(ps){
     const give=x=>{h=x;since=Date.now();$('#who').textContent=x.p.name;A.forEach(y=>send(y.p,y===x?{k:'papa',cat:c}:{k:'papa',cat:c,who:x.p.name}))};
     const pass=()=>{if(Date.now()-since<700)return;let o=A.filter(x=>x!==h&&alive(x.p));if(!o.length)return;if(o.length>1)o=o.filter(x=>x!==from);from=h;beep(500,.08,'triangle');give(pick(o))};
     act=(p,m)=>{if(m.a==='pass'&&h.p===p)pass()};on('#skip',pass);give(h);
-    const total=20e3+rnd(30e3),t0=Date.now();
-    const tick=()=>{const e=Date.now()-t0,f=e/total;if(f>=1)return boom(h);if(!alive(h.p))pass(); /* whoever left can't keep the bomb */ beep(f>.75?1100:800,.05,'square',.18);$('#bomb').animate?.([{scale:1},{scale:1.07},{scale:1}],140);later(tick,Math.min(900-680*f,total-e+5))};tick()};
+    const total=20e3+rnd(30e3),t0=now();
+    const tick=()=>{const e=now()-t0,f=e/total;if(f>=1)return boom(h);if(!alive(h.p))pass(); /* whoever left can't keep the bomb */ beep(f>.75?1100:800,.05,'square',.18);$('#bomb').animate?.([{scale:1},{scale:1.07},{scale:1}],140);later(tick,Math.min(900-680*f,total-e+5))};tick()};
   const boom=h=>{act=null;boomSound();h.v--;last=h.v?h:null;prev=h;all(ps,p=>p===h.p?{k:'boom',v:h.v}:LOOK('¡PUM!',`Le explotó a ${h.p.name}.`));
     $('#play').classList.add('boom');setTimeout(()=>$('#play').classList.remove('boom'),700);
     const r=L.filter(x=>x.v);show(`<h2 style="font-size:clamp(60px,14vw,120px)">¡PUM!</h2><p>Le explotó a</p><h2>${esc(h.p.name)}</h2>${lives()}<button id="go">Seguir</button>`);
@@ -141,13 +141,13 @@ function trineos(ps){
   const G=80,EASE=30e3,pos=ps.map(()=>0),col=i=>LANES[i%LANES.length];let go=false,over=false,sprint=false,t0=0,cap=8,loss=[];
   show(`<div id="track" style="grid-template-rows:minmax(0,1fr)"><div id="snow"><div id="sig" class="big"></div>${ps.map((p,i)=>`<div class="lane"><span class="lname">${esc(p.name)}</span>${sledSvg(col(i))}</div>`).join('')}</div></div>`);
   const sig=$('#sig'),snow=$('#snow'),sl=[...snow.querySelectorAll('.lane svg')],st=s=>ps.forEach((p,i)=>send(p,{k:'sled',c:col(i),st:s}));st('ready');
-  act=(p,m)=>{const i=ps.indexOf(p);if(i<0||m.a!=='t'||!go||over)return;const g=Math.min(8,Math.max(0,m.g|0)),b=Math.min(8,Math.max(0,m.b|0));const l=Math.min(2*b,Math.max(0,cap-(loss[i]||0)));loss[i]=(loss[i]||0)+l;pos[i]=Math.max(0,pos[i]+g*(sprint?2:1)-l);if(l)beep(140,.1,'sawtooth',.15);
+  act=(p,m)=>{const i=ps.indexOf(p);if(i<0||m.a!=='t'||!go||over||heldAt)return; /* taps sent while the exit box is open don't count */const g=Math.min(8,Math.max(0,m.g|0)),b=Math.min(8,Math.max(0,m.b|0));const l=Math.min(2*b,Math.max(0,cap-(loss[i]||0)));loss[i]=(loss[i]||0)+l;pos[i]=Math.max(0,pos[i]+g*(sprint?2:1)-l);if(l)beep(140,.1,'sawtooth',.15);
     sl[i].style.left=`calc((100% - 20px - ${sl[i].clientWidth}px) * ${Math.min(1,pos[i]/G)})`;
     if(pos[i]>=G){over=true;clear();win();act=null;snow.className='';sig.textContent=`¡Gana ${p.name}!`;all(ps,q=>LOOK(q===p?'¡Ganaste!':`Ganó ${p.name}`));later(()=>again(`<div style="width:min(60vw,300px)">${sledSvg(col(i))}</div><h2>¡Gana ${esc(p.name)}!</h2>`,()=>start(4)),2200)}};
-  const ease=()=>Math.min(1,(Date.now()-t0)/EASE);
+  const ease=()=>Math.min(1,(now()-t0)/EASE);
   const cycle=()=>later(()=>{const f=ease();if(f===1){sprint=true;sig.textContent='¡SPRINT! Vale doble';snow.className='sprint';win();st('sprint');return}
     cap=f<.5?8:4;loss=[];sig.textContent='¡HIELO!';snow.className='ice';beep(220,.4,'square',.2);st('ice');later(()=>{snow.className='';sig.textContent='';beep(880,.2);st('go');cycle()},2300-800*f+rnd(400))},3000+1500*ease()+rnd(1500));
-  const count=c=>{sig.textContent=c||'¡YA!';beep(c?500:1000,.25,'triangle');if(c)return later(()=>count(c-1),900);go=true;t0=Date.now();st('go');later(()=>{if(sig.textContent==='¡YA!')sig.textContent=''},600);cycle()};count(3)}
+  const count=c=>{sig.textContent=c||'¡YA!';beep(c?500:1000,.25,'triangle');if(c)return later(()=>count(c-1),900);go=true;t0=now();st('go');later(()=>{if(sig.textContent==='¡YA!')sig.textContent=''},600);cycle()};count(3)}
 
 /* En la frente: one phone on the forehead, the word on everybody else's */
 function frente(ps){
@@ -160,9 +160,9 @@ function frente(ps){
     act=(q,m)=>{if(q===p&&m.a==='huGo')play(p)};on('#go',()=>play(p));on('#sk',step)};
   const play=p=>{const W=[];let w=null,end=0;act=null;const push=()=>all(ps,q=>q===p?{k:'hu',st:'w',w,n:W.length}:{k:'huw',w,who:p.name});
     show(`<h2>${esc(p.name)}</h2><h2 id="clk" style="font-size:clamp(90px,22vw,190px)">60</h2><p id="sc">0 aciertos</p>`);
-    const count=c=>{if(c){send(p,{k:'hu',st:'c',w:String(c)});$('#clk').textContent=c;beep(500,.2,'triangle');return later(()=>count(c-1),900)}beep(1000,.3,'triangle');w=next();push();end=Date.now()+60e3;tick();
+    const count=c=>{if(c){send(p,{k:'hu',st:'c',w:String(c)});$('#clk').textContent=c;beep(500,.2,'triangle');return later(()=>count(c-1),900)}beep(1000,.3,'triangle');w=next();push();end=now()+60e3;tick();
       act=(q,m)=>{if(q!==p||m.a!=='hu'||m.n!==W.length)return;W.push({w,ok:!!m.ok});beep(m.ok?880:260,.18,'triangle');const g=W.filter(x=>x.ok).length;$('#sc').textContent=g===1?'1 acierto':g+' aciertos';w=next();push()}};
-    let last=61;const tick=()=>{const l=Math.ceil((end-Date.now())/1000);if(l<=0)return done(p,W);if(l!==last){last=l;$('#clk').textContent=l;if(l<=5)beep(900,.08)}later(tick,150)};count(3)};
+    let last=61;const tick=()=>{const l=Math.ceil((end-now())/1000);if(l<=0)return done(p,W);if(l!==last){last=l;$('#clk').textContent=l;if(l<=5)beep(900,.08)}later(tick,150)};count(3)};
   const done=(p,W)=>{act=null;boomSound();all(ps,LOOK('¡Tiempo!','Miren la pantalla grande.'));const r=()=>{pts[t]=W.filter(x=>x.ok).length;const n=ps[t+1];show(`<h2>${esc(p.name)}: ${pts[t]}</h2>${huList(W)}<button id="go">${n?`Sigue ${esc(n.name)}`:'Ver quién ganó'}</button>`);
       stage.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{W[b.dataset.w].ok=!W[b.dataset.w].ok;r()});on('#go',step)};r()};
   const rank=()=>{act=null;win();const R=ps.map((p,i)=>[p.name,pts[i]]).sort((a,b)=>b[1]-a[1]);all(ps,LOOK(`Ganó ${R[0][0]}`));again(huRank(R),()=>start(5))}}
@@ -198,13 +198,13 @@ function arbol(ps){
 const ARTS=["<svg viewBox=\"0 0 200 110\" aria-hidden=\"true\"><circle cx=\"60\" cy=\"66\" r=\"40\" fill=\"#0d8a83\"/><circle cx=\"60\" cy=\"62\" r=\"25\" fill=\"#fff4dc\"/><circle cx=\"138\" cy=\"60\" r=\"46\" fill=\"#d9263e\"/><circle cx=\"138\" cy=\"56\" r=\"29\" fill=\"#fff4dc\"/><g font-family=\"Lilita One,sans-serif\" text-anchor=\"middle\" fill=\"#1a1440\"><text x=\"60\" y=\"71\" font-size=\"26\">22</text><text x=\"138\" y=\"67\" font-size=\"31\">90</text></g></svg>", "<svg viewBox=\"0 0 200 110\" aria-hidden=\"true\"><rect x=\"38\" y=\"6\" width=\"104\" height=\"98\" rx=\"12\" fill=\"#fff4dc\"/><path d=\"M58 82Q62 40 90 46T118 32\" fill=\"none\" stroke=\"#d9263e\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"72\" cy=\"34\" r=\"10\" fill=\"#ffc436\"/><g transform=\"rotate(35 140 60)\"><rect x=\"130\" y=\"10\" width=\"20\" height=\"66\" fill=\"#ffc436\"/><rect x=\"140\" y=\"10\" width=\"10\" height=\"66\" fill=\"#e39b12\"/><path d=\"M130 76h20l-10 22z\" fill=\"#fff4dc\"/><path d=\"M136 89h8l-4 9z\" fill=\"#1a1440\"/><rect x=\"130\" y=\"2\" width=\"20\" height=\"12\" rx=\"4\" fill=\"#ff7452\"/></g></svg>", "<svg viewBox=\"-80 -75 160 115\" aria-hidden=\"true\"><use href=\"#hallaca\"/><use href=\"#gorro\" y=\"-26\"/></svg>"];
 const GAMES=[['Papa caliente','La bomba salta entre teléfonos. Desde 2.','#d9263e','#fff',papa,2,bombSvg.replace('id="bomb"','')],['Tómbola','Un cartón en cada teléfono. Desde 2.','#ffc436','#1a1440',tombola,2,ARTS[0]],['Teléfono dibujado','Todos dibujan y adivinan a la vez. Desde 3.','#0d8a83','#fff',telefono,3,ARTS[1]],['La última hallaca','Roles y votos secretos. Desde 4.','#7b2f7f','#fff',hallaca,4,ARTS[2]],['Trineos','Toca rápido y cuidado con el hielo. Desde 2.','#ff7452','#1a1440',trineos,2,sledSvg('#d9263e')],['En la frente','Los demás te dan pistas. Desde 2.','#1f5fbf','#fff',frente,2,huSvg],['El impostor','Uno no sabe la palabra. Desde 3.','#b02a78','#fff',impostor,3,impSvg],['Salva el árbol','Todos contra las iguanas. Desde 1.','#1f6b3d','#fff',arbol,1,treeSvg]];
 $('#games').innerHTML=GAMES.map(([t,d,b,c,,,s],i)=>`<button data-g="${i}" style="background:${b};color:${c}">${s}<b>${t}</b><span>${d}</span><em></em></button>`).join('');
-const home=msg=>{act=null;busy=false;show('');try{speechSynthesis.cancel()}catch{}$('#play').hidden=true;$('#home').hidden=false;$('#exit').hidden=true;P.forEach(p=>send(p,{...WAIT}));chips(msg)};
+const home=msg=>{act=null;busy=false;hold(false);show('');try{speechSynthesis.cancel()}catch{}$('#play').hidden=true;$('#home').hidden=false;$('#exit').hidden=true;P.forEach(p=>send(p,{...WAIT}));chips(msg)};
 function start(i){const g=GAMES[i],ps=online();wake();awake();act=null;
   if(ps.length<g[5])return home(`${g[0]} necesita al menos ${g[5]} teléfonos conectados.`);
   P.forEach(p=>{if(!ps.includes(p))p.view={...LOOK('Partida en curso','Entras en la próxima.'),id:'late'+Date.now()}});
   $('#home').hidden=true;$('#play').hidden=false;$('#ttl').textContent=g[0];$('#play').style.background=i===1||i===4?'#141b4d':g[2];g[4](shuffle(ps))}
 document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>start(+b.dataset.g));
-on('#back',()=>{if(busy)$('#exit').hidden=false;else home()});on('#yes',()=>home());on('#no',()=>$('#exit').hidden=true);
+on('#back',()=>{if(busy){$('#exit').hidden=false;hold(true)}else home()});on('#yes',()=>home());on('#no',()=>{$('#exit').hidden=true;hold(false)});
 $('#codeForm').onsubmit=e=>{e.preventDefault();const c=$('#codeIn').value.trim().toUpperCase();if(/^[A-Z]{4}$/.test(c)){const u=new URL(location.href);u.searchParams.set('s',c);location.href=u.href}};
 chips();room();
 }
