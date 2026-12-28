@@ -68,7 +68,7 @@ input{font:800 18px Nunito,system-ui,sans-serif;min-height:52px;padding:10px 16p
 #board .no{opacity:.28}#board .on{background:var(--sun);color:var(--ink)}#board .last{background:var(--red);color:#fff}
 @media(max-width:640px){#tb{grid-template-columns:minmax(0,1fr);gap:12px}#ball{width:130px;font-size:56px}#say{min-height:2.4em;font-size:18px}}
 canvas{background:#fffdf6;border-radius:20px;width:min(100%,58vh,620px);aspect-ratio:1;touch-action:none;display:block}
-.inks button{width:44px;min-height:44px;padding:0;border-radius:50%;box-shadow:none;border:4px solid transparent}.inks .sel{border-color:#fff;outline:3px solid var(--sun)}
+.inks button{width:44px;min-height:44px;padding:0;border-radius:50%;box-shadow:none;border:4px solid transparent}.inks .sel{border-color:#fff;outline:3px solid var(--sun)}.inks .pen{background:var(--cream);display:grid;place-items:center}.inks .pen i{background:#1a1440;border-radius:50%}
 #track{position:fixed;inset:0;display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);background:var(--night);touch-action:none;z-index:2}
 .pads{display:flex}.pads button{flex:1;border-radius:0;box-shadow:none;color:#fff;font-size:clamp(24px,4vw,40px);touch-action:none;overflow:hidden}
 .pads button:active{transform:none;filter:brightness(1.25)}.flip button{rotate:180deg}
@@ -136,5 +136,5 @@ body:has(#arb) #play header,body:has(#pad) #play header{visibility:hidden}body:h
 <div id="exit" role="dialog" aria-labelledby="exT" hidden><h2 id="exT">¿Salir del juego?</h2><div class="row"><button id="yes">Sí, salir</button><button class="alt" id="no">Seguir jugando</button></div></div>
 <p id="net" hidden>Reconectando…</p>
 <script src="../vendor/peerjs.min.js"></script><script src="../vendor/qrcode.js"></script>
-<script src="../arbol.js?v=3"></script><script src="../shared.js?v=6"></script><script src="common.js?v=8"></script><script src="host.js?v=6"></script><script src="phone.js?v=7"></script>
+<script src="../arbol.js?v=3"></script><script src="../shared.js?v=7"></script><script src="common.js?v=8"></script><script src="host.js?v=7"></script><script src="phone.js?v=8"></script>
 </body></html>

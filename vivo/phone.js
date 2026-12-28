@@ -39,8 +39,8 @@ const tomb=v=>{bg();show(`<p>Último número</p><h2 id="lastN" style="font-size:
   stage.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>tell({a:'mark',n:+b.dataset.n}));on('#ln',()=>tell({a:'line'}));on('#fl',()=>tell({a:'full'}))};
 const timed=(sec,done)=>{let l=sec;const t=()=>{l--;$('#s').textContent=l;l<=0?done():later(t,1000)};later(t,1000)};
 const draw=v=>{bg('#0d8a83');const st=[];
-  show(`<h2 style="font-size:25px;max-width:30ch">Dibuja: ${esc(v.t)}</h2><canvas id="cv"></canvas>${inksHtml}<div class="row"><button class="alt" id="un">Borrar trazo</button><button id="ok">Listo <span id="s">${+v.sec}</span></button></div>`);
-  const r=pad($('#cv'),st);on('#un',()=>{st.pop();r()});
+  show(`<h2 style="font-size:25px;max-width:30ch">Dibuja: ${esc(v.t)}</h2><canvas id="cv"></canvas>${inksHtml}<div class="row"><button class="alt" id="un">Borrar trazo</button><button class="alt" id="ba">Borrar todo</button><button id="ok">Listo <span id="s">${+v.sec}</span></button></div>`);
+  pad($('#cv'),st);
   const done=()=>{clear();tell({a:'done',r:v.r,d:st});$('#ok').disabled=true};on('#ok',done);timed(v.sec,done)};
 const guess=v=>{bg('#0d8a83');show(`<h2 style="font-size:28px">¿Qué es esto?</h2><canvas id="cv" style="width:min(100%,42vh)"></canvas><form id="gf" class="row"><input id="gi" maxlength="60" placeholder="Escribe lo que ves" aria-label="Qué ves en el dibujo" autocomplete="off"><button id="ok">Listo <span id="s">${+v.sec}</span></button></form>`);paint($('#cv'),v.d);
   const done=()=>{clear();tell({a:'done',r:v.r,t:$('#gi').value});$('#ok').disabled=true;document.activeElement.blur()};

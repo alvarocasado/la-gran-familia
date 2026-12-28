@@ -37,7 +37,7 @@ test('El impostor: words do not repeat until all have come out',()=>{
 test('Teléfono dibujado: one drawing format paints at any size and place',()=>{
   const {ink,INKS}=vm.runInContext('({ink,INKS})',ctx),calls=[];
   const x=new Proxy({},{set:(o,k,v)=>(calls.push([k,v]),true),get:(o,k)=>(...a)=>calls.push([k,...a])});
-  ink(x,[{c:1,p:[0,0,500,1000]},{c:99,p:[250,250]}],200,10,20);
+  ink(x,[{c:1,p:[0,0,500,1000]},{c:99,w:1,p:[250,250]}],200,10,20);
   assert.deepEqual(calls.filter(c=>c[0]==='moveTo'||c[0]==='lineTo'),[['moveTo',10,20],['lineTo',110,220],['moveTo',60,70],['lineTo',60.1,70]]);
   assert.deepEqual(calls.filter(c=>c[0]==='strokeStyle').map(c=>c[1]),[INKS[1],INKS[0]],'unknown ink falls back to the first');
-  assert.equal(calls.find(c=>c[0]==='lineWidth')[1],.014*200)});
+  assert.deepEqual(calls.filter(c=>c[0]==='lineWidth').map(c=>c[1]),[.014*200,.045*200],'thin by default, thick with w:1')});
