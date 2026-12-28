@@ -70,6 +70,22 @@ const pad=(cv,st)=>{let c=0,w=0,s=null,id=null;const r=()=>paint(cv,st),
   stage.querySelectorAll('.inks [data-c]').forEach(b=>b.onclick=()=>{c=+b.dataset.c;$('.inks [data-c].sel').classList.remove('sel');b.classList.add('sel')});
   stage.querySelectorAll('.inks [data-w]').forEach(b=>b.onclick=()=>{w=+b.dataset.w;$('.inks .pen.sel').classList.remove('sel');b.classList.add('sel')});
   on('#un',()=>{st.pop();r()});on('#ba',()=>{if(id===null){st.length=0;r()}});r();return r};
+// One tall picture of a whole chain for the family chat: the start phrase, then each drawing or guess with who made it
+const chainPic=(start,steps)=>{const W=1080,P=60,D=760,cv=document.createElement('canvas'),x=cv.getContext('2d'),F=(n,b)=>`${n}px ${b?'"Lilita One",':''}Nunito,sans-serif`;
+  const wrap=t=>{x.font=F(52,1);const out=[];let l='';for(const w of String(t).split(' ')){const s=l?l+' '+w:w;if(l&&x.measureText(s).width>W-2*P-60){out.push(l);l=w}else l=s}return out.concat(l)};
+  const it=[{h:'La frase secreta era',t:start},...steps.map(s=>({h:s.n+(s.d?' dibujó':' vio'),...s}))].map(s=>{const L=s.d?0:wrap(s.t);return{...s,L,H:56+(s.d?D:L.length*66+50)+44}});
+  cv.width=W;cv.height=170+it.reduce((a,s)=>a+s.H,0);x.fillStyle='#0d8a83';x.fillRect(0,0,W,cv.height);
+  x.fillStyle='#fff4dc';x.textAlign='center';x.font=F(78,1);x.fillText('Teléfono dibujado',W/2,110);let y=170;
+  const card=(l,t,w,h,c)=>{x.fillStyle=c;x.beginPath();x.roundRect?x.roundRect(l,t,w,h,28):x.rect(l,t,w,h);x.fill()};
+  for(const s of it){x.fillStyle='#fff4dc';x.font=F(40);x.fillText(s.h,W/2,y+40);y+=56;
+    if(s.d){card((W-D)/2,y,D,D,'#fffdf6');ink(x,s.d,D,(W-D)/2,y);y+=D}
+    else{const h=s.L.length*66+50;card(P,y,W-2*P,h,'#ffc436');x.fillStyle='#1a1440';x.font=F(52,1);s.L.forEach((l,i)=>x.fillText(l,W/2,y+72+i*66));y+=h}y+=44}
+  return new Promise(r=>cv.toBlob(r,'image/png'))};
+// A button that shares that picture (iPad share sheet: WhatsApp, Photos...) or downloads it where sharing files isn't possible
+const shareBtn=(sel,start,steps)=>{let b;const p=chainPic(start,steps).then(x=>b=x);
+  on(sel,async()=>{const f=new File([b||await p],'telefono-dibujado.png',{type:'image/png'});
+    if(navigator.canShare?.({files:[f]}))try{return await navigator.share({files:[f],title:'Teléfono dibujado'})}catch(e){if(e.name==='AbortError')return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)})};
 const huRules='Sostén el teléfono en la frente, con la pantalla hacia los demás. Ellos te dan pistas sin decir la palabra.</p><p><b>Mano derecha:</b> ¡acerté! <b>Mano izquierda:</b> paso.';
 // The holder's right hand is on the screen's left side, because the screen faces the others
 const huHtml=()=>'<div id="hu"><button data-ok="1">¡Sí!</button><button data-ok="0">Paso</button><div id="hs"></div><div id="hw" class="big"></div></div>';
