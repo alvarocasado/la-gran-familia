@@ -29,6 +29,8 @@ input{font:800 18px Nunito,system-ui,sans-serif;min-height:52px;padding:10px 16p
 #join{display:flex;gap:18px;align-items:center;background:var(--cream);color:var(--ink);border-radius:24px;padding:14px 20px 14px 14px}
 #qr{width:min(168px,40vw);aspect-ratio:1;flex:none}#qr svg{width:100%;height:100%;display:block}
 #code{font-size:44px;letter-spacing:4px}
+/* same look as Jugar en vivo on the main page */
+#local{display:inline-flex;gap:8px;align-items:center;min-height:44px;margin-top:12px;padding:6px 16px 6px 12px;border-radius:14px;background:var(--red);color:#fff;font:400 18px "Lilita One",system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 0 #0006}#local:active{transform:translateY(3px);box-shadow:0 1px 0 #0006}#local svg{width:28px;height:25px}
 #chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;min-height:44px;align-items:center}
 #chips button{font:800 16px Nunito,sans-serif;min-height:44px;padding:6px 16px;border-radius:22px;background:#ffffff24;color:var(--cream);box-shadow:none}
 #chips .yes{background:var(--red);margin-left:6px}#chips .off{opacity:.45}
@@ -127,15 +129,14 @@ body:has(#arb) #play header,body:has(#pad) #play header{visibility:hidden}body:h
 <path d="M0 400V366Q220 336 470 372T1000 364V400z" fill="#141b4d"/>
 <use href="#palm" transform="translate(120 382) scale(1.35)"/><use href="#palm" transform="translate(900 386) scale(-1.250 1.250)"/><use href="#palm" transform="translate(270 384) scale(.8)"/>
 <g transform="translate(500 318) rotate(-9) scale(.8)"><path d="M-240 60Q-160 20-82 34" stroke="#ffe3a1" stroke-width="5" stroke-dasharray="2 16" stroke-linecap="round" fill="none"/><use href="#hallaca" y="-16"/><use href="#gorro" x="0" y="-44"/><use href="#sled"/></g></svg>
-<div class="wrap"><div class="top"><div><h1>La Gran Familia</h1><p>Escaneen el código con la cámara y jueguen desde su teléfono.</p><div id="chips"></div></div>
+<div class="wrap"><div class="top"><div><h1>La Gran Familia</h1><p>Escaneen el código con la cámara y jueguen desde su teléfono.</p><a id="local" href="../"><svg viewBox="0 0 64 56" aria-hidden="true"><rect x="10" y="8" width="44" height="30" rx="4" fill="#1a1440"/><rect x="14" y="12" width="36" height="22" rx="2" fill="#ffc436"/><polygon points="3,42 61,42 56,50 8,50" fill="#fff4dc"/></svg>Jugar en local</a><div id="chips"></div></div>
 <div id="join"><div id="qr"></div><div><p id="st">Creando la sala…</p><p id="code" class="big"></p></div></div></div>
 <div id="games"></div>
 <form id="codeForm"><label for="codeIn">¿Ya hay una sala? Escribe el código</label><input id="codeIn" maxlength="4" autocomplete="off" autocapitalize="characters"><button class="alt">Entrar</button></form>
-<p style="text-align:center;margin-top:22px"><a href="../" style="color:var(--sun);font-weight:800">Volver al modo con código</a></p>
 </div></main>
 <main id="play" hidden><header><button id="back">✕ Salir</button><h2 id="ttl"></h2></header><section id="stage"></section></main>
 <div id="exit" role="dialog" aria-labelledby="exT" hidden><h2 id="exT">¿Salir del juego?</h2><div class="row"><button id="yes">Sí, salir</button><button class="alt" id="no">Seguir jugando</button></div></div>
 <p id="net" hidden>Reconectando…</p>
 <script src="../vendor/peerjs.min.js"></script><script src="../vendor/qrcode.js"></script>
-<script src="../arbol.js?v=3"></script><script src="../shared.js?v=11"></script><script src="common.js?v=8"></script><script src="host.js?v=11"></script><script src="phone.js?v=8"></script>
+<script src="../arbol.js?v=3"></script><script src="../shared.js?v=11"></script><script src="common.js?v=8"></script><script src="host.js?v=12"></script><script src="phone.js?v=9"></script>
 </body></html>
