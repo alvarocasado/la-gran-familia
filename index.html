@@ -134,7 +134,7 @@ canvas{background:#fffdf6;border-radius:20px;width:min(100%,58vh,620px);aspect-r
 <script src="vendor/qrcode.js"></script><script src="arbol.js?v=3"></script>
 <main id="play" hidden><header><button id="back">✕ Salir</button><h2 id="ttl"></h2></header><section id="stage" aria-live="polite"></section></main>
 <div id="exit" role="dialog" aria-labelledby="exT" hidden><h2 id="exT">¿Salir del juego?</h2><div class="row"><button id="yes">Sí, salir</button><button class="alt" id="no">Seguir jugando</button></div></div>
-<script src="shared.js?v=10"></script>
+<script src="shared.js?v=11"></script>
 <script>
 {
 
@@ -159,8 +159,8 @@ function papa(){
   const ready=()=>{busy=L.some(p=>p.v<3);let c=cats();show(`<p>Di algo de la categoría y pasa el teléfono. Si te explota, pierdes una vida.</p><h2 id="cat">${c}</h2>${bombSvg}<div class="row"><button id="go">Encender la mecha</button><button class="alt" id="other">Otra categoría</button>${prev?'<button class="alt" id="undo">Deshacer</button>':''}</div>${lives()}`);
     on('#other',()=>{c=cats();$('#cat').textContent=c});on('#go',()=>run(c));if(prev)on('#undo',()=>{L=prev;prev=null;ready()})};
   const run=c=>{busy=true;show(`<h2>${c}</h2>${bombSvg}<p class="big" style="font-size:30px">¡Pásala, pásala!</p>`);
-    const total=15e3+rnd(30e3),t0=Date.now();
-    const tick=()=>{const f=(Date.now()-t0)/total;if(f>=1)return boom();beep(f>.75?1100:800,.05,'square',.18);$('#bomb').animate?.([{scale:1},{scale:1.07},{scale:1}],140);later(tick,Math.min(900-680*f,total-(Date.now()-t0)+5))};tick()};
+    const total=15e3+rnd(30e3),t0=now();
+    const tick=()=>{const f=(now()-t0)/total;if(f>=1)return boom();beep(f>.75?1100:800,.05,'square',.18);$('#bomb').animate?.([{scale:1},{scale:1.07},{scale:1}],140);later(tick,Math.min(900-680*f,total-(now()-t0)+5))};tick()};
   const boom=()=>{boomSound();navigator.vibrate?.(500);const a=L.filter(p=>p.v);show(`<h2 style="font-size:clamp(60px,14vw,120px)">¡PUM!</h2><p>¿Quién tenía la papa?</p><div class="names">${a.map(p=>`<button data-i="${L.indexOf(p)}">${esc(p.n)}</button>`).join('')}</div>`);
     $('#play').classList.add('boom');later(()=>$('#play').classList.remove('boom'),700);
     // brief pause so nobody taps a name by accident while passing
@@ -260,10 +260,10 @@ function trineos(){
         loss[i]=(loss[i]||0)+2;beep(140,.1,'sawtooth',.15)}pos[i]=Math.max(0,Math.min(GOAL,pos[i]+(ice?-2:sprint?2:1)));put(i);if(pos[i]>=GOAL){over=true;return finish(i)}
       const l=pos.indexOf(Math.max(...pos));if(l!==lead&&pos[l]>GOAL/4+4&&n>1){lead=l;say(`¡${who[l]} toma la delantera!`)}};
     tr.querySelectorAll('[data-p]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();wake();hit(+b.dataset.p)};b.onclick=e=>{if(!e.detail)hit(+b.dataset.p)}});
-    const ease=()=>Math.min(1,(Date.now()-t0)/EASE);
+    const ease=()=>Math.min(1,(now()-t0)/EASE);
     const cycle=()=>later(()=>{const f=ease();if(f===1){sprint=true;sig.textContent='¡SPRINT! Vale doble';snow.className='sprint';win();say('¡Sprint final!',true);return}
       cap=f<.5?8:4;loss=[];sig.textContent='¡HIELO!';snow.className='ice';beep(220,.4,'square',.2);say('¡Hielo!',true,700);later(()=>ice=true,700);later(()=>{ice=false;snow.className='';sig.textContent='';beep(880,.2);cycle()},2300-800*f+rnd(400))},3000+1500*ease()+rnd(1500));
-    const count=c=>{sig.textContent=c||'¡YA!';beep(c?500:1000,.25,'triangle');if(c)return later(()=>count(c-1),800);go=true;t0=Date.now();later(()=>{if(!ice&&!sprint)sig.textContent=''},600);cycle()};count(3);
+    const count=c=>{sig.textContent=c||'¡YA!';beep(c?500:1000,.25,'triangle');if(c)return later(()=>count(c-1),800);go=true;t0=now();later(()=>{if(!ice&&!sprint)sig.textContent=''},600);cycle()};count(3);
     const finish=i=>{clear();win();say(`¡Gana ${who[i]}!`,true);turnN+=n;sig.textContent='¡Gana '+who[i]+'!';snow.className='';later(()=>{busy=false;
       const o=who.map((_,k)=>k).sort((a,b)=>(b===i)-(a===i)||pos[b]-pos[a]); // finishing order: the winner, then whoever was furthest along
       show(`<h2>¡Gana ${esc(who[i])}!</h2><div class="podio">${[1,0,2].filter(j=>j<n).map(j=>`<div class="p${j+1}">${sledSvg(LANES[o[j]])}<b>${esc(who[o[j]])}</b><span class="big">${j+1}.º</span></div>`).join('')}</div>${n>3?`<div class="lives">${o.slice(3).map((k,j)=>`<span>${j+4}.º ${esc(who[k])}</span>`).join('')}</div>`:''}<div class="row"><button id="nx">${names.length>n?'Siguientes corredores':'Revancha'}</button><button class="alt" id="cf">Cambiar cantidad</button></div>`);on('#nx',()=>race(n));on('#cf',trineos)},1800)}}}
@@ -278,8 +278,8 @@ function frente(){
   const turn=()=>{busy=t>0;show(`<p>Le toca a</p><h2 style="font-size:clamp(46px,10vw,84px)">${esc(names[t])}</h2><p>${huRules}</p><button id="go">¡Listo!</button>`);on('#go',play)};
   const play=()=>{busy=true;const W=[];let w=null,end=0;show(huHtml());
     huPads(ok=>{if(!w)return false;W.push({w,ok});w=next();huWord(w)});
-    const count=c=>{if(c){huWord(String(c));beep(500,.2,'triangle');return later(()=>count(c-1),900)}beep(1000,.3,'triangle');w=next();huWord(w);end=Date.now()+60e3;tick()};
-    let last=61;const tick=()=>{const l=Math.ceil((end-Date.now())/1000);if(l<=0)return done(W);if(l!==last){last=l;$('#hs').textContent=l;if(l<=5)beep(900,.08)}later(tick,150)};count(3)};
+    const count=c=>{if(c){huWord(String(c));beep(500,.2,'triangle');return later(()=>count(c-1),900)}beep(1000,.3,'triangle');w=next();huWord(w);end=now()+60e3;tick()};
+    let last=61;const tick=()=>{const l=Math.ceil((end-now())/1000);if(l<=0)return done(W);if(l!==last){last=l;$('#hs').textContent=l;if(l<=5)beep(900,.08)}later(tick,150)};count(3)};
   const done=W=>{boomSound();const r=()=>{pts[t]=W.filter(x=>x.ok).length;const fin=t===names.length-1;show(`<h2>${esc(names[t])}: ${pts[t]}</h2>${huList(W)}<button id="go" ${r.n?'':'disabled'}>${fin?'Ver quién ganó':`Sigue ${esc(names[t+1])}`}</button>`);
       if(!r.n){r.n=1;later(()=>$('#go').disabled=false,900)}stage.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{W[b.dataset.w].ok=!W[b.dataset.w].ok;r()});on('#go',()=>{t++;fin?rank():turn()})};r()};
   const rank=()=>{busy=false;win();show(`${huRank(names.map((n,i)=>[n,pts[i]]).sort((a,b)=>b[1]-a[1]))}<button id="again">Otra partida</button>`);on('#again',frente)}}
@@ -347,8 +347,8 @@ document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const g=G[b.data
   enter(g[0],g[2]==='#ffc436'||g[2]==='#ff7452'?'#141b4d':g[2],g[4])});
 {const d=new Date();$('#camp').hidden=!(d.getMonth()===11&&d.getDate()>=26||d.getMonth()===0&&d.getDate()===1)} // only around New Year, so the menu still fits on the iPad
 on('#camp',()=>{wake();enter('Las campanadas','#3b2360',campanadas)});
-const leave=()=>{busy=false;$('#exit').hidden=true;$('#play').classList.remove('boom');show('');try{speechSynthesis.cancel()}catch{}lock?.release().catch(()=>{});$('#play').hidden=true;$('#home').hidden=false;chips()};
-on('#back',()=>{if(busy)$('#exit').hidden=false;else leave()});on('#yes',leave);on('#no',()=>$('#exit').hidden=true);
+const leave=()=>{busy=false;hold(false);$('#exit').hidden=true;$('#play').classList.remove('boom');show('');try{speechSynthesis.cancel()}catch{}lock?.release().catch(()=>{});$('#play').hidden=true;$('#home').hidden=false;chips()};
+on('#back',()=>{if(busy){$('#exit').hidden=false;hold(true)}else leave()});on('#yes',leave);on('#no',()=>{$('#exit').hidden=true;hold(false)});
 chips();
 
 /* ---------- Teléfono con código ---------- */

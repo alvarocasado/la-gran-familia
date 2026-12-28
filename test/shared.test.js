@@ -55,3 +55,14 @@ test('Teléfono dibujado: the shared picture holds the whole chain and grows to 
   for(const s of ['Teléfono dibujado','La frase secreta era','Un gato','Ana dibujó','Beto vio'])assert.ok(texts.includes(s),s);
   assert.ok(texts.filter(t=>/perro|bufanda|larguísima/.test(t)).length>1,'a long guess wraps onto more lines');
   assert.ok(cv.height>170+760,'tall enough for the drawing');delete ctx.document.createElement});
+
+test('Exit box: hold() stops timers and the game clock, and they carry on where they were',()=>{
+  let T=1000;const q=[];const c=vm.createContext({document:{querySelector:()=>null},addEventListener(){},localStorage:{getItem:()=>null,setItem(){}},
+    Date:{now:()=>T},setTimeout:(f,ms)=>{const t={f,at:T+ms};q.push(t);return t},clearTimeout:t=>{const i=q.indexOf(t);if(i>=0)q.splice(i,1)}});
+  vm.runInContext(fs.readFileSync(path.join(__dirname,'..','shared.js'),'utf8'),c);
+  const run=to=>{T=to;q.sort((a,b)=>a.at-b.at);while(q.length&&q[0].at<=T)q.shift().f()},{later,hold,now}=vm.runInContext('({later,hold,now})',c),fired=[];
+  later(()=>fired.push('a'),500);const g0=now();
+  run(1300);hold(true);assert.equal(q.length,0,'no timer waits while held');
+  run(9000);assert.deepEqual(fired,[],'nothing fires while the box is open');assert.equal(now()-g0,300,'the game clock stood still');
+  hold(false);run(9199);assert.deepEqual(fired,[]);run(9200);assert.deepEqual(fired,['a'],'fires after the 200 ms that were left');
+  assert.equal(now()-g0,500)});
