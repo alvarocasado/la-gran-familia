@@ -54,18 +54,20 @@ const fresh=(key,list,id=x=>x)=>()=>{let seen=[];try{seen=JSON.parse(localStorag
   seen=seen.concat(fresh[key]||[]);let pool=list.filter(x=>!seen.includes(id(x)));if(!pool.length){const ids=list.map(id),last=seen.at(-1);seen=seen.filter(x=>!ids.includes(x));pool=list.filter(x=>id(x)!==last)}
   const x=pick(pool);seen=[...new Set(seen.concat(id(x)))];fresh[key]=seen;try{localStorage.setItem('gf-seen-'+key,JSON.stringify(seen))}catch{}return x};
 const HUKEYS=['Todo mezclado',...Object.keys(HU)],huDeck=i=>fresh('hu',i?HU[HUKEYS[i]]:Object.values(HU).flat());
-/* Teléfono dibujado, both modes: a drawing is [{c:ink index, p:[x,y,x,y...] in 0..1000}] */
-const INKS=['#1a1440','#d9263e','#43b649','#e8a200','#7b2f7f','#8a4f22'];
-const ink=(x,st,w,ox=0,oy=0)=>{const f=v=>v*w/1000;x.lineCap=x.lineJoin='round';x.lineWidth=.014*w;for(const s of st){x.strokeStyle=INKS[s.c]||INKS[0];x.beginPath();for(let i=0;i<s.p.length;i+=2)x[i?'lineTo':'moveTo'](ox+f(s.p[i]),oy+f(s.p[i+1]));if(s.p.length<3)x.lineTo(ox+f(s.p[0])+.1,oy+f(s.p[1]));x.stroke()}};
+/* Teléfono dibujado, both modes: a drawing is [{c:ink index, w:1 if thick, p:[x,y,x,y...] in 0..1000}] */
+const INKS=['#1a1440','#d9263e','#43b649','#e8a200','#7b2f7f','#8a4f22'],PENS=[.014,.045];
+const ink=(x,st,w,ox=0,oy=0)=>{const f=v=>v*w/1000;x.lineCap=x.lineJoin='round';for(const s of st){x.lineWidth=(PENS[s.w]||PENS[0])*w;x.strokeStyle=INKS[s.c]||INKS[0];x.beginPath();for(let i=0;i<s.p.length;i+=2)x[i?'lineTo':'moveTo'](ox+f(s.p[i]),oy+f(s.p[i+1]));if(s.p.length<3)x.lineTo(ox+f(s.p[0])+.1,oy+f(s.p[1]));x.stroke()}};
 const paint=(cv,st)=>ink(cv.getContext('2d'),st,cv.width=cv.height=Math.round(cv.clientWidth*Math.min(devicePixelRatio||1,2))||600);
-const inksHtml=`<div class="row inks">${INKS.map((k,i)=>`<button data-c="${i}" class="${i?'':'sel'}" style="background:${k}" aria-label="Color ${i+1}"></button>`).join('')}</div>`;
-// Lets a finger draw on cv into st, with the .inks buttons on screen; returns a repaint.
+const inksHtml=`<div class="row inks">${INKS.map((k,i)=>`<button data-c="${i}" class="${i?'':'sel'}" style="background:${k}" aria-label="Color ${i+1}"></button>`).join('')}${PENS.map((k,i)=>`<button data-w="${i}" class="pen${i?'':' sel'}" aria-label="Pincel ${i?'gordo':'fino'}"><i style="width:${i?24:9}px;height:${i?24:9}px"></i></button>`).join('')}</div>`;
+// Lets a finger draw on cv into st, with the .inks buttons and #un/#ba (undo, clear) on screen; returns a repaint.
 // While drawing only the newest bit of line is painted, so long drawings stay smooth.
-const pad=(cv,st)=>{let c=0,s=null,id=null;const r=()=>paint(cv,st),
+const pad=(cv,st)=>{let c=0,w=0,s=null,id=null;const r=()=>paint(cv,st),
   add=e=>{const b=cv.getBoundingClientRect(),x=Math.round((e.clientX-b.left)/b.width*1000),y=Math.round((e.clientY-b.top)/b.height*1000),n=s.p.length;if(!n||Math.hypot(x-s.p[n-2],y-s.p[n-1])>5){s.p.push(x,y);ink(cv.getContext('2d'),[{...s,p:s.p.slice(-4)}],cv.width)}};
-  cv.onpointerdown=e=>{if(id!==null)return;id=e.pointerId;try{cv.setPointerCapture(id)}catch{}s={c,p:[]};st.push(s);add(e)};
+  cv.onpointerdown=e=>{if(id!==null)return;id=e.pointerId;try{cv.setPointerCapture(id)}catch{}s=w?{c,w,p:[]}:{c,p:[]};st.push(s);add(e)};
   cv.onpointermove=e=>{if(e.pointerId===id)add(e)};cv.onpointerup=cv.onpointercancel=e=>{if(e.pointerId===id)id=null};
-  stage.querySelectorAll('.inks [data-c]').forEach(b=>b.onclick=()=>{c=+b.dataset.c;$('.inks .sel').className='';b.className='sel'});r();return r};
+  stage.querySelectorAll('.inks [data-c]').forEach(b=>b.onclick=()=>{c=+b.dataset.c;$('.inks [data-c].sel').classList.remove('sel');b.classList.add('sel')});
+  stage.querySelectorAll('.inks [data-w]').forEach(b=>b.onclick=()=>{w=+b.dataset.w;$('.inks .pen.sel').classList.remove('sel');b.classList.add('sel')});
+  on('#un',()=>{st.pop();r()});on('#ba',()=>{if(id===null){st.length=0;r()}});r();return r};
 const huRules='Sostén el teléfono en la frente, con la pantalla hacia los demás. Ellos te dan pistas sin decir la palabra.</p><p><b>Mano derecha:</b> ¡acerté! <b>Mano izquierda:</b> paso.';
 // The holder's right hand is on the screen's left side, because the screen faces the others
 const huHtml=()=>'<div id="hu"><button data-ok="1">¡Sí!</button><button data-ok="0">Paso</button><div id="hs"></div><div id="hw" class="big"></div></div>';

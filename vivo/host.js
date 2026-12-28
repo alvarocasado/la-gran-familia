@@ -85,7 +85,7 @@ function tombola(ps){
     else if(m.a==='full'){if(p.card.flat().every(got)){act=null;clear();win();all(ps,q=>LOOK(q===p?'¡Ganaste la tómbola!':`Ganó ${p.name}`));again(`<h2>¡Tómbola de ${esc(p.name)}!</h2><p>Con ${out.length} números cantados.${line?` La línea fue de ${esc(line.name)}.`:''}</p>`,()=>start(1))}else send(p,view(p,'Todavía te faltan números.'))}}}
 
 /* Teléfono dibujado: everybody works at once, each on a different chain */
-const okDraw=d=>Array.isArray(d)?d.slice(0,400).filter(s=>s&&Array.isArray(s.p)&&s.p.length>1).map(s=>({c:s.c|0,p:s.p.slice(0,4000).map(n=>Math.max(0,Math.min(1000,+n||0)))})):[];
+const okDraw=d=>Array.isArray(d)?d.slice(0,400).filter(s=>s&&Array.isArray(s.p)&&s.p.length>1).map(s=>({c:s.c|0,...s.w===1&&{w:1},p:s.p.slice(0,4000).map(n=>Math.max(0,Math.min(1000,+n||0)))})):[];
 function telefono(ps){
   const n=ps.length,R=Math.min(n,6),ch=ps.map(()=>({t:phrases(),s:[]}));let r=0;
   const round=()=>{busy=true;const dr=r%2===0,sec=dr?75:60,of=i=>ch[(i-r+n*r)%n],done=new Set();
