@@ -124,7 +124,7 @@ canvas{background:#fffdf6;border-radius:20px;width:min(100%,58vh,620px);aspect-r
 .lane::after{content:"";position:absolute;right:0;inset-block:0;width:20px;background:repeating-conic-gradient(#1a1440 0 25%,#fff 0 50%) 0 0/20px 20px}
 .lane svg{position:absolute;top:50%;height:min(92%,96px);aspect-ratio:1.7;translate:0 -50%;left:0;transition:left .08s linear}
 #clk{font-size:clamp(64px,15vw,150px);font-variant-numeric:tabular-nums}
-.uvas{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(6px,1.4vw,14px);max-width:640px}.uvas i{width:clamp(26px,6vw,46px);aspect-ratio:1;border-radius:50%;background:#ffffff24;transition:background .2s,scale .2s}.uvas i.on{background:#9be07a;scale:1.12}
+.uvas{display:grid;grid-template-columns:repeat(6,auto);justify-content:center;gap:clamp(6px,1.4vw,14px)}.uvas i{width:clamp(26px,6vw,46px);aspect-ratio:1;border-radius:50%;background:#ffffff24;transition:background .2s,scale .2s}.uvas i.on{background:#9be07a;scale:1.12}
 #sig{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(40px,8vw,84px);z-index:2;pointer-events:none;text-align:center}
 </style>
 <script src="vendor/qrcode.js"></script><script src="arbol.js?v=3"></script>
@@ -307,7 +307,7 @@ function bells(t0,real){
   busy=true;show(`<p id="cue">Prepárense</p><h2 id="clk" class="big"></h2><div id="uv"></div>`);
   const cue=t=>$('#cue').textContent=t,uv=n=>$('#uv').innerHTML=uvas(n);uv(0);
   const bell=()=>{beep(392,2.2,'sine',.45);beep(784,1.4,'sine',.18);beep(1175,.9,'triangle',.08)};
-  const plan=[...[12,9,6,3].map((b,k)=>({at:t0-b*1e3,f:loud=>{cue('Los cuartos: todavía no');$('#clk').textContent='·'.repeat(k+1);if(loud){beep(659,.9,'sine',.35);setTimeout(()=>beep(523,1.2,'sine',.35),450)}}})),
+  const plan=[...[12,9,6,3].map((b,k)=>({at:t0-b*1e3,f:loud=>{cue('Los cuartos: todavía no');$('#clk').textContent=`Cuarto ${k+1}`;if(loud){beep(659,.9,'sine',.35);setTimeout(()=>beep(523,1.2,'sine',.35),450)}}})),
     ...[...Array(12)].map((_,k)=>({at:t0+k*3e3,f:loud=>{cue(k?'¡Otra uva!':'¡Primera uva!');$('#clk').textContent=k+1;uv(k+1);if(loud){bell();navigator.vibrate?.(80)}}})),
     {at:t0+35e3,f:()=>{busy=false;win();yell('¡Feliz Año Nuevo!');const y=new Date(t0).getFullYear();show(`${uvas(12)}<h2 style="font-size:clamp(48px,11vw,110px);color:var(--sun)">¡Feliz ${real?y:'Año Nuevo'}!</h2><p>${real?'Ahora sí: abrazos, besos y a brindar.':'Así va a sonar a medianoche.'}</p><button id="again">${real?'Repetir las campanadas':'Volver a la cuenta'}</button>`);on('#again',real?()=>bells(Date.now()+13e3,false):campanadas)}}];
   const step=()=>{const now=Date.now();while(plan.length&&plan[0].at<=now){const e=plan.shift();e.f(now-e.at<1e3)}if(plan.length)later(step,40)};step()}
