@@ -98,8 +98,8 @@ function telefono(ps,easy){
     let left=sec;const t=()=>{left--;$('#clk').textContent=Math.max(0,left);if(left<=5&&left>0)beep(900,.06);left<=-5?next():later(t,1000)};later(t,1000)};
   const replay=()=>{all(ps,LOOK('¡A ver qué pasó!','Miren la pantalla grande.'));let c=0,k=-1;
     const step=()=>{const x=ch[c],l=x.s[k],end=k===x.s.length-1,fin=end&&c===n-1;
-      show(k<0?`<p>Cadena ${c+1} de ${n}. La frase original era</p><h2>${esc(x.t)}</h2><button id="go">Ver qué pasó</button>`:`<p>${esc(l.n)} ${l.d?'dibujó':'vio'}</p>${l.d?'<canvas id="cv"></canvas>':`<h2>${esc(l.t)}</h2>`}${end?`<p>Todo empezó con: <b>${esc(x.t)}</b></p>`:''}<div class="row"><button class="alt" id="pv">Atrás</button><button id="go">${fin?'Otra partida':end?'Siguiente cadena':'Siguiente'}</button></div>`);
-      if(l?.d)paint($('#cv'),l.d);if(end){win();busy=!fin}
+      show(k<0?`<p>Cadena ${c+1} de ${n}. La frase original era</p><h2>${esc(x.t)}</h2><button id="go">Ver qué pasó</button>`:`<p>${esc(l.n)} ${l.d?'dibujó':'vio'}</p>${l.d?'<canvas id="cv"></canvas>':`<h2>${esc(l.t)}</h2>`}${end?`<p>Todo empezó con: <b>${esc(x.t)}</b></p>`:''}<div class="row"><button class="alt" id="pv">Atrás</button>${end?'<button class="alt" id="sh">Compartir la cadena</button>':''}<button id="go">${fin?'Otra partida':end?'Siguiente cadena':'Siguiente'}</button></div>`);
+      if(l?.d)paint($('#cv'),l.d);if(end){win();busy=!fin;shareBtn('#sh',x.t,x.s)}
       if(k>=0)on('#pv',()=>{k--;step()});on('#go',()=>{if(fin)return start(2);if(end){c++;k=-1}else k++;step()})};step()};
   round()}
 

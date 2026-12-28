@@ -46,3 +46,12 @@ test('Teléfono dibujado: phrases, normal and easy, never repeat until the list 
   for(const k of ['phrases','easyPhrases']){const f=vm.runInContext(k,ctx),seen=new Set();let x;
     while(!seen.has(x=f()))seen.add(x);
     assert.ok(seen.size>=40,k+' has at least 40 phrases ('+seen.size+')')}});
+
+test('Teléfono dibujado: the shared picture holds the whole chain and grows to fit it',async()=>{
+  const texts=[],cv={getContext:()=>x,toBlob:f=>f('png')},x=new Proxy({},{get:(o,k)=>k in o?o[k]:(...a)=>{if(k==='fillText')texts.push(a[0]);if(k==='measureText')return{width:a[0].length*30}},set:(o,k,v)=>(o[k]=v,true)});
+  ctx.document.createElement=()=>cv;
+  const blob=await vm.runInContext('chainPic',ctx)('Un gato',[{n:'Ana',d:[{c:0,p:[0,0,1000,1000]}]},{n:'Beto',t:'Un perro con un sombrero muy grande y una bufanda roja larguísima'}]);
+  assert.equal(blob,'png');
+  for(const s of ['Teléfono dibujado','La frase secreta era','Un gato','Ana dibujó','Beto vio'])assert.ok(texts.includes(s),s);
+  assert.ok(texts.filter(t=>/perro|bufanda|larguísima/.test(t)).length>1,'a long guess wraps onto more lines');
+  assert.ok(cv.height>170+760,'tall enough for the drawing');delete ctx.document.createElement});
