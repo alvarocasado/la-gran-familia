@@ -30,6 +30,7 @@ input{font:800 18px Nunito,system-ui,sans-serif;min-height:52px;padding:10px 16p
 #chips #undoN{background:var(--sun);color:var(--ink);margin-left:6px}
 #chips button{font:800 16px Nunito,sans-serif;min-height:44px;padding:6px 16px;border-radius:22px;background:#ffffff24;color:var(--cream);box-shadow:none}
 .bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:14px 0 18px}.bar #chips{flex:1 1 240px;margin:0}
+#camp{min-height:44px;padding:6px 16px;font-size:18px;border-radius:14px;box-shadow:0 4px 0 #0006}
 #live{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:6px 16px 6px 12px;border-radius:14px;background:var(--red);color:#fff;font:400 18px "Lilita One",system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 0 #0006}#live:active{transform:translateY(3px);box-shadow:0 1px 0 #0006}#live svg{width:28px;height:25px}#live path{stroke:#fff}
 #games{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
 #games button{grid-column:span 3;display:grid;grid-template:auto auto 1fr/84px minmax(0,1fr);column-gap:14px;row-gap:5px;align-content:center;justify-items:start;text-align:left;padding:14px 16px;border-radius:24px;min-height:146px;font-size:22px}
@@ -64,7 +65,7 @@ input{font:800 18px Nunito,system-ui,sans-serif;min-height:52px;padding:10px 16p
 <div class="wrap">
 <div class="top"><div><h1>La Gran Familia</h1></div>
 <form id="addForm"><input id="nameIn" maxlength="14" placeholder="Nombre" aria-label="Nombre del jugador" autocomplete="off"><button>Añadir</button></form></div>
-<div class="bar"><div id="chips"></div><a id="live" href="vivo/"><svg viewBox="0 0 64 56" aria-hidden="true"><rect x="18" y="2" width="28" height="52" rx="6" fill="#1a1440"/><rect x="22" y="8" width="20" height="36" rx="2" fill="#ffc436"/><circle cx="32" cy="49" r="2.500" fill="#fff4dc"/><path d="M10 16q-6 12 0 24M54 16q6 12 0 24" fill="none" stroke="#d9263e" stroke-width="5" stroke-linecap="round"/></svg>Jugar en vivo</a></div>
+<div class="bar"><div id="chips"></div><a id="live" href="vivo/"><svg viewBox="0 0 64 56" aria-hidden="true"><rect x="18" y="2" width="28" height="52" rx="6" fill="#1a1440"/><rect x="22" y="8" width="20" height="36" rx="2" fill="#ffc436"/><circle cx="32" cy="49" r="2.500" fill="#fff4dc"/><path d="M10 16q-6 12 0 24M54 16q6 12 0 24" fill="none" stroke="#d9263e" stroke-width="5" stroke-linecap="round"/></svg>Jugar en vivo</a><button id="camp" hidden>Las campanadas</button></div>
 <div id="games"></div>
 </div></main>
 <style>
@@ -122,12 +123,14 @@ canvas{background:#fffdf6;border-radius:20px;width:min(100%,58vh,620px);aspect-r
 .lane{flex:1;position:relative;border-top:3px dashed #9cc7dc}
 .lane::after{content:"";position:absolute;right:0;inset-block:0;width:20px;background:repeating-conic-gradient(#1a1440 0 25%,#fff 0 50%) 0 0/20px 20px}
 .lane svg{position:absolute;top:50%;height:min(92%,96px);aspect-ratio:1.7;translate:0 -50%;left:0;transition:left .08s linear}
+#clk{font-size:clamp(64px,15vw,150px);font-variant-numeric:tabular-nums}
+.uvas{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(6px,1.4vw,14px);max-width:640px}.uvas i{width:clamp(26px,6vw,46px);aspect-ratio:1;border-radius:50%;background:#ffffff24;transition:background .2s,scale .2s}.uvas i.on{background:#9be07a;scale:1.12}
 #sig{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(40px,8vw,84px);z-index:2;pointer-events:none;text-align:center}
 </style>
 <script src="vendor/qrcode.js"></script><script src="arbol.js?v=3"></script>
 <main id="play" hidden><header><button id="back">✕ Salir</button><h2 id="ttl"></h2></header><section id="stage" aria-live="polite"></section></main>
 <div id="exit" role="dialog" aria-labelledby="exT" hidden><h2 id="exT">¿Salir del juego?</h2><div class="row"><button id="yes">Sí, salir</button><button class="alt" id="no">Seguir jugando</button></div></div>
-<script src="shared.js?v=2"></script>
+<script src="shared.js?v=3"></script>
 <script>
 {
 
@@ -140,7 +143,7 @@ const keep=()=>{try{localStorage.setItem('gf-game',JSON.stringify(game))}catch{}
 const AB='ABCDEFGHJKLMNPQRSTUVWXYZ',tag=()=>seeded(game.s+'|'+names.join('|'),()=>AB[rnd(24)]+AB[rnd(24)]+AB[rnd(24)]);
 const cardFor=(i,t)=>seeded([game.s,'t',t,i].join('|'),()=>{const n=shuffle([...Array(90)].map((_,k)=>k+1)).slice(0,15).sort((a,b)=>a-b);return[0,1,2].map(r=>[0,1,2,3,4].map(c=>n[c*3+r]))});
 const dealFor=h=>seeded([game.s,'h',h].join('|'),()=>deal(names));
-const qrBox=k=>{const u=new URL(location.href);u.hash='';u.search='';u.searchParams.set('v','4');/* bump when words or dealing change, so phones never use an old copy */u.searchParams.set('j',btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({s:game.s,n:names,t:game.t,h:game.h,i:game.i}) /* rounds too, so a late phone starts where the iPad is */))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''));const q=qrcode(0,'L');q.addData(u.href);q.make();
+const qrBox=k=>{const u=new URL(location.href);u.hash='';u.search='';u.searchParams.set('v','5');/* bump when words or dealing change, so phones never use an old copy */u.searchParams.set('j',btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({s:game.s,n:names,t:game.t,h:game.h,i:game.i}) /* rounds too, so a late phone starts where the iPad is */))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''));const q=qrcode(0,'L');q.addData(u.href);q.make();
   return`<div class="qr">${q.createSvgTag({cellSize:4,margin:2,scalable:true})}<div><p>Escaneen y toquen su nombre. Si ya lo hicieron, vean que el código sea:</p><div class="big">${tag()} · ${k}</div></div></div>`};
 
 let busy=false;
@@ -291,6 +294,24 @@ function arbol(){
   const end=(k,r)=>{busy=false;let best=0;try{best=+localStorage.getItem('gf-arbol')||0;if(r.score>best)localStorage.setItem('gf-arbol',r.score)}catch{}
     show(`${treeSvg.replace('<svg','<svg style="width:min(40vw,180px)"')}<h2>${r.win?'¡Navidad salvada!':`Llegaste a la oleada ${r.wave}`}</h2><p>Espantaste a ${r.score}.${r.score>best?' ¡Es tu récord!':` Tu récord es ${best}.`}</p><div class="row"><button id="again">Otra vez</button><button class="alt" id="ch">Cambiar personaje</button></div>`);on('#again',()=>go(k));on('#ch',arbol)}}
 
+/* ---------- Las campanadas (Nochevieja) ---------- */
+// Counts down to this iPad's midnight (loud: the event is on time, so it makes its sound). Four quarter chimes, then twelve bells three seconds apart, one grape each
+const uvas=n=>`<div class="uvas">${[...Array(12)].map((_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div>`;
+function campanadas(){
+  busy=false;const t0=new Date().setHours(24,0,0,0);
+  const fmt=l=>{const s=Math.ceil(l/1000),h=Math.floor(s/3600),m=Math.floor(s/60)%60,p=x=>String(x).padStart(2,'0');return(h?h+':'+p(m):m)+':'+p(s%60)};
+  show(`<p>Faltan para el Año Nuevo</p><h2 id="clk" class="big"></h2>${uvas(12)}<p>Tengan las doce uvas listas. Cuatro cuartos avisan antes de la primera campanada.</p><button id="pr">Practicar ahora</button><p class="note">Va con la hora de este iPad. La tele suele ir unos segundos atrasada.</p>`);
+  on('#pr',()=>bells(Date.now()+13e3,false));
+  const tick=()=>{const l=t0-Date.now();if(l<=13e3)return bells(t0,true);$('#clk').textContent=fmt(l);later(tick,250)};tick()}
+function bells(t0,real){
+  busy=true;show(`<p id="cue">Prepárense</p><h2 id="clk" class="big"></h2><div id="uv"></div>`);
+  const cue=t=>$('#cue').textContent=t,uv=n=>$('#uv').innerHTML=uvas(n);uv(0);
+  const bell=()=>{beep(392,2.2,'sine',.45);beep(784,1.4,'sine',.18);beep(1175,.9,'triangle',.08)};
+  const plan=[...[12,9,6,3].map((b,k)=>({at:t0-b*1e3,f:loud=>{cue('Los cuartos: todavía no');$('#clk').textContent='·'.repeat(k+1);if(loud){beep(659,.9,'sine',.35);setTimeout(()=>beep(523,1.2,'sine',.35),450)}}})),
+    ...[...Array(12)].map((_,k)=>({at:t0+k*3e3,f:loud=>{cue(k?'¡Otra uva!':'¡Primera uva!');$('#clk').textContent=k+1;uv(k+1);if(loud){bell();navigator.vibrate?.(80)}}})),
+    {at:t0+35e3,f:()=>{busy=false;win();yell('¡Feliz Año Nuevo!');const y=new Date(t0).getFullYear();show(`${uvas(12)}<h2 style="font-size:clamp(48px,11vw,110px);color:var(--sun)">¡Feliz ${real?y:'Año Nuevo'}!</h2><p>${real?'Ahora sí: abrazos, besos y a brindar.':'Así va a sonar a medianoche.'}</p><button id="again">${real?'Repetir las campanadas':'Volver a la cuenta'}</button>`);on('#again',real?()=>bells(Date.now()+13e3,false):campanadas)}}];
+  const step=()=>{const now=Date.now();while(plan.length&&plan[0].at<=now){const e=plan.shift();e.f(now-e.at<1e3)}if(plan.length)later(step,40)};step()}
+
 /* ---------- Menú ---------- */
 const G=[
  ['Papa caliente','Una categoría, una bomba y mucha prisa. Desde 2.','#d9263e','#fff',papa,2,bombSvg.replace('id="bomb"','')],
@@ -306,8 +327,11 @@ const chips=msg=>{document.querySelectorAll('[data-g] em').forEach((e,i)=>{const
   $('#chips').innerHTML=names.map((n,i)=>`<button data-x="${i}" aria-label="Quitar a ${esc(n)}">${esc(n)} ×</button>`).join('')+(msg||!names.length?`<span>${msg||'Añade a todos una sola vez y elige un juego.'}</span>`:'');
   document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const i=+b.dataset.x,[n]=names.splice(i,1);save();chips(`Quitaste a ${esc(n)}. <button id="undoN">Deshacer</button>`);on('#undoN',()=>{names.splice(i,0,n);save();chips()})})};
 $('#addForm').onsubmit=e=>{e.preventDefault();const v=$('#nameIn').value.trim();if(!v)return;if(names.some(n=>n.toLowerCase()===v.toLowerCase()))return chips('Ese nombre ya está. Prueba con un apodo.');if(names.length>=14)return chips('Máximo 14 jugadores.');names.push(v);$('#nameIn').value='';save();chips();$('#nameIn').focus()};
+const enter=(t,bg,f)=>{$('#home').hidden=true;$('#play').hidden=false;$('#ttl').textContent=t;$('#play').style.background=bg;f();navigator.wakeLock?.request('screen').then(l=>lock=l).catch(()=>{})};
 document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const g=G[b.dataset.g];wake();if(names.length<g[5]){chips(`${g[0]} necesita al menos ${g[5]} jugadores.`);$('#nameIn').focus();return}
-  $('#home').hidden=true;$('#play').hidden=false;$('#ttl').textContent=g[0];$('#play').style.background=g[2]==='#ffc436'||g[2]==='#ff7452'?'#141b4d':g[2];g[4]();navigator.wakeLock?.request('screen').then(l=>lock=l).catch(()=>{})});
+  enter(g[0],g[2]==='#ffc436'||g[2]==='#ff7452'?'#141b4d':g[2],g[4])});
+{const d=new Date();$('#camp').hidden=!(d.getMonth()===11&&d.getDate()>=26||d.getMonth()===0&&d.getDate()===1)} // only around New Year, so the menu still fits on the iPad
+on('#camp',()=>{wake();enter('Las campanadas','#3b2360',campanadas)});
 const leave=()=>{busy=false;$('#exit').hidden=true;$('#play').classList.remove('boom');show('');try{speechSynthesis.cancel()}catch{}lock?.release().catch(()=>{});$('#play').hidden=true;$('#home').hidden=false;chips()};
 on('#back',()=>{if(busy)$('#exit').hidden=false;else leave()});on('#yes',leave);on('#no',()=>$('#exit').hidden=true);
 chips();
