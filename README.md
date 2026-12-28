@@ -15,3 +15,7 @@ Hay dos modos:
 - `shared.js`: palabras, categorías, sonidos y utilidades que usan los dos modos
 - `arbol.js`: Salva el árbol (motor, dibujos y joystick), lo usan los dos modos
 - `vivo/common.js`, `vivo/host.js`, `vivo/phone.js`: utilidades del modo en vivo, pantalla grande y mando
+
+## Pruebas
+
+`node --test` (Node 18 o más nuevo, sin instalar nada): el motor de Salva el árbol, el reparto de La última hallaca y los turnos de El impostor.

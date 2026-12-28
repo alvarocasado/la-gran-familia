@@ -68,7 +68,7 @@ class Engine{
         if(!c.ret&&--c.n<=0){c.left=0;break}}
       if(!c.ret&&c.left<=0){if(c.back){c.ret=true;c.hs.clear();c.n=9}else this.land(c)}}
     this.C=this.C.filter(c=>c.s!=='x');for(const r of this.refund)if((r.t-=dt)<0)this.give(r.p);this.refund=this.refund.filter(r=>r.t>=0);
-    for(const z of this.G){z.t-=dt;for(const p of this.P)if(z.t>0&&hyp(p.x-z.x,p.y-z.y)<52){z.t=0;if(z.k==='cafe')p.fast=9;else if(z.k==='oro')p.gold=9;else this.tree=Math.min(100,this.tree+15);this.F.push({x:z.x,y:z.y,t:1,s:GIFT[z.k],z:26});this.fx('gift')}}this.G=this.G.filter(z=>z.t>0);
+    for(const z of this.G){z.t-=dt;for(const p of this.P)if(z.t>0&&!this.over&&hyp(p.x-z.x,p.y-z.y)<52){z.t=0;if(z.k==='cafe')p.fast=9;else if(z.k==='oro')p.gold=9;else this.tree=Math.min(100,this.tree+15);this.F.push({x:z.x,y:z.y,t:1,s:GIFT[z.k],z:26});this.fx('gift')}}this.G=this.G.filter(z=>z.t>0);
     if((this.cbt-=dt)<0)this.cb=0;this.shake=Math.max(0,this.shake-dt*2);
     this.wt+=dt; // a wave that drags on speeds up, so a game never lasts forever
     const sm=this.L.s*(1+clamp((this.wt-30)/20,0,2))*(1+.045*(this.wave-1))*(1+.035*Math.min(8,this.P.length-1));
