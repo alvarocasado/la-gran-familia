@@ -12,5 +12,6 @@ Hay dos modos:
 ## Archivos
 
 - `index.html`: el modo con código completo
+- `shared.js`: palabras, categorías, sonidos y utilidades que usan los dos modos
 - `arbol.js`: Salva el árbol (motor, dibujos y joystick), lo usan los dos modos
-- `vivo/common.js`, `vivo/host.js`, `vivo/phone.js`: textos y utilidades, pantalla grande y mando del modo en vivo
+- `vivo/common.js`, `vivo/host.js`, `vivo/phone.js`: utilidades del modo en vivo, pantalla grande y mando
