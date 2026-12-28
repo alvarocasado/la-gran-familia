@@ -96,11 +96,21 @@ function telefono(ps,easy){
     const next=()=>{act=null;clear();ps.forEach((p,i)=>{const c=of(i);if(c.s.length===r)c.s.push(dr?{n:p.name,d:[]}:{n:p.name,t:'(Se fue a servirse más comida)'})});r++;r<R?round():replay()};
     act=(p,m)=>{const i=ps.indexOf(p);if(i<0||m.a!=='done'||m.r!==r||done.has(p))return;of(i).s.push(dr?{n:p.name,d:okDraw(m.d)}:{n:p.name,t:String(m.t||'').trim().slice(0,60)||'(Ni idea)'});done.add(p);send(p,LOOK('¡Listo!','Esperando a los demás.'));tk();if(done.size===n)next()};
     let left=sec;const t=()=>{left--;$('#clk').textContent=Math.max(0,left);if(left<=5&&left>0)beep(900,.06);left<=-5?next():later(t,1000)};later(t,1000)};
-  const replay=()=>{all(ps,LOOK('¡A ver qué pasó!','Miren la pantalla grande.'));let c=0,k=-1;
+  const replay=()=>{all(ps,LOOK('¡A ver qué pasó!','Miren la pantalla grande.'));let c=0,k=-1;ch.forEach(x=>x.s.forEach(l=>{if(l.d?.length)D.push({n:l.n,d:l.d,l,x})}));
     const step=()=>{const x=ch[c],l=x.s[k],end=k===x.s.length-1,fin=end&&c===n-1;
-      show(k<0?`<p>Cadena ${c+1} de ${n}. La frase original era</p><h2>${esc(x.t)}</h2><button id="go">Ver qué pasó</button>`:`<p>${esc(l.n)} ${l.d?'dibujó':'vio'}</p>${l.d?'<canvas id="cv"></canvas>':`<h2>${esc(l.t)}</h2>`}${end?`<p>Todo empezó con: <b>${esc(x.t)}</b></p>`:''}<div class="row"><button class="alt" id="pv">Atrás</button>${end?'<button class="alt" id="sh">Compartir la cadena</button>':''}<button id="go">${fin?'Otra partida':end?'Siguiente cadena':'Siguiente'}</button></div>`);
+      show(k<0?`<p>Cadena ${c+1} de ${n}. La frase original era</p><h2>${esc(x.t)}</h2><button id="go">Ver qué pasó</button>`:`<p>${esc(l.n)} ${l.d?'dibujó':'vio'}</p>${l.d?'<canvas id="cv"></canvas>':`<h2>${esc(l.t)}</h2>`}${end?`<p>Todo empezó con: <b>${esc(x.t)}</b></p>`:''}<div class="row"><button class="alt" id="pv">Atrás</button>${end?'<button class="alt" id="sh">Compartir la cadena</button>':''}<button id="go">${fin?(D.length>1?'Votar el mejor dibujo':'Otra partida'):end?'Siguiente cadena':'Siguiente'}</button></div>`);
       if(l?.d)paint($('#cv'),l.d);if(end){win();busy=!fin;shareBtn('#sh',x.t,x.s)}
-      if(k>=0)on('#pv',()=>{k--;step()});on('#go',()=>{if(fin)return start(2);if(end){c++;k=-1}else k++;step()})};step()};
+      if(k>=0)on('#pv',()=>{k--;step()});on('#go',()=>{if(fin)return D.length>1?best():start(2);if(end){c++;k=-1}else k++;step()})};step()};
+  // Everyone votes from their phone for the best drawing of the night, not their own; ties share the crown
+  const D=[],best=()=>{busy=true;const V=new Map(),q='¿Cuál es el mejor dibujo?';
+    ps.forEach(p=>send(p,{k:'vote',q,o:D.map((g,i)=>[i,`${i+1} · ${g.n}`]).filter(([i])=>D[i].n!==p.name)}));
+    show(`<h2>${q}</h2><p>Cada quien vota desde su teléfono. El suyo no cuenta.</p>${gallery(D)}<div id="tk"></div><button class="alt" id="go">Cerrar la votación</button>`);galPaint(D);
+    const tk=()=>$('#tk').innerHTML=ticks(ps,p=>V.has(p));tk();on('#go',()=>V.size&&count());
+    act=(p,m)=>{if(m.a!=='vote'||!ps.includes(p)||V.has(p)||!D[m.i]||D[m.i].n===p.name)return;V.set(p,m.i);send(p,LOOK('Voto guardado','Esperando a los demás.'));tk();if(V.size===ps.length)count()};
+    const count=()=>{act=null;busy=false;const N=D.map(()=>0);V.forEach(i=>N[i]++);const mx=Math.max(...N),top=D.filter((g,i)=>N[i]===mx);top.forEach(g=>g.best=g.l.best=true);win();
+      all(ps,LOOK('👑 '+top.map(g=>g.n).join(' y '),'¡La mejor obra!'));
+      show(`<h2>👑 ¡La mejor obra!</h2>${gallery(top,0,0)}<div class="row"><button class="alt" id="sh">Compartir la cadena</button><button id="go">Otra partida</button></div>`);galPaint(top);
+      shareBtn('#sh',top[0].x.t,top[0].x.s);on('#go',()=>start(2))}};
   round()}
 
 /* Secret vote from the phones. Ties vote again. done(index of the most voted, tally html) */
