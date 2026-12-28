@@ -33,3 +33,11 @@ test('El impostor: same round on every phone, and the impostor never starts two 
 test('El impostor: words do not repeat until all have come out',()=>{
   const seen=new Set();for(let r=1;r<=S.IMPW.length;r++){const o=S.impRound('abc',5,r);seen.add(o.w)}
   assert.equal(seen.size,S.IMPW.length)});
+
+test('Teléfono dibujado: one drawing format paints at any size and place',()=>{
+  const {ink,INKS}=vm.runInContext('({ink,INKS})',ctx),calls=[];
+  const x=new Proxy({},{set:(o,k,v)=>(calls.push([k,v]),true),get:(o,k)=>(...a)=>calls.push([k,...a])});
+  ink(x,[{c:1,p:[0,0,500,1000]},{c:99,p:[250,250]}],200,10,20);
+  assert.deepEqual(calls.filter(c=>c[0]==='moveTo'||c[0]==='lineTo'),[['moveTo',10,20],['lineTo',110,220],['moveTo',60,70],['lineTo',60.1,70]]);
+  assert.deepEqual(calls.filter(c=>c[0]==='strokeStyle').map(c=>c[1]),[INKS[1],INKS[0]],'unknown ink falls back to the first');
+  assert.equal(calls.find(c=>c[0]==='lineWidth')[1],.014*200)});
