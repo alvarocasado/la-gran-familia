@@ -59,11 +59,12 @@ const INKS=['#1a1440','#d9263e','#43b649','#e8a200','#7b2f7f','#8a4f22'];
 const ink=(x,st,w,ox=0,oy=0)=>{const f=v=>v*w/1000;x.lineCap=x.lineJoin='round';x.lineWidth=.014*w;for(const s of st){x.strokeStyle=INKS[s.c]||INKS[0];x.beginPath();for(let i=0;i<s.p.length;i+=2)x[i?'lineTo':'moveTo'](ox+f(s.p[i]),oy+f(s.p[i+1]));if(s.p.length<3)x.lineTo(ox+f(s.p[0])+.1,oy+f(s.p[1]));x.stroke()}};
 const paint=(cv,st)=>ink(cv.getContext('2d'),st,cv.width=cv.height=Math.round(cv.clientWidth*Math.min(devicePixelRatio||1,2))||600);
 const inksHtml=`<div class="row inks">${INKS.map((k,i)=>`<button data-c="${i}" class="${i?'':'sel'}" style="background:${k}" aria-label="Color ${i+1}"></button>`).join('')}</div>`;
-// Lets a finger draw on cv into st, with the .inks buttons on screen; returns a repaint
+// Lets a finger draw on cv into st, with the .inks buttons on screen; returns a repaint.
+// While drawing only the newest bit of line is painted, so long drawings stay smooth.
 const pad=(cv,st)=>{let c=0,s=null,id=null;const r=()=>paint(cv,st),
-  add=e=>{const b=cv.getBoundingClientRect(),x=Math.round((e.clientX-b.left)/b.width*1000),y=Math.round((e.clientY-b.top)/b.height*1000),n=s.p.length;if(!n||Math.hypot(x-s.p[n-2],y-s.p[n-1])>5)s.p.push(x,y)};
-  cv.onpointerdown=e=>{if(id!==null)return;id=e.pointerId;try{cv.setPointerCapture(id)}catch{}s={c,p:[]};add(e);st.push(s);r()};
-  cv.onpointermove=e=>{if(e.pointerId===id){add(e);r()}};cv.onpointerup=cv.onpointercancel=e=>{if(e.pointerId===id)id=null};
+  add=e=>{const b=cv.getBoundingClientRect(),x=Math.round((e.clientX-b.left)/b.width*1000),y=Math.round((e.clientY-b.top)/b.height*1000),n=s.p.length;if(!n||Math.hypot(x-s.p[n-2],y-s.p[n-1])>5){s.p.push(x,y);ink(cv.getContext('2d'),[{...s,p:s.p.slice(-4)}],cv.width)}};
+  cv.onpointerdown=e=>{if(id!==null)return;id=e.pointerId;try{cv.setPointerCapture(id)}catch{}s={c,p:[]};st.push(s);add(e)};
+  cv.onpointermove=e=>{if(e.pointerId===id)add(e)};cv.onpointerup=cv.onpointercancel=e=>{if(e.pointerId===id)id=null};
   stage.querySelectorAll('.inks [data-c]').forEach(b=>b.onclick=()=>{c=+b.dataset.c;$('.inks .sel').className='';b.className='sel'});r();return r};
 const huRules='Sostén el teléfono en la frente, con la pantalla hacia los demás. Ellos te dan pistas sin decir la palabra.</p><p><b>Mano derecha:</b> ¡acerté! <b>Mano izquierda:</b> paso.';
 // The holder's right hand is on the screen's left side, because the screen faces the others
