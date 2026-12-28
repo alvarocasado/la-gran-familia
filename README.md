@@ -9,7 +9,7 @@ Hay dos modos:
 - **Con código (página principal):** el iPad es el tablero. Cada teléfono escanea un QR una vez y calcula por su cuenta su cartón de tómbola, su secreto de la hallaca o su palabra de El impostor. No hay conexión entre teléfonos.
 - **En vivo (`/vivo/`):** los ocho juegos desde el teléfono, conectados al iPad por WebRTC. [PeerJS](https://peerjs.com) solo los presenta, y nada se guarda en un servidor.
 
-Del 26 de diciembre al 1 de enero, el menú muestra también **Las campanadas**: cuenta atrás hasta la medianoche del iPad, cuatro cuartos y doce campanadas, una por uva.
+Del 26 de diciembre al 1 de enero, el menú muestra también **Las campanadas**: cuenta atrás hasta la medianoche de Año Nuevo (con la hora del iPad), cuatro cuartos y doce campanadas, una por uva.
 
 ## Archivos
 
