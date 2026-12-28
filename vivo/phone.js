@@ -15,7 +15,7 @@ function connect(){
   p.on('error',e=>{if(p===peer&&e.type==='peer-unavailable'&&++tries>1)net(`No encuentro la sala ${S}. ¿Está abierta en la pantalla grande?`)});
 }
 const beat=()=>{if(!name||bye)return;if(conn?.open)conn.send({a:'ping'});if(Date.now()-heard>(cur?9000:15000)){ // a first connection can be slow, so give it longer
-    if(!cur&&++fails===2)show('<h2>No logro conectar con el iPad</h2><p>Revisa que los dos estén en el mismo wifi y sin VPN. Sigo intentando.</p><p>Si no entra, usen el modo con código en la página principal.</p>');
+    if(!cur&&++fails===2)show('<h2>No logro conectar con el iPad</h2><p>Revisa que los dos estén en el mismo wifi y sin VPN. Sigo intentando.</p><p>Si no entra, toquen Jugar en local en el iPad.</p>');
     if($('#net').hidden)net('Reconectando…');connect()}};
 setInterval(beat,2500);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&name&&Date.now()-heard>4000)connect()});
