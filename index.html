@@ -2,6 +2,8 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>La Gran Familia</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="La Gran Familia"><meta name="theme-color" content="#141b4d">
 <meta name="claude:search" content="Five Christmas party games in Spanish for one shared iPad or iPhone: a hot potato bomb with categories, a 1 to 90 tómbola (bingo) caller, a draw-and-guess telephone, a who-ate-the-last-hallaca mystery with secret roles, and a multi-touch sled race. Players type their names once and pick a game from an illustrated Miami night menu.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap">
 <style>
@@ -353,6 +355,7 @@ on('#camp',()=>{wake();enter('Las campanadas','#3b2360',campanadas)});
 const leave=()=>{busy=false;hold(false);$('#exit').hidden=true;$('#play').classList.remove('boom');show('');try{speechSynthesis.cancel()}catch{}lock?.release().catch(()=>{});$('#play').hidden=true;$('#home').hidden=false;chips()};
 on('#back',()=>{if(busy){$('#exit').hidden=false;hold(true)}else leave()});on('#yes',leave);on('#no',()=>{$('#exit').hidden=true;hold(false)});
 chips();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{})); // home screen app keeps working offline
 
 /* ---------- Teléfono con código ---------- */
 const J=new URLSearchParams(location.search).get('j');
