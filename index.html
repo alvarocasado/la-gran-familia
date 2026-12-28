@@ -140,7 +140,7 @@ const keep=()=>{try{localStorage.setItem('gf-game',JSON.stringify(game))}catch{}
 const AB='ABCDEFGHJKLMNPQRSTUVWXYZ',tag=()=>seeded(game.s+'|'+names.join('|'),()=>AB[rnd(24)]+AB[rnd(24)]+AB[rnd(24)]);
 const cardFor=(i,t)=>seeded([game.s,'t',t,i].join('|'),()=>{const n=shuffle([...Array(90)].map((_,k)=>k+1)).slice(0,15).sort((a,b)=>a-b);return[0,1,2].map(r=>[0,1,2,3,4].map(c=>n[c*3+r]))});
 const dealFor=h=>seeded([game.s,'h',h].join('|'),()=>deal(names));
-const qrBox=k=>{const u=new URL(location.href);u.hash='';u.search='';u.searchParams.set('v','3');/* bump when words or dealing change, so phones never use an old copy */u.searchParams.set('j',btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({s:game.s,n:names})))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''));const q=qrcode(0,'L');q.addData(u.href);q.make();
+const qrBox=k=>{const u=new URL(location.href);u.hash='';u.search='';u.searchParams.set('v','4');/* bump when words or dealing change, so phones never use an old copy */u.searchParams.set('j',btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({s:game.s,n:names,t:game.t,h:game.h,i:game.i}) /* rounds too, so a late phone starts where the iPad is */))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''));const q=qrcode(0,'L');q.addData(u.href);q.make();
   return`<div class="qr">${q.createSvgTag({cellSize:4,margin:2,scalable:true})}<div><p>Escaneen y toquen su nombre. Si ya lo hicieron, vean que el código sea:</p><div class="big">${tag()} · ${k}</div></div></div>`};
 
 let busy=false;
@@ -315,7 +315,7 @@ chips();
 /* ---------- Teléfono con código ---------- */
 const J=new URLSearchParams(location.search).get('j');
 if(!J)keep(); // same code after a reload, so nobody has to scan again
-if(J){let ok=false;try{const d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(J.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));game={s:String(d.s),t:1,h:1};names=d.n.map(String).slice(0,14);ok=true}catch{}
+if(J){let ok=false,d;try{d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(J.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));game={s:String(d.s),t:1,h:1};names=d.n.map(String).slice(0,14);ok=true}catch{}
   document.body.classList.add('phone');$('#home').hidden=true;$('#play').hidden=false;
   const mem=(k,v)=>{k='gfp-'+tag()+'-'+k;try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
   const who=()=>{bg();show(`<h2>¿Quién eres?</h2><p>Código ${tag()}</p><div class="names">${names.map((n,i)=>`<button data-i="${i}">${esc(n)}</button>`).join('')}</div>`);stage.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{mem('me',+b.dataset.i);menu(+b.dataset.i)})};
@@ -330,6 +330,7 @@ if(J){let ok=false;try{const d=JSON.parse(new TextDecoder().decode(Uint8Array.fr
   const palabra=(i,open)=>{bg('#b02a78');const n=mem('i')||1,D=impFor(n);show(`${open?impHtml(i===D.x,D.c,D.w):`<h2>Palabra de ${esc(names[i])}</h2><p>Que nadie mire tu pantalla.</p>`}<button id="go">${open?'Ocultar':'Ver mi palabra'}</button>${foot('i',n)}`);on('#go',()=>palabra(i,!open));nav('i',i,()=>palabra(i,false))};
   const secreto=(i,open)=>{bg('#7b2f7f');const n=mem('h')||1,p=dealFor(n)[i];
     show(`${open?cardHtml(p):`<h2>Secreto de ${esc(names[i])}</h2><p>Que nadie mire tu pantalla.</p>`}<button id="go">${open?'Ocultar':'Ver mi secreto'}</button>${foot('h',n)}`);on('#go',()=>secreto(i,!open));nav('h',i,()=>secreto(i,false))};
+  if(ok)for(const k of'thi'){const r=Math.floor(+d[k])||1;if(r>(mem(k)||1))mem(k,r)} // never back: a reload of an old link keeps the phone's round
   if(!ok||!names.length)show('<h2>Ese código no sirve</h2><p>Escanea otra vez el código del iPad.</p>');else{const i=mem('me');i!=null&&names[i]!=null?menu(i):who()}}
 }
 </script></body></html>
