@@ -310,11 +310,11 @@ function arbol(){
     show(`${treeSvg.replace('<svg','<svg style="width:min(40vw,180px)"')}<h2>${r.win?'¡Navidad salvada!':`Llegaste a la oleada ${r.wave}`}</h2><p>Espantaste a ${r.score}.${r.score>best?' ¡Es tu récord!':` Tu récord es ${best}.`}</p><div class="row"><button id="again">Otra vez</button><button class="alt" id="ch">Cambiar personaje</button></div>`);on('#again',()=>go(k));on('#ch',arbol)}}
 
 /* ---------- Las campanadas (Nochevieja) ---------- */
-// Counts down to this iPad's midnight (loud: the event is on time, so it makes its sound). Four quarter chimes, then twelve bells three seconds apart, one grape each
+// Counts down to New Year's midnight on this iPad's clock (loud: the event is on time, so it makes its sound). Four quarter chimes, then twelve bells three seconds apart, one grape each
 const uvas=n=>`<div class="uvas">${[...Array(12)].map((_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div>`;
 function campanadas(){
-  busy=false;const t0=new Date().setHours(24,0,0,0);
-  const fmt=l=>{const s=Math.ceil(l/1000),h=Math.floor(s/3600),m=Math.floor(s/60)%60,p=x=>String(x).padStart(2,'0');return(h?h+':'+p(m):m)+':'+p(s%60)};
+  busy=false;const d=new Date(),t0=new Date(d.getFullYear()+(d.getMonth()?1:0),0,1).getTime(); // on Jan 1 it is already past: straight to ¡Feliz Año Nuevo!
+  const fmt=l=>{const s=Math.ceil(l/1000),h=Math.floor(s/3600)%24,dd=Math.floor(s/86400),m=Math.floor(s/60)%60,p=x=>String(x).padStart(2,'0');return(dd?dd+(dd>1?' días ':' día ')+p(h)+':'+p(m):h?h+':'+p(m):m)+':'+p(s%60)};
   show(`<p>Faltan para el Año Nuevo</p><h2 id="clk" class="big"></h2>${uvas(12)}<p>Tengan las doce uvas listas. Cuatro cuartos avisan antes de la primera campanada.</p><button id="pr">Practicar ahora</button><p class="note">Va con la hora de este iPad. La tele suele ir unos segundos atrasada.</p>`);
   on('#pr',()=>bells(Date.now()+13e3,false));
   const tick=()=>{const l=t0-Date.now();if(l<=13e3)return bells(t0,true);$('#clk').textContent=fmt(l);later(tick,250)};tick()}
