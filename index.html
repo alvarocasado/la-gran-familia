@@ -236,28 +236,34 @@ function hallaca(){
 /* ---------- Trineos ---------- */
 const GOAL=80;let turnN=0;
 // Who starts a quarter of the way along (the little ones), kept by name on this iPad
+const nar=v=>{try{if(v!==undefined)localStorage.setItem('gf-narrador',v?'1':'0');return localStorage.getItem('gf-narrador')!=='0'}catch{return v!==false}};
 const vent=v=>{try{if(v)localStorage.setItem('gf-ventaja',JSON.stringify([...v]));return new Set(JSON.parse(localStorage.getItem('gf-ventaja'))||[])}catch{return new Set(v||[])}};
 // Difficulty eases with time: ice gets shorter, rarer and cheaper, and after 30 s there is none and taps count double
 const EASE=30e3;
 function trineos(){
   busy=false;const max=Math.min(innerWidth,innerHeight)<600?4:8; // two sides of pads: 4 per side fits an iPad, 2 a phone
-  show(`<div style="width:min(60vw,300px)">${sledSvg(LANES[0])}</div><h2>¡Toca tu lado lo más rápido que puedas!</h2><p>Si la pista se pone roja, hay hielo. <b>Quieto</b>, porque tocar te hace retroceder. Con el tiempo se pone más fácil, y al final hay sprint sin hielo.</p><div class="row">${[2,3,4,5,6,7,8].filter(n=>n<=max).map(n=>`<button data-n="${n}">${n} trineos</button>`).join('')}</div>${max<8?'<p class="note">En un iPad pueden correr hasta 8.</p>':''}${names.length?`<p>¿Quién sale con ventaja? Toquen a los más pequeños.</p><div class="names">${names.map(x=>`<button data-v="${esc(x)}" class="${vent().has(x)?'':'alt'}">${esc(x)}</button>`).join('')}</div>`:''}`);
+  show(`<div style="width:min(60vw,300px)">${sledSvg(LANES[0])}</div><h2>¡Toca tu lado lo más rápido que puedas!</h2><p>Si la pista se pone roja, hay hielo. <b>Quieto</b>, porque tocar te hace retroceder. Con el tiempo se pone más fácil, y al final hay sprint sin hielo.</p><div class="row">${[2,3,4,5,6,7,8].filter(n=>n<=max).map(n=>`<button data-n="${n}">${n} trineos</button>`).join('')}</div><button class="alt" id="nar">Narrador: ${nar()?'sí':'no'}</button>${max<8?'<p class="note">En un iPad pueden correr hasta 8.</p>':''}${names.length?`<p>¿Quién sale con ventaja? Toquen a los más pequeños.</p><div class="names">${names.map(x=>`<button data-v="${esc(x)}" class="${vent().has(x)?'':'alt'}">${esc(x)}</button>`).join('')}</div>`:''}`);
+  on('#nar',()=>{$('#nar').textContent='Narrador: '+(nar(!nar())?'sí':'no')});
   stage.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const v=vent(),x=b.dataset.v;v.has(x)?v.delete(x):v.add(x);vent(v);b.className=v.has(x)?'':'alt'});
   stage.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>race(+b.dataset.n));
   const race=n=>{busy=true;const who=[...Array(n)].map((_,i)=>names.length>=n?names[(turnN+i)%names.length]:names[i]||'Trineo '+(i+1));
-    const V=vent(),pos=who.map(w=>V.has(w)?GOAL/4:0);let go=false,ice=false,over=false,sprint=false,t0=0,cap=8,loss=[];
+    const V=vent(),pos=who.map(w=>V.has(w)?GOAL/4:0);let go=false,ice=false,over=false,sprint=false,t0=0,cap=8,loss=[],lead=-1,quiet=0;
+    // The commentator: one line at a time, at most every 2.6 s, except the big moments
+    const say=(t,big,hold=2600)=>{if(!nar()||!big&&Date.now()<quiet)return;try{speechSynthesis.cancel()}catch{}yell(t);quiet=Date.now()+hold};
     const pad=i=>`<button data-p="${i}" style="background:${LANES[i]}">${esc(who[i])}</button>`,t=Math.floor(n/2);
     show(`<div id="track" class="${n>4?'many':''}"><div class="pads flip">${who.slice(0,t).map((_,i)=>pad(i)).join('')}</div><div id="snow"><div id="sig" class="big"></div>${who.map((_,i)=>`<div class="lane"><span class="lname">${esc(who[i])}${V.has(who[i])?' · con ventaja':''}</span>${sledSvg(LANES[i])}</div>`).join('')}</div><div class="pads">${who.slice(t).map((_,i)=>pad(i+t)).join('')}</div></div>`);
     const tr=$('#track'),sig=$('#sig'),snow=$('#snow'),sl=[...snow.querySelectorAll('.lane svg')];
     const put=i=>{sl[i].style.left=`calc((100% - 20px - ${sl[i].clientWidth}px) * ${pos[i]/GOAL})`};
     tr.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});who.forEach((_,i)=>put(i));
-    const hit=i=>{if(!go||over)return;if(ice){if((loss[i]||0)>=cap)return;loss[i]=(loss[i]||0)+2;beep(140,.1,'sawtooth',.15)}pos[i]=Math.max(0,Math.min(GOAL,pos[i]+(ice?-2:sprint?2:1)));put(i);if(pos[i]>=GOAL){over=true;finish(i)}};
+    const hit=i=>{if(!go||over)return;if(ice){if((loss[i]||0)>=cap)return;if(!loss.some(x=>x))say(`¡${who[i]} resbaló!`,true); // the first slip on each patch of ice
+        loss[i]=(loss[i]||0)+2;beep(140,.1,'sawtooth',.15)}pos[i]=Math.max(0,Math.min(GOAL,pos[i]+(ice?-2:sprint?2:1)));put(i);if(pos[i]>=GOAL){over=true;return finish(i)}
+      const l=pos.indexOf(Math.max(...pos));if(l!==lead&&pos[l]>GOAL/4+4&&n>1){lead=l;say(`¡${who[l]} toma la delantera!`)}};
     tr.querySelectorAll('[data-p]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();wake();hit(+b.dataset.p)};b.onclick=e=>{if(!e.detail)hit(+b.dataset.p)}});
     const ease=()=>Math.min(1,(Date.now()-t0)/EASE);
-    const cycle=()=>later(()=>{const f=ease();if(f===1){sprint=true;sig.textContent='¡SPRINT! Vale doble';snow.className='sprint';win();return}
-      cap=f<.5?8:4;loss=[];sig.textContent='¡HIELO!';snow.className='ice';beep(220,.4,'square',.2);later(()=>ice=true,700);later(()=>{ice=false;snow.className='';sig.textContent='';beep(880,.2);cycle()},2300-800*f+rnd(400))},3000+1500*ease()+rnd(1500));
+    const cycle=()=>later(()=>{const f=ease();if(f===1){sprint=true;sig.textContent='¡SPRINT! Vale doble';snow.className='sprint';win();say('¡Sprint final!',true);return}
+      cap=f<.5?8:4;loss=[];sig.textContent='¡HIELO!';snow.className='ice';beep(220,.4,'square',.2);say('¡Hielo!',true,700);later(()=>ice=true,700);later(()=>{ice=false;snow.className='';sig.textContent='';beep(880,.2);cycle()},2300-800*f+rnd(400))},3000+1500*ease()+rnd(1500));
     const count=c=>{sig.textContent=c||'¡YA!';beep(c?500:1000,.25,'triangle');if(c)return later(()=>count(c-1),800);go=true;t0=Date.now();later(()=>{if(!ice&&!sprint)sig.textContent=''},600);cycle()};count(3);
-    const finish=i=>{clear();win();turnN+=n;sig.textContent='¡Gana '+who[i]+'!';snow.className='';later(()=>{busy=false;
+    const finish=i=>{clear();win();say(`¡Gana ${who[i]}!`,true);turnN+=n;sig.textContent='¡Gana '+who[i]+'!';snow.className='';later(()=>{busy=false;
       const o=who.map((_,k)=>k).sort((a,b)=>(b===i)-(a===i)||pos[b]-pos[a]); // finishing order: the winner, then whoever was furthest along
       show(`<h2>¡Gana ${esc(who[i])}!</h2><div class="podio">${[1,0,2].filter(j=>j<n).map(j=>`<div class="p${j+1}">${sledSvg(LANES[o[j]])}<b>${esc(who[o[j]])}</b><span class="big">${j+1}.º</span></div>`).join('')}</div>${n>3?`<div class="lives">${o.slice(3).map((k,j)=>`<span>${j+4}.º ${esc(who[k])}</span>`).join('')}</div>`:''}<div class="row"><button id="nx">${names.length>n?'Siguientes corredores':'Revancha'}</button><button class="alt" id="cf">Cambiar cantidad</button></div>`);on('#nx',()=>race(n));on('#cf',trineos)},1800)}}}
 
