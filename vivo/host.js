@@ -33,7 +33,7 @@ function room(){
       peer.destroy();room.n=(room.n||0)+1;if(room.n>4){room.n=0;try{sessionStorage.removeItem('lgf')}catch{}}setTimeout(room,2000)}
     else if(!$('#code').textContent)$('#st').textContent='No hay conexión con la sala. Revisa el wifi y recarga la página.'});
 }
-const chips=msg=>{const c=online().length;document.querySelectorAll('[data-g] em').forEach((e,i)=>{const k=GAMES[i][5]-c;e.textContent=k>0?(k===1?'Falta 1':`Faltan ${k}`):''});
+const chips=msg=>{const c=online().length;document.querySelectorAll('[data-g] em').forEach((e,i)=>{const k=GAMES[i][5]-c;e.textContent=k>0?(k===1?'Falta 1':`Faltan ${k}`):'';e.parentElement.classList.toggle('short',k>0)});
   $('#chips').innerHTML=[...P.values()].map(p=>`<button data-x="${esc(p.pid)}" class="${alive(p)?'':'off'}" aria-label="Quitar a ${esc(p.name)}">${esc(p.name)} ×</button>`).join('')+(msg?`<span>${msg}</span>`:'');
   document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const p=P.get(b.dataset.x);if(!p)return chips();
     chips(`¿Quitar a ${esc(p.name)}? <button class="yes" id="outP">Sí, quitar</button> <button id="keepP">No</button>`);on('#keepP',()=>chips());
