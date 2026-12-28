@@ -57,6 +57,7 @@ input{font:800 18px Nunito,system-ui,sans-serif;min-height:52px;padding:10px 16p
 .card h3{font-size:30px}.card b{font-weight:800}
 .names{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;width:100%;max-width:760px}
 .names button{overflow-wrap:anywhere;padding:12px 8px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;width:100%;max-width:900px}.gal>*{margin:0;padding:8px;display:grid;gap:6px;justify-items:center}.gal canvas{width:100%}.gal span{font:700 16px/1.2 Nunito,sans-serif;overflow-wrap:anywhere}
 .lives{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center}.lives i{font-style:normal;color:var(--sun);letter-spacing:3px}.lives .out{opacity:.45;text-decoration:line-through}
 #bomb{width:min(48vw,34vh,300px)}
 .boom{animation:boom .7s}@keyframes boom{0%{background:#fff}100%{background:var(--red)}}
@@ -136,5 +137,5 @@ body:has(#arb) #play header,body:has(#pad) #play header{visibility:hidden}body:h
 <div id="exit" role="dialog" aria-labelledby="exT" hidden><h2 id="exT">¿Salir del juego?</h2><div class="row"><button id="yes">Sí, salir</button><button class="alt" id="no">Seguir jugando</button></div></div>
 <p id="net" hidden>Reconectando…</p>
 <script src="../vendor/peerjs.min.js"></script><script src="../vendor/qrcode.js"></script>
-<script src="../arbol.js?v=3"></script><script src="../shared.js?v=9"></script><script src="common.js?v=8"></script><script src="host.js?v=9"></script><script src="phone.js?v=8"></script>
+<script src="../arbol.js?v=3"></script><script src="../shared.js?v=10"></script><script src="common.js?v=8"></script><script src="host.js?v=10"></script><script src="phone.js?v=8"></script>
 </body></html>

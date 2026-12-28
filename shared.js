@@ -73,7 +73,7 @@ const pad=(cv,st)=>{let c=0,w=0,s=null,id=null;const r=()=>paint(cv,st),
 // One tall picture of a whole chain for the family chat: the start phrase, then each drawing or guess with who made it
 const chainPic=(start,steps)=>{const W=1080,P=60,D=760,cv=document.createElement('canvas'),x=cv.getContext('2d'),F=(n,b)=>`${n}px ${b?'"Lilita One",':''}Nunito,sans-serif`;
   const wrap=t=>{x.font=F(52,1);const out=[];let l='';for(const w of String(t).split(' ')){const s=l?l+' '+w:w;if(l&&x.measureText(s).width>W-2*P-60){out.push(l);l=w}else l=s}return out.concat(l)};
-  const it=[{h:'La frase secreta era',t:start},...steps.map(s=>({h:s.n+(s.d?' dibujó':' vio'),...s}))].map(s=>{const L=s.d?0:wrap(s.t);return{...s,L,H:56+(s.d?D:L.length*66+50)+44}});
+  const it=[{h:'La frase secreta era',t:start},...steps.map(s=>({h:(s.best?'👑 ':'')+s.n+(s.d?' dibujó':' vio'),...s}))].map(s=>{const L=s.d?0:wrap(s.t);return{...s,L,H:56+(s.d?D:L.length*66+50)+44}});
   cv.width=W;cv.height=170+it.reduce((a,s)=>a+s.H,0);x.fillStyle='#0d8a83';x.fillRect(0,0,W,cv.height);
   x.fillStyle='#fff4dc';x.textAlign='center';x.font=F(78,1);x.fillText('Teléfono dibujado',W/2,110);let y=170;
   const card=(l,t,w,h,c)=>{x.fillStyle=c;x.beginPath();x.roundRect?x.roundRect(l,t,w,h,28):x.rect(l,t,w,h);x.fill()};
@@ -86,6 +86,9 @@ const shareBtn=(sel,start,steps)=>{let b;const p=chainPic(start,steps).then(x=>b
   on(sel,async()=>{const f=new File([b||await p],'telefono-dibujado.png',{type:'image/png'});
     if(navigator.canShare?.({files:[f]}))try{return await navigator.share({files:[f],title:'Teléfono dibujado'})}catch(e){if(e.name==='AbortError')return}
     const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)})};
+// Every drawing of a game, numbered with who drew it: buttons when the iPad picks one, plain otherwise
+const gallery=(ds,tap,num=1)=>`<div class="gal">${ds.map((g,i)=>`<${tap?'button class="alt"':'figure'} data-k="${i}"><canvas></canvas><span>${g.best?'👑 ':''}${num?i+1+' · ':''}${esc(g.n)}</span></${tap?'button':'figure'}>`).join('')}</div>`,
+  galPaint=ds=>stage.querySelectorAll('.gal canvas').forEach((c,i)=>paint(c,ds[i].d));
 const huRules='Sostén el teléfono en la frente, con la pantalla hacia los demás. Ellos te dan pistas sin decir la palabra.</p><p><b>Mano derecha:</b> ¡acerté! <b>Mano izquierda:</b> paso.';
 // The holder's right hand is on the screen's left side, because the screen faces the others
 const huHtml=()=>'<div id="hu"><button data-ok="1">¡Sí!</button><button data-ok="0">Paso</button><div id="hs"></div><div id="hw" class="big"></div></div>';
