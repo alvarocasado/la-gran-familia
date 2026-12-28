@@ -41,3 +41,8 @@ test('Teléfono dibujado: one drawing format paints at any size and place',()=>{
   assert.deepEqual(calls.filter(c=>c[0]==='moveTo'||c[0]==='lineTo'),[['moveTo',10,20],['lineTo',110,220],['moveTo',60,70],['lineTo',60.1,70]]);
   assert.deepEqual(calls.filter(c=>c[0]==='strokeStyle').map(c=>c[1]),[INKS[1],INKS[0]],'unknown ink falls back to the first');
   assert.deepEqual(calls.filter(c=>c[0]==='lineWidth').map(c=>c[1]),[.014*200,.045*200],'thin by default, thick with w:1')});
+
+test('Teléfono dibujado: phrases, normal and easy, never repeat until the list runs out',()=>{
+  for(const k of ['phrases','easyPhrases']){const f=vm.runInContext(k,ctx),seen=new Set();let x;
+    while(!seen.has(x=f()))seen.add(x);
+    assert.ok(seen.size>=40,k+' has at least 40 phrases ('+seen.size+')')}});
