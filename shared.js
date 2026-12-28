@@ -37,6 +37,8 @@ function deal(ns){ // exported for tests: thief is the only one with both traits
   const key=[`Viste salir de la cocina a alguien con ${w[0]}. No viste quién era.`,`La cocina quedó oliendo ${s[0]}. El ladrón olía igual.`,pick([`Viste a ${P[th].n} con ${w[0]}.`,`${P[th].n} olía ${s[0]}.`])];
   inn.forEach((i,k)=>P[i].clue=key[k]||about(i));P[th].clue=about(th);
   return P}
+// Sled colours, one per lane (Trineos in both modes)
+const LANES=['#d9263e','#0d8a83','#7b2f7f','#c25a00','#1f5fbf','#b8377f','#4d7a1f','#8a4f22','#3b3f9c','#a1262f','#0b6e8f','#6b4fb3'];
 const sledSvg=c=>`<svg viewBox="-85 -65 180 125" aria-hidden="true"><use href="#hallaca" y="-14" transform="scale(.9)"/><use href="#gorro" y="-38"/><path d="M-70 0H66Q58 34 38 34H-52Q-68 30-70 0z" fill="${c}"/><path d="M-74 54H62Q92 54 90 30M-42 34V54M30 34V54" fill="none" stroke="#1a1440" stroke-width="7" stroke-linecap="round"/></svg>`;
 
 /* Words for En la frente and El impostor, as word:clue for the impostor */

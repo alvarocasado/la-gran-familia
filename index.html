@@ -122,6 +122,8 @@ canvas{background:#fffdf6;border-radius:20px;width:min(100%,58vh,620px);aspect-r
 #snow.ice{background:#ff8c94}#snow.sprint{background:#ffe08a}
 .lane{flex:1;position:relative;border-top:3px dashed #9cc7dc}
 .lane::after{content:"";position:absolute;right:0;inset-block:0;width:20px;background:repeating-conic-gradient(#1a1440 0 25%,#fff 0 50%) 0 0/20px 20px}
+.lname{position:absolute;left:10px;top:2px;font-weight:800;font-size:15px;z-index:1;color:var(--ink);pointer-events:none}
+#track.many{grid-template-rows:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr)}#track.many .pads button{font-size:clamp(17px,2.6vw,30px);padding:8px}body:has(#track.many) #back{top:calc(25% + 8px)}
 .lane svg{position:absolute;top:50%;height:min(92%,96px);aspect-ratio:1.7;translate:0 -50%;left:0;transition:left .08s linear}
 #clk{font-size:clamp(64px,15vw,150px);font-variant-numeric:tabular-nums}
 .uvas{display:grid;grid-template-columns:repeat(6,auto);justify-content:center;gap:clamp(6px,1.4vw,14px)}.uvas i{width:clamp(26px,6vw,46px);aspect-ratio:1;border-radius:50%;background:#ffffff24;transition:background .2s,scale .2s}.uvas i.on{background:#9be07a;scale:1.12}
@@ -130,7 +132,7 @@ canvas{background:#fffdf6;border-radius:20px;width:min(100%,58vh,620px);aspect-r
 <script src="vendor/qrcode.js"></script><script src="arbol.js?v=3"></script>
 <main id="play" hidden><header><button id="back">✕ Salir</button><h2 id="ttl"></h2></header><section id="stage" aria-live="polite"></section></main>
 <div id="exit" role="dialog" aria-labelledby="exT" hidden><h2 id="exT">¿Salir del juego?</h2><div class="row"><button id="yes">Sí, salir</button><button class="alt" id="no">Seguir jugando</button></div></div>
-<script src="shared.js?v=3"></script>
+<script src="shared.js?v=4"></script>
 <script>
 {
 
@@ -231,17 +233,17 @@ function hallaca(){
     stage.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const t=P.find(p=>p.thief),ok=P[b.dataset.k]===t;busy=false;win();game.h++;keep();show(`${art}<h2>${ok?`¡Atrapado! Fue ${esc(t.n)}`:`¡Se escapó! Fue ${esc(t.n)}`}</h2><p>${ok?'La familia gana. El culpable lava los platos.':`${esc(P[b.dataset.k].n)} era inocente y merece una disculpa. El ladrón gana.`}</p><p>El ladrón llevaba ${t.w} y olía ${t.s}.</p><button id="again">Otro misterio</button>`);on('#again',hallaca)})}}
 
 /* ---------- Trineos ---------- */
-const cols=['#d9263e','#0d8a83','#7b2f7f','#c25a00'],GOAL=80;let turnN=0;
+const GOAL=80;let turnN=0;
 // Difficulty eases with time: ice gets shorter, rarer and cheaper, and after 30 s there is none and taps count double
 const EASE=30e3;
 function trineos(){
-  busy=false;const max=Math.min(innerWidth,innerHeight)<600?2:4;
-  show(`<div style="width:min(60vw,300px)">${sledSvg(cols[0])}</div><h2>¡Toca tu lado lo más rápido que puedas!</h2><p>Si la pista se pone roja, hay hielo. <b>Quieto</b>, porque tocar te hace retroceder. Con el tiempo se pone más fácil, y al final hay sprint sin hielo.</p><div class="row">${[2,3,4].filter(n=>n<=max).map(n=>`<button data-n="${n}">${n} trineos</button>`).join('')}</div>${max<4?'<p class="note">En un iPad pueden correr hasta 4.</p>':''}`);
+  busy=false;const max=Math.min(innerWidth,innerHeight)<600?4:8; // two sides of pads: 4 per side fits an iPad, 2 a phone
+  show(`<div style="width:min(60vw,300px)">${sledSvg(LANES[0])}</div><h2>¡Toca tu lado lo más rápido que puedas!</h2><p>Si la pista se pone roja, hay hielo. <b>Quieto</b>, porque tocar te hace retroceder. Con el tiempo se pone más fácil, y al final hay sprint sin hielo.</p><div class="row">${[2,3,4,5,6,7,8].filter(n=>n<=max).map(n=>`<button data-n="${n}">${n} trineos</button>`).join('')}</div>${max<8?'<p class="note">En un iPad pueden correr hasta 8.</p>':''}`);
   stage.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>race(+b.dataset.n));
-  const race=n=>{busy=true;const who=[...Array(n)].map((_,i)=>names.length>=n?names[(turnN+i)%names.length]:'Trineo '+(i+1));
+  const race=n=>{busy=true;const who=[...Array(n)].map((_,i)=>names.length>=n?names[(turnN+i)%names.length]:names[i]||'Trineo '+(i+1));
     const pos=Array(n).fill(0);let go=false,ice=false,over=false,sprint=false,t0=0,cap=8,loss=[];
-    const pad=i=>`<button data-p="${i}" style="background:${cols[i]}">${esc(who[i])}</button>`,t=Math.floor(n/2);
-    show(`<div id="track"><div class="pads flip">${who.slice(0,t).map((_,i)=>pad(i)).join('')}</div><div id="snow"><div id="sig" class="big"></div>${who.map((_,i)=>`<div class="lane">${sledSvg(cols[i])}</div>`).join('')}</div><div class="pads">${who.slice(t).map((_,i)=>pad(i+t)).join('')}</div></div>`);
+    const pad=i=>`<button data-p="${i}" style="background:${LANES[i]}">${esc(who[i])}</button>`,t=Math.floor(n/2);
+    show(`<div id="track" class="${n>4?'many':''}"><div class="pads flip">${who.slice(0,t).map((_,i)=>pad(i)).join('')}</div><div id="snow"><div id="sig" class="big"></div>${who.map((_,i)=>`<div class="lane"><span class="lname">${esc(who[i])}</span>${sledSvg(LANES[i])}</div>`).join('')}</div><div class="pads">${who.slice(t).map((_,i)=>pad(i+t)).join('')}</div></div>`);
     const tr=$('#track'),sig=$('#sig'),snow=$('#snow'),sl=[...snow.querySelectorAll('.lane svg')];
     const put=i=>{sl[i].style.left=`calc((100% - 20px - ${sl[i].clientWidth}px) * ${pos[i]/GOAL})`};
     tr.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
@@ -251,7 +253,7 @@ function trineos(){
     const cycle=()=>later(()=>{const f=ease();if(f===1){sprint=true;sig.textContent='¡SPRINT! Vale doble';snow.className='sprint';win();return}
       cap=f<.5?8:4;loss=[];sig.textContent='¡HIELO!';snow.className='ice';beep(220,.4,'square',.2);later(()=>ice=true,700);later(()=>{ice=false;snow.className='';sig.textContent='';beep(880,.2);cycle()},2300-800*f+rnd(400))},3000+1500*ease()+rnd(1500));
     const count=c=>{sig.textContent=c||'¡YA!';beep(c?500:1000,.25,'triangle');if(c)return later(()=>count(c-1),800);go=true;t0=Date.now();later(()=>{if(!ice&&!sprint)sig.textContent=''},600);cycle()};count(3);
-    const finish=i=>{clear();win();turnN+=n;sig.textContent='¡Gana '+who[i]+'!';snow.className='';later(()=>{busy=false;show(`<div style="width:min(60vw,300px)">${sledSvg(cols[i])}</div><h2>¡Gana ${esc(who[i])}!</h2><div class="row"><button id="nx">${names.length>n?'Siguientes corredores':'Revancha'}</button><button class="alt" id="cf">Cambiar cantidad</button></div>`);on('#nx',()=>race(n));on('#cf',trineos)},1800)}}}
+    const finish=i=>{clear();win();turnN+=n;sig.textContent='¡Gana '+who[i]+'!';snow.className='';later(()=>{busy=false;show(`<div style="width:min(60vw,300px)">${sledSvg(LANES[i])}</div><h2>¡Gana ${esc(who[i])}!</h2><div class="row"><button id="nx">${names.length>n?'Siguientes corredores':'Revancha'}</button><button class="alt" id="cf">Cambiar cantidad</button></div>`);on('#nx',()=>race(n));on('#cf',trineos)},1800)}}}
 
 
 
@@ -318,7 +320,7 @@ const G=[
  ['Tómbola','Un cartón en cada teléfono, o en papel. Para todos.','#ffc436','#1a1440',tombola,0,'<svg viewBox="0 0 200 110" aria-hidden="true"><circle cx="60" cy="66" r="40" fill="#0d8a83"/><circle cx="60" cy="62" r="25" fill="#fff4dc"/><circle cx="138" cy="60" r="46" fill="#d9263e"/><circle cx="138" cy="56" r="29" fill="#fff4dc"/><g font-family="Lilita One,sans-serif" text-anchor="middle" fill="#1a1440"><text x="60" y="71" font-size="26">22</text><text x="138" y="67" font-size="31">90</text></g></svg>'],
  ['Teléfono dibujado','Dibuja, adivina y mira el desastre. De 3 a 8.','#0d8a83','#fff',telefono,3,'<svg viewBox="0 0 200 110" aria-hidden="true"><rect x="38" y="6" width="104" height="98" rx="12" fill="#fff4dc"/><path d="M58 82Q62 40 90 46T118 32" fill="none" stroke="#d9263e" stroke-width="7" stroke-linecap="round"/><circle cx="72" cy="34" r="10" fill="#ffc436"/><g transform="rotate(35 140 60)"><rect x="130" y="10" width="20" height="66" fill="#ffc436"/><rect x="140" y="10" width="10" height="66" fill="#e39b12"/><path d="M130 76h20l-10 22z" fill="#fff4dc"/><path d="M136 89h8l-4 9z" fill="#1a1440"/><rect x="130" y="2" width="20" height="12" rx="4" fill="#ff7452"/></g></svg>'],
  ['La última hallaca','Cada quien ve su secreto en el teléfono. De 4 a 12.','#7b2f7f','#fff',hallaca,4,'<svg viewBox="-80 -75 160 115" aria-hidden="true"><use href="#hallaca"/><use href="#gorro" y="-26"/></svg>'],
- ['Trineos','Dedos rápidos y cuidado con el hielo. De 2 a 4.','#ff7452','#1a1440',trineos,0,sledSvg('#d9263e')],
+ ['Trineos','Dedos rápidos y cuidado con el hielo. De 2 a 8.','#ff7452','#1a1440',trineos,0,sledSvg('#d9263e')],
  ['En la frente','Pistas y mímica contra el reloj. Desde 2.','#1f5fbf','#fff',frente,2,huSvg],
  ['El impostor','Cada quien ve su palabra en el teléfono. De 3 a 12.','#b02a78','#fff',impostor,3,impSvg],
  ['Salva el árbol','Chancletazos contra iguanas. Solo, o juntos en vivo.','#1f6b3d','#fff',arbol,0,treeSvg]];
