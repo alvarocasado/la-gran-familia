@@ -93,6 +93,7 @@ body:has(#arb) #play header,body:has(#pad) #play header{visibility:hidden}body:h
 #play header button{min-height:44px;padding:8px 16px;font-size:17px}
 #play header h2{font-size:23px}
 #stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:8px 18px 28px;width:100%;max-width:1000px;margin:auto}
+@media(max-height:760px){#stage{gap:14px}} /* a landscape iPad in Safari: keeps first-screen buttons in view */
 #stage h2{font-size:clamp(32px,6vw,52px);max-width:20ch;text-wrap:balance}
 #stage p{max-width:44ch;font-size:19px}
 .note{opacity:.85}
@@ -111,7 +112,7 @@ body:has(#arb) #play header,body:has(#pad) #play header{visibility:hidden}body:h
 #board span{aspect-ratio:1;display:grid;place-items:center;border-radius:9px;background:#ffffff14;font-weight:800;font-size:clamp(14px,2vw,19px)}
 #board .no{opacity:.28}#board .on{background:var(--sun);color:var(--ink)}#board .last{background:var(--red);color:#fff}
 @media(max-width:640px){#tb{grid-template-columns:minmax(0,1fr);gap:12px}#ball{width:130px;font-size:56px}#say{min-height:2.4em;font-size:18px}}
-.qr{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:center;background:var(--cream);color:var(--ink);border-radius:26px;padding:16px 24px;text-align:left}.qr svg{width:min(52vw,34vh,270px);display:block}.qr p{max-width:20ch!important}.qr .big{font-size:46px;letter-spacing:3px}
+.qr{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:center;background:var(--cream);color:var(--ink);border-radius:26px;padding:16px 24px;text-align:left}.qr svg{width:min(52vw,31vh,270px);display:block} /* 31vh keeps the buttons under the QR on a landscape iPad */.qr p{max-width:20ch!important}.qr .big{font-size:46px;letter-spacing:3px}
 #cardT{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%;max-width:460px}#cardT button{padding:0;min-height:0;aspect-ratio:1;font-size:24px;background:var(--cream);box-shadow:none}#cardT .m{background:var(--red);color:#fff}
 body.phone header{display:none!important}
 canvas{background:#fffdf6;border-radius:20px;width:min(100%,58vh,620px);aspect-ratio:1;touch-action:none;display:block}
@@ -224,7 +225,7 @@ function telefono(easy){
 const cardHtml=p=>`<div class="card"><h3>${p.thief?'¡Fuiste tú! Te la comiste.':'Eres inocente'}</h3>${p.thief?`<p>Estabas en la cocina, con la hallaca en la mano. Puedes mentir en todo.</p><p><b>Tu coartada falsa:</b> ${p.al}.</p>`:`<p><b>Dónde estabas:</b> ${p.al}.</p>`}<p><b>Llevabas:</b> ${p.w}. <b>Olías</b> ${p.s}.</p><p><b>Tu pista:</b> ${esc(p.clue)}</p></div>`;
 function hallaca(){
   const P=dealFor(game.h);let i=0;busy=false;
-  const art='<svg viewBox="-70 -90 140 130" style="width:min(30vw,130px)" aria-hidden="true"><use href="#hallaca"/><use href="#gorro" y="-28"/></svg>';
+  const art='<svg viewBox="-70 -90 140 130" style="width:min(30vw,130px,12vh)" aria-hidden="true"><use href="#hallaca"/><use href="#gorro" y="-28"/></svg>';
   show(`${art}<h2>¿Quién se comió la última hallaca?</h2><p>Cada quien ve en secreto dónde estaba, qué llevaba y una pista. <b>Solo el culpable puede mentir.</b></p>${qrBox(game.h)}<div class="row"><button id="go2">Ya vimos el secreto</button><button class="alt" id="go">Pasar el iPad</button></div>`);
   const turn=()=>{busy=i>0;if(i===P.length)return talk();const p=P[i];guard(p.n,'Que nadie más mire.',()=>{busy=true;show(`${cardHtml(p)}<button id="go">Memorizado, ocultar</button>`);on('#go',()=>{i++;turn()})})};
   on('#go',turn);
@@ -288,7 +289,7 @@ function frente(){
 const impFor=r=>impRound(game.s,names.length,r);
 function impostor(){
   const D=impFor(game.i),N=names[D.x];let i=0;busy=false;
-  show(`${impSvg.replace('<svg','<svg style="width:min(30vw,140px)"')}<h2>¿Quién es el impostor?</h2><p>Todos ven la misma palabra, menos uno.</p>${qrBox(game.i)}<div class="row"><button id="go2">Ya vimos la palabra</button><button class="alt" id="go">Pasar el iPad</button></div>`);
+  show(`${impSvg.replace('<svg','<svg style="width:min(30vw,140px,15vh)"')}<h2>¿Quién es el impostor?</h2><p>Todos ven la misma palabra, menos uno.</p>${qrBox(game.i)}<div class="row"><button id="go2">Ya vimos la palabra</button><button class="alt" id="go">Pasar el iPad</button></div>`);
   const turn=()=>{busy=i>0;if(i===names.length)return talk();guard(names[i],'Que nadie más mire.',()=>{busy=true;show(`${impHtml(i===D.x,D.c,D.w)}<button id="go">Memorizado, ocultar</button>`);on('#go',()=>{i++;turn()})})};
   on('#go',turn);on('#go2',()=>talk());
   const talk=()=>{busy=true;show(`<h2>Den sus pistas</h2>${impRules(names[D.st])}<button id="go">Votar</button>`);on('#go',vote)};
